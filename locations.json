@@ -1,0 +1,533 @@
+{
+ "_README": "Location-specific conditions per site (v0.9). Every value: v, unit, src (with the quote), url, accessed, conditions, status. status 'verified' = read on the cited page; 'indicative' = a real sourced figure that is not a published tariff for this exact case (used AND flagged); 'flagged' / 'missing' = NOT used in any cost, listed in the UI and the report. Currency OMR converted at the fixed peg.",
+ "_update": "To update a value: change v, src, url and accessed here (or add a new tariff id and point the site to it). The engine cache keys on this file's modification time, so the next run uses the new value; tests in test_v09_location.py check that every value has a source and a status.",
+ "fx": {
+  "usd_per_omr": {
+   "v": 2.6008,
+   "unit": "USD per OMR",
+   "src": "IMF (2025) Oman: Central Bank Transparency Review (country report): the rial is pegged at 1 OMR = 2.6008 USD (0.3845 OMR/USD) since 1986. Read by the research step on 2026-12-06 through a fetch tool; the audit could not re-open the page (HTTP 403), so it is marked indicative until re-checked on cbo.gov.om.",
+   "url": "https://www.imf.org/en/Publications/CR/Issues/2025/01/10/Oman-Central-Bank-Transparency-Review-560426",
+   "accessed": "2026-12-06",
+   "conditions": "fixed peg",
+   "status": "indicative"
+  }
+ },
+ "regimes": {
+  "sez_fz_new": {
+   "label": "SEZ / free zone, new enterprise (RD 38/2025)",
+   "cit_holiday_yr": {
+    "v": 10,
+    "unit": "yr",
+    "src": "KPMG (Jun 2025) on Royal Decree 38/2025: 'a 10-year exemption from income tax from the date of commercial operations ... with a possibility of extension for two (2) additional periods for activities of a special nature'; EY Tax News 2025-0998 agrees. Executive Regulations OPAZ Decision 81/2026 (KPMG Oct 2026): exemption 'begins from the date of commencement of activity'. Note: PwC's incentives page (reviewed Jul 2026) still prints the older '25 to 30 years'; KPMG (Oct 2026) lists green industries among the activities eligible for the 2 x 10-yr extension (not assumed).",
+    "url": "https://kpmg.com/om/en/home/insights/2025/06/oman-issues-law-for-special-economic-zones-and-free-zones.html",
+    "accessed": "2026-12-06",
+    "conditions": "granted by the Minister of Finance; extension (2 x 10 yr) only for special-nature activities (e.g. heavy manufacturing, green industries) - not assumed",
+    "status": "verified"
+   },
+   "customs_exempt": {
+    "v": true,
+    "unit": "bool",
+    "src": "KPMG (Jun 2025) on RD 38/2025: 'Goods imported into or exported from the Zones will not be subject to Customs duties.'",
+    "url": "https://kpmg.com/om/en/home/insights/2025/06/oman-issues-law-for-special-economic-zones-and-free-zones.html",
+    "accessed": "2026-12-06",
+    "conditions": "goods imported into or exported from the zones",
+    "status": "verified"
+   },
+   "vat_special_zone": {
+    "v": true,
+    "unit": "bool",
+    "src": "OPAZ (2021) 'SEZAD and free zones in Salalah, Sohar and Al Mazunah are classified Special Zones': supplies of goods or services to or from the Special Zones, or within them, may be zero-rated (VAT Law RD 121/2020).",
+    "url": "https://opaz.gov.om/en/media-center/news/2021/sezad-and-free-zones-in-salalah-sohar-and-al-mazunah-are-classified-special-zones",
+    "accessed": "2026-12-06",
+    "conditions": "conditional: Tax Authority authorisation + VAT registration needed; not confirmed whether the 2025 zone law changed it",
+    "status": "indicative"
+   },
+   "notes": "Default for a new plant in Duqm SEZ, Sohar Freezone, Salalah Free Zone or Al Mazunah.",
+   "short": "SEZ/FZ (new law)"
+  },
+  "duqm_sez_legacy": {
+   "label": "Duqm SEZ, legacy incentive (30 yr)",
+   "cit_holiday_yr": {
+    "v": 30,
+    "unit": "yr",
+    "src": "OPAZ Duqm SEZ page: 'Tax exemption up to 30 years from the date of commencement of operations; renewable for a further 30 years'",
+    "url": "https://opaz.gov.om/en/zones/special-economic-zone-at-duqm",
+    "accessed": "2026-12-06",
+    "conditions": "OLD regime: applies to enterprises that already hold it (grandfathered under RD 38/2025, KPMG Oct 2026); use as a sensitivity, not for a new plant; the page says 'up to 30 years': the maximum is used",
+    "status": "verified"
+   },
+   "customs_exempt": {
+    "v": true,
+    "unit": "bool",
+    "src": "KPMG (Jun 2025) on RD 38/2025: 'Goods imported into or exported from the Zones will not be subject to Customs duties.'",
+    "url": "https://kpmg.com/om/en/home/insights/2025/06/oman-issues-law-for-special-economic-zones-and-free-zones.html",
+    "accessed": "2026-12-06",
+    "conditions": "goods imported into or exported from the zones",
+    "status": "verified"
+   },
+   "vat_special_zone": {
+    "v": true,
+    "unit": "bool",
+    "src": "OPAZ (2021) 'SEZAD and free zones in Salalah, Sohar and Al Mazunah are classified Special Zones': supplies of goods or services to or from the Special Zones, or within them, may be zero-rated (VAT Law RD 121/2020).",
+    "url": "https://opaz.gov.om/en/media-center/news/2021/sezad-and-free-zones-in-salalah-sohar-and-al-mazunah-are-classified-special-zones",
+    "accessed": "2026-12-06",
+    "conditions": "conditional: Tax Authority authorisation + VAT registration needed; not confirmed whether the 2025 zone law changed it",
+    "status": "indicative"
+   },
+   "notes": "Legacy zone incentive shown on the OPAZ zone page; a NEW enterprise falls under RD 38/2025 (10 years).",
+   "short": "Duqm SEZ legacy"
+  },
+  "sohar_fz_legacy": {
+   "label": "Sohar Freezone, legacy incentive (25 yr)",
+   "cit_holiday_yr": {
+    "v": 25,
+    "unit": "yr",
+    "src": "OPAZ Sohar Free Zone page: 'Corporate tax holiday of up to 25 years'",
+    "url": "https://opaz.gov.om/en/zones/sohar-free-zone",
+    "accessed": "2026-12-06",
+    "conditions": "OLD regime: applies to enterprises that already hold it (grandfathered under RD 38/2025, KPMG Oct 2026); use as a sensitivity, not for a new plant; the page says 'up to 25 years': the maximum is used",
+    "status": "verified"
+   },
+   "customs_exempt": {
+    "v": true,
+    "unit": "bool",
+    "src": "KPMG (Jun 2025) on RD 38/2025: 'Goods imported into or exported from the Zones will not be subject to Customs duties.'",
+    "url": "https://kpmg.com/om/en/home/insights/2025/06/oman-issues-law-for-special-economic-zones-and-free-zones.html",
+    "accessed": "2026-12-06",
+    "conditions": "goods imported into or exported from the zones",
+    "status": "verified"
+   },
+   "vat_special_zone": {
+    "v": true,
+    "unit": "bool",
+    "src": "OPAZ (2021) 'SEZAD and free zones in Salalah, Sohar and Al Mazunah are classified Special Zones': supplies of goods or services to or from the Special Zones, or within them, may be zero-rated (VAT Law RD 121/2020).",
+    "url": "https://opaz.gov.om/en/media-center/news/2021/sezad-and-free-zones-in-salalah-sohar-and-al-mazunah-are-classified-special-zones",
+    "accessed": "2026-12-06",
+    "conditions": "conditional: Tax Authority authorisation + VAT registration needed; not confirmed whether the 2025 zone law changed it",
+    "status": "indicative"
+   },
+   "notes": "Legacy zone incentive shown on the OPAZ zone page; a NEW enterprise falls under RD 38/2025 (10 years).",
+   "short": "Sohar FZ legacy"
+  },
+  "salalah_fz_legacy": {
+   "label": "Salalah Free Zone, legacy incentive (30 yr)",
+   "cit_holiday_yr": {
+    "v": 30,
+    "unit": "yr",
+    "src": "OPAZ Salalah Free Zone page: 'No taxes on profits or dividends for 30 years'",
+    "url": "https://opaz.gov.om/en/zones/salalah-free-zone",
+    "accessed": "2026-12-06",
+    "conditions": "OLD regime: applies to enterprises that already hold it (grandfathered under RD 38/2025, KPMG Oct 2026); use as a sensitivity, not for a new plant",
+    "status": "verified"
+   },
+   "customs_exempt": {
+    "v": true,
+    "unit": "bool",
+    "src": "KPMG (Jun 2025) on RD 38/2025: 'Goods imported into or exported from the Zones will not be subject to Customs duties.'",
+    "url": "https://kpmg.com/om/en/home/insights/2025/06/oman-issues-law-for-special-economic-zones-and-free-zones.html",
+    "accessed": "2026-12-06",
+    "conditions": "goods imported into or exported from the zones",
+    "status": "verified"
+   },
+   "vat_special_zone": {
+    "v": true,
+    "unit": "bool",
+    "src": "OPAZ (2021) 'SEZAD and free zones in Salalah, Sohar and Al Mazunah are classified Special Zones': supplies of goods or services to or from the Special Zones, or within them, may be zero-rated (VAT Law RD 121/2020).",
+    "url": "https://opaz.gov.om/en/media-center/news/2021/sezad-and-free-zones-in-salalah-sohar-and-al-mazunah-are-classified-special-zones",
+    "accessed": "2026-12-06",
+    "conditions": "conditional: Tax Authority authorisation + VAT registration needed; not confirmed whether the 2025 zone law changed it",
+    "status": "indicative"
+   },
+   "notes": "Legacy zone incentive shown on the OPAZ zone page; a NEW enterprise falls under RD 38/2025 (10 years).",
+   "short": "Salalah FZ legacy"
+  },
+  "mazunah_fz_legacy": {
+   "label": "Al Mazunah Free Zone, legacy incentive (30 yr)",
+   "cit_holiday_yr": {
+    "v": 30,
+    "unit": "yr",
+    "src": "OPAZ Al Mazunah page: 'Exemption of profits from income tax for 30 years without the need to provide income declaration'",
+    "url": "https://opaz.gov.om/en/zones/al-mazunah-free-zone",
+    "accessed": "2026-12-06",
+    "conditions": "OLD regime: applies to enterprises that already hold it (grandfathered under RD 38/2025, KPMG Oct 2026); use as a sensitivity, not for a new plant",
+    "status": "verified"
+   },
+   "customs_exempt": {
+    "v": true,
+    "unit": "bool",
+    "src": "KPMG (Jun 2025) on RD 38/2025: 'Goods imported into or exported from the Zones will not be subject to Customs duties.'",
+    "url": "https://kpmg.com/om/en/home/insights/2025/06/oman-issues-law-for-special-economic-zones-and-free-zones.html",
+    "accessed": "2026-12-06",
+    "conditions": "goods imported into or exported from the zones",
+    "status": "verified"
+   },
+   "vat_special_zone": {
+    "v": true,
+    "unit": "bool",
+    "src": "OPAZ (2021) 'SEZAD and free zones in Salalah, Sohar and Al Mazunah are classified Special Zones': supplies of goods or services to or from the Special Zones, or within them, may be zero-rated (VAT Law RD 121/2020).",
+    "url": "https://opaz.gov.om/en/media-center/news/2021/sezad-and-free-zones-in-salalah-sohar-and-al-mazunah-are-classified-special-zones",
+    "accessed": "2026-12-06",
+    "conditions": "conditional: Tax Authority authorisation + VAT registration needed; not confirmed whether the 2025 zone law changed it",
+    "status": "indicative"
+   },
+   "notes": "Legacy zone incentive shown on the OPAZ zone page; a NEW enterprise falls under RD 38/2025 (10 years).",
+   "short": "Al Mazunah legacy"
+  },
+  "madayn": {
+   "label": "Madayn industrial city (industrial estate)",
+   "cit_holiday_yr": {
+    "v": 5,
+    "unit": "yr",
+    "src": "OPAZ Madayn page: 'Exemption from tax on net profit for a period of five years for industrial projects.' then 'Income tax at a fixed rate of 15% per annum'.",
+    "url": "https://opaz.gov.om/en/zones/industrial-estates-madayn",
+    "accessed": "2026-12-06",
+    "conditions": "industrial projects",
+    "status": "verified"
+   },
+   "customs_exempt": {
+    "v": true,
+    "unit": "bool",
+    "src": "OPAZ Madayn page: 'Exemption from customs duties and taxes on production inputs.' and ROP Customs industrial exemption for machinery and equipment.",
+    "url": "https://opaz.gov.om/en/zones/industrial-estates-madayn",
+    "accessed": "2026-12-06",
+    "conditions": "industrial licence",
+    "status": "verified"
+   },
+   "vat_special_zone": {
+    "v": false,
+    "unit": "bool",
+    "src": "Not one of the four VAT Special Zones named by OPAZ (28 Apr 2021: Duqm SEZ and the Salalah, Sohar and Al Mazunah free zones), so standard VAT applies (5%, exports zero-rated; PwC 'Oman - Other taxes').",
+    "url": "https://opaz.gov.om/en/media-center/news/2021/sezad-and-free-zones-in-salalah-sohar-and-al-mazunah-are-classified-special-zones",
+    "accessed": "2026-12-06",
+    "conditions": "",
+    "status": "verified"
+   },
+   "notes": "Industrial estates are not free zones: national VAT and income tax after the 5-year exemption.",
+   "short": "Madayn estate"
+  },
+  "mainland": {
+   "label": "Outside any zone (national rules, no tax holiday)",
+   "cit_holiday_yr": {
+    "v": 0,
+    "unit": "yr",
+    "src": "PwC 'Oman - Tax credits and incentives': since tax years after 31 Dec 2016, exemptions only for industrial (manufacturing) activities, 'limited to the initial five-year period, with no renewal'. Author's note: it is not automatic for a new project, so the default regime assumes none (pick the next regime to test it).",
+    "url": "https://taxsummaries.pwc.com/oman/corporate/tax-credits-and-incentives",
+    "accessed": "2026-12-06",
+    "conditions": "conservative default",
+    "status": "verified"
+   },
+   "customs_exempt": {
+    "v": true,
+    "unit": "bool",
+    "src": "ROP Customs, Customs exemptions: 'Exemption for machinery, equipment, spare parts, primary raw materials, semi-finished materials and packaging materials required directly for industrial production'.",
+    "url": "https://www.customs.gov.om/en/business-services/procedural_services/customs-exemptions/",
+    "accessed": "2026-12-06",
+    "conditions": "needs a valid industrial licence; apply in advance via Bayan",
+    "status": "verified"
+   },
+   "vat_special_zone": {
+    "v": false,
+    "unit": "bool",
+    "src": "Not one of the four VAT Special Zones named by OPAZ (28 Apr 2021: Duqm SEZ and the Salalah, Sohar and Al Mazunah free zones), so standard VAT applies (5%, exports zero-rated; PwC 'Oman - Other taxes').",
+    "url": "https://opaz.gov.om/en/media-center/news/2021/sezad-and-free-zones-in-salalah-sohar-and-al-mazunah-are-classified-special-zones",
+    "accessed": "2026-12-06",
+    "conditions": "",
+    "status": "verified"
+   },
+   "notes": "National rules.",
+   "short": "No zone"
+  },
+  "mainland_mfg": {
+   "label": "Outside any zone, national manufacturing exemption (5 yr)",
+   "cit_holiday_yr": {
+    "v": 5,
+    "unit": "yr",
+    "src": "PwC 'Oman - Tax credits and incentives': exemptions 'available only for industrial (manufacturing) activities ... limited to the initial five-year period, with no renewal'.",
+    "url": "https://taxsummaries.pwc.com/oman/corporate/tax-credits-and-incentives",
+    "accessed": "2026-12-06",
+    "conditions": "tax years beginning after 31 Dec 2016 (PwC)",
+    "status": "verified"
+   },
+   "customs_exempt": {
+    "v": true,
+    "unit": "bool",
+    "src": "ROP Customs, Customs exemptions: 'Exemption for machinery, equipment, spare parts, primary raw materials, semi-finished materials and packaging materials required directly for industrial production'.",
+    "url": "https://www.customs.gov.om/en/business-services/procedural_services/customs-exemptions/",
+    "accessed": "2026-12-06",
+    "conditions": "needs a valid industrial licence; apply in advance via Bayan",
+    "status": "verified"
+   },
+   "vat_special_zone": {
+    "v": false,
+    "unit": "bool",
+    "src": "Not one of the four VAT Special Zones named by OPAZ (28 Apr 2021: Duqm SEZ and the Salalah, Sohar and Al Mazunah free zones), so standard VAT applies (5%, exports zero-rated; PwC 'Oman - Other taxes').",
+    "url": "https://opaz.gov.om/en/media-center/news/2021/sezad-and-free-zones-in-salalah-sohar-and-al-mazunah-are-classified-special-zones",
+    "accessed": "2026-12-06",
+    "conditions": "",
+    "status": "verified"
+   },
+   "notes": "National rules with the 5-year manufacturing exemption.",
+   "short": "No zone + mfg exemption"
+  }
+ },
+ "tariffs": {
+  "elec_mis_crt_hv_2026": {
+   "v": 0.021,
+   "unit": "OMR/kWh",
+   "src": "Nama Supply, Cost Reflective Tariff leaflet Jan 2026, Option 3 flat tariff, high voltage 400/220/132 kV: 21 Bz/kWh (same as the 2024 leaflet; plus 50 OMR/yr supply charge, not costed).",
+   "url": "https://supply.nama.om/UploadsAll/Pages/2026-1-28-15-35-24CRT%20Tariff%20EN%20Jan%202026.pdf",
+   "accessed": "2026-12-06",
+   "conditions": "Main Interconnected System; high-voltage (400/220/132 kV) connection. Author's note (not on the page): CRT customers are large non-residential users. Seasonal option 29 (May-Sep) / 16 (Oct-Apr) Bz/kWh not used",
+   "status": "verified"
+  },
+  "elec_dhofar": {
+   "v": 0.021,
+   "unit": "OMR/kWh",
+   "src": "FLAGGED: no Dhofar Power System end-user CRT schedule found; the MIS CRT (21 Bz/kWh HV) is shown as a proxy only and NOT applied. Dhofar wholesale BST 2026 exists: https://omanpwp.om/public/BST/DPSen.html",
+   "url": "https://supply.nama.om/UploadsAll/Pages/2026-1-28-15-35-24CRT%20Tariff%20EN%20Jan%202026.pdf",
+   "accessed": "2026-12-06",
+   "conditions": "proxy - enter the Nama Dhofar tariff to use it",
+   "status": "flagged"
+  },
+  "elec_duqm": {
+   "v": 0.024,
+   "unit": "OMR/kWh",
+   "src": "FLAGGED (outdated): SEZAD set-up cost page (last update 16 Nov 2019) industrial 12 Bz/kWh Sep-Apr, 24 Bz/kWh May-Aug; predates the cost-reflective tariff; the page lists it under a 'Muscat Electricity Distribution Company' heading. NOT applied.",
+   "url": "https://duqm.gov.om/en/invest/start-your-business/setup-running-cost",
+   "accessed": "2026-12-06",
+   "conditions": "2019 figure (12 Bz/kWh Sep-Apr, 24 Bz/kWh May-Aug); the higher one is stored",
+   "status": "flagged"
+  },
+  "water_nama_commercial": {
+   "v": 1.32,
+   "unit": "OMR/m3",
+   "src": "Nama Water Services, Services Tariffs and Fees: Commercial 1.320 (the page prints no unit: per m3 is INFERRED, so the value is indicative); wastewater 0.231.",
+   "url": "https://nws.nama.om/en-us/Services-and-Products/Services-Tariffs-and-Fees",
+   "accessed": "2026-12-06",
+   "conditions": "commercial row (no separate industrial row); page undated, (c) 2025",
+   "status": "indicative"
+  },
+  "water_duqm": {
+   "v": 1.49,
+   "unit": "OMR/m3",
+   "src": "Times of Oman (23 Nov 2020), Diam: Duqm non-resident customers 'reflective cost which is OMR 1.490 per m3' from 1 Dec 2020.",
+   "url": "https://timesofoman.com/article/95508-diam-announces-fee-for-selling-water-in-duqm",
+   "accessed": "2026-12-06",
+   "conditions": "2020 figure; no newer Marafiq/Duqm tariff found",
+   "status": "verified"
+  },
+  "gas_indicative_2026": {
+   "v": 5.41,
+   "unit": "USD/MMBtu",
+   "src": "INDICATIVE: no published industrial gas tariff exists. Oman Observer (12 Jun 2026): OMIFCO contract 'base gas price of $5.25 per MMBtu on a gross heating value basis ... increases by 3 per cent annually' -> 5.41 in 2026. One negotiated contract, used as the Oman reference; new projects negotiate with Integrated Gas Company. The same article gives 7.1 USD/MMBtu as the gas price assumed in the feasibility study of OMIFCO's expansion, so 5.41 is likely LOW for a new project: test it with the feed-price multiplier (7.1/5.41 = 1.31).",
+   "url": "https://www.omanobserver.om/ampArticle/1191125",
+   "accessed": "2026-12-06",
+   "conditions": "GHV basis; converted with 1.055056 GJ/MMBtu; national (no site difference found)",
+   "status": "indicative",
+   "to_base": 0.9478169879134378
+  }
+ },
+ "land": {
+  "duqm_heavy": {
+   "v": 0.5,
+   "unit": "OMR/m2/yr",
+   "src": "SEZAD set-up and running cost page: Heavy Industry 0.500 OMR/m2/yr (medium 0.850, light 1.000, clean energy 0.100); OPAZ (Apr 2025): heavy and medium industrial land 'reduced to between 250 and 500 baisas per square metre annually' - so 0.500 is the upper bound. (SEZAD also lists Clean Energy land at 0.100 OMR/m2/yr; the process plot uses the heavy-industry rate.)",
+   "url": "https://duqm.gov.om/en/invest/start-your-business/setup-running-cost",
+   "accessed": "2026-12-06",
+   "conditions": "heavy industry plot; page last updated 2019",
+   "status": "verified"
+  },
+  "madayn_industrial": {
+   "v": 1.0,
+   "unit": "OMR/m2/yr",
+   "src": "Oman government portal 'Renew lease contract' (updated 15 Sep 2026): 'Industrial Land: OMR 1 per square meter annually' (+15% every 5 years, not modelled); OPAZ Madayn page: OMR 1/m2/yr for the first five years.",
+   "url": "https://gov.om/en/w/renew-lease-contract",
+   "accessed": "2026-12-06",
+   "conditions": "Madayn industrial cities; lease up to 30 yr renewable",
+   "status": "verified"
+  },
+  "opaz_fz_indicative": {
+   "v": 0.5,
+   "unit": "OMR/m2/yr",
+   "src": "INDICATIVE EXTRAPOLATION: Salalah FZ, Sohar Freezone and Al Mazunah publish no rate (on request). OPAZ (Apr 2025) says heavy and medium industrial land was 'reduced to between 250 and 500 baisas per square metre annually'; the sentence names no free zone, so applying its upper end to the free zones is the author's assumption.",
+   "url": "https://opaz.gov.om/en/media-center/news/2025/total-investments-in-opaz-zones-soar-to-ro-21-billion",
+   "accessed": "2026-12-06",
+   "conditions": "ask the zone operator for a quote",
+   "status": "indicative"
+  }
+ },
+ "sites": {
+  "Duqm (Al Wusta)": {
+   "zone": "Duqm Special Economic Zone (SEZAD / OPAZ)",
+   "power_system": "Rural Areas (Duqm) system",
+   "regimes": [
+    "sez_fz_new",
+    "duqm_sez_legacy"
+   ],
+   "default_regime": "sez_fz_new",
+   "electricity": "elec_duqm",
+   "water": "water_duqm",
+   "gas": "gas_indicative_2026",
+   "land_lease": "duqm_heavy",
+   "infrastructure": {
+    "v": 400,
+    "unit": "OMR",
+    "src": "SEZAD set-up cost page (2019): water meter connection 400 OMR for a 6-inch meter (excludes meter and pipes); electricity connection not published.",
+    "url": "https://duqm.gov.om/en/invest/start-your-business/setup-running-cost",
+    "accessed": "2026-12-06",
+    "conditions": "WATER CONNECTION FEE ONLY. Site development, electricity connection and other infrastructure charges are not published: NOT costed (enter a quote).",
+    "status": "verified"
+   }
+  },
+  "Sohar (Al Batinah North)": {
+   "zone": "Sohar Freezone (OPAZ) or Sohar Industrial City (Madayn)",
+   "power_system": "Main Interconnected System",
+   "regimes": [
+    "sez_fz_new",
+    "sohar_fz_legacy",
+    "madayn"
+   ],
+   "default_regime": "sez_fz_new",
+   "electricity": "elec_mis_crt_hv_2026",
+   "water": "water_nama_commercial",
+   "gas": "gas_indicative_2026",
+   "land_lease": "opaz_fz_indicative",
+   "land_by_regime": {
+    "madayn": "madayn_industrial"
+   },
+   "infrastructure": {
+    "v": 1300,
+    "unit": "OMR",
+    "src": "Nama Water Services: non-residential water connection fee 1,300 OMR (+5% VAT) for building area >= 1001; electricity connection and site-development charges are not published (enter a quote).",
+    "url": "https://nws.nama.om/en-us/Services-and-Products/Services-Tariffs-and-Fees",
+    "accessed": "2026-12-06",
+    "conditions": "WATER CONNECTION FEE ONLY. Site development, electricity connection and other infrastructure charges are not published: NOT costed (enter a quote).",
+    "status": "verified"
+   }
+  },
+  "Salalah (Dhofar)": {
+   "zone": "Salalah Free Zone (OPAZ) or Raysut Industrial City (Madayn)",
+   "power_system": "Dhofar Power System",
+   "regimes": [
+    "sez_fz_new",
+    "salalah_fz_legacy",
+    "madayn"
+   ],
+   "default_regime": "sez_fz_new",
+   "electricity": "elec_dhofar",
+   "water": null,
+   "gas": "gas_indicative_2026",
+   "land_lease": "opaz_fz_indicative",
+   "land_by_regime": {
+    "madayn": "madayn_industrial"
+   },
+   "infrastructure": {
+    "v": null,
+    "status": "missing",
+    "src": "No published figure found (2026-12-06). Enter a quote from the zone operator / utility.",
+    "url": ""
+   }
+  },
+  "Muscat (Rusayl Industrial City)": {
+   "zone": "Rusayl Industrial City (Madayn)",
+   "power_system": "Main Interconnected System",
+   "regimes": [
+    "madayn"
+   ],
+   "default_regime": "madayn",
+   "electricity": "elec_mis_crt_hv_2026",
+   "water": "water_nama_commercial",
+   "gas": "gas_indicative_2026",
+   "land_lease": "madayn_industrial",
+   "infrastructure": {
+    "v": 1300,
+    "unit": "OMR",
+    "src": "Nama Water Services: non-residential water connection fee 1,300 OMR (+5% VAT) for building area >= 1001; electricity connection and site-development charges are not published (enter a quote).",
+    "url": "https://nws.nama.om/en-us/Services-and-Products/Services-Tariffs-and-Fees",
+    "accessed": "2026-12-06",
+    "conditions": "WATER CONNECTION FEE ONLY. Site development, electricity connection and other infrastructure charges are not published: NOT costed (enter a quote).",
+    "status": "verified"
+   }
+  },
+  "Sur (South Ash Sharqiyah)": {
+   "zone": "Sur Industrial City (Madayn)",
+   "power_system": "Main Interconnected System",
+   "regimes": [
+    "madayn",
+    "mainland",
+    "mainland_mfg"
+   ],
+   "default_regime": "madayn",
+   "electricity": "elec_mis_crt_hv_2026",
+   "water": "water_nama_commercial",
+   "gas": "gas_indicative_2026",
+   "land_lease": "madayn_industrial",
+   "infrastructure": {
+    "v": 1300,
+    "unit": "OMR",
+    "src": "Nama Water Services: non-residential water connection fee 1,300 OMR (+5% VAT) for building area >= 1001; electricity connection and site-development charges are not published (enter a quote).",
+    "url": "https://nws.nama.om/en-us/Services-and-Products/Services-Tariffs-and-Fees",
+    "accessed": "2026-12-06",
+    "conditions": "WATER CONNECTION FEE ONLY. Site development, electricity connection and other infrastructure charges are not published: NOT costed (enter a quote).",
+    "status": "verified"
+   }
+  },
+  "Al Mazunah Free Zone (Dhofar)": {
+   "zone": "Al Mazunah Free Zone (OPAZ)",
+   "power_system": "Dhofar Power System",
+   "regimes": [
+    "sez_fz_new",
+    "mazunah_fz_legacy"
+   ],
+   "default_regime": "sez_fz_new",
+   "electricity": "elec_dhofar",
+   "water": null,
+   "gas": "gas_indicative_2026",
+   "land_lease": "opaz_fz_indicative",
+   "infrastructure": {
+    "v": null,
+    "status": "missing",
+    "src": "No published figure found (2026-12-06). Enter a quote from the zone operator / utility.",
+    "url": ""
+   }
+  },
+  "Thumrait (Dhofar, inland)": {
+   "zone": "none (mainland)",
+   "power_system": "Dhofar Power System",
+   "regimes": [
+    "mainland",
+    "mainland_mfg"
+   ],
+   "default_regime": "mainland",
+   "electricity": "elec_dhofar",
+   "water": null,
+   "gas": "gas_indicative_2026",
+   "land_lease": null,
+   "infrastructure": {
+    "v": null,
+    "status": "missing",
+    "src": "No published figure found (2026-12-06). Enter a quote from the zone operator / utility.",
+    "url": ""
+   }
+  },
+  "Masirah Island": {
+   "zone": "none (mainland)",
+   "power_system": "Rural Areas system",
+   "regimes": [
+    "mainland",
+    "mainland_mfg"
+   ],
+   "default_regime": "mainland",
+   "electricity": null,
+   "water": null,
+   "gas": "gas_indicative_2026",
+   "land_lease": null,
+   "infrastructure": {
+    "v": null,
+    "status": "missing",
+    "src": "No published figure found (2026-12-06). Enter a quote from the zone operator / utility.",
+    "url": ""
+   }
+  }
+ }
+}

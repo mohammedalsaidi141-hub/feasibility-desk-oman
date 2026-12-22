@@ -1,0 +1,2305 @@
+{
+ "sites": [
+  {
+   "ok": true,
+   "engine_version": "0.2.0",
+   "process": "green_ammonia",
+   "product": "NH3",
+   "site": {
+    "name": "Thumrait (Dhofar, inland)",
+    "lat": 17.666,
+    "lon": 54.0246
+   },
+   "night_power_mode": "battery",
+   "optimised": true,
+   "lcox": {
+    "value": 1049.8972232592794,
+    "unit": "USD/t NH3"
+   },
+   "lcoh_usd_per_kg": 4.552802040485218,
+   "design": {
+    "pv_mw": 1550.0,
+    "wind_mw": 1400.0,
+    "el_mw": 1000.0,
+    "battery_mwh": 211.82728302948763,
+    "battery_mw": 18.34166844666414,
+    "synth_capacity_tpa": 892629.1177483374,
+    "h2_buffer_t": 1312.5504183956728
+   },
+   "production": {
+    "h2_t_yr": 131683.54089943456,
+    "product_t_yr": 741461.3789382577,
+    "el_cf": 0.795212250408686,
+    "pv_cf": 0.21618076388506247,
+    "wind_cf": 0.4793139886923476,
+    "curtail_frac": 0.15914853965711317,
+    "synth_cf": 0.8306488822688182,
+    "synth_min_load_frac": 0.3,
+    "grid_mwh_yr": 0.0,
+    "grid_share": 0.0,
+    "grid_co2_kg_per_t_product": 0.0,
+    "electrolyser_full_load_h": 6966.059313580089,
+    "stack_replacements": 3
+   },
+   "capex_usd": {
+    "PV": 1230700000.0,
+    "Wind": 1624000000.0,
+    "Electrolyser": 2000000000.0,
+    "Synthesis": 664116063.604763,
+    "H2 buffer": 656275209.1978364,
+    "Battery": 57828848.26705012
+   },
+   "capex_total_usd": 6232920121.069649,
+   "annual_usd": {
+    "PV": 125286923.59897076,
+    "Wind": 191890130.7586971,
+    "Electrolyser": 239421343.29888803,
+    "Synthesis": 79501780.02731107,
+    "H2 buffer": 72000393.98797402,
+    "Battery": 8386908.045964696,
+    "Electrolyser stacks": 59337092.36547874,
+    "Water": 2633670.8179886914,
+    "Grid power": 0.0
+   },
+   "breakdown_per_unit": {
+    "PV": 168.97295956045141,
+    "Wind": 258.79990004803204,
+    "Electrolyser": 322.904671908508,
+    "Synthesis": 107.22308981373293,
+    "H2 buffer": 97.10606112900396,
+    "Battery": 11.311321512085234,
+    "Electrolyser stacks": 80.02721928746583,
+    "Water": 3.552,
+    "Grid power": 0.0
+   },
+   "monthly": [
+    {
+     "month": "Jan",
+     "h2_t": 10390.191099874777,
+     "pv_cf": 0.20264213095261588,
+     "wind_cf": 0.4320935059672422,
+     "el_cf": 0.7387649316980855,
+     "curtail_frac": 0.19614378503046281
+    },
+    {
+     "month": "Feb",
+     "h2_t": 10731.650029337658,
+     "pv_cf": 0.24928310510088603,
+     "wind_cf": 0.5524646895394053,
+     "el_cf": 0.8447980454642294,
+     "curtail_frac": 0.27162496695837357
+    },
+    {
+     "month": "Mar",
+     "h2_t": 11412.752229237678,
+     "pv_cf": 0.22756598267555744,
+     "wind_cf": 0.5109608085436663,
+     "el_cf": 0.8114712270519802,
+     "curtail_frac": 0.24024698777819342
+    },
+    {
+     "month": "Apr",
+     "h2_t": 10255.90854047919,
+     "pv_cf": 0.2365722229234244,
+     "wind_cf": 0.37419225651989185,
+     "el_cf": 0.7535243913768739,
+     "curtail_frac": 0.1538720722539193
+    },
+    {
+     "month": "May",
+     "h2_t": 12767.382907976502,
+     "pv_cf": 0.2582268141474769,
+     "wind_cf": 0.5576895012892368,
+     "el_cf": 0.9077883814945659,
+     "curtail_frac": 0.23135019543684077
+    },
+    {
+     "month": "Jun",
+     "h2_t": 10799.980112146546,
+     "pv_cf": 0.22021501634709273,
+     "wind_cf": 0.4527336325790984,
+     "el_cf": 0.7934985387952116,
+     "curtail_frac": 0.18628917809659684
+    },
+    {
+     "month": "Jul",
+     "h2_t": 12788.100838336206,
+     "pv_cf": 0.1708720282608958,
+     "wind_cf": 0.6406283524778577,
+     "el_cf": 0.9092614708978298,
+     "curtail_frac": 0.21732207634866074
+    },
+    {
+     "month": "Aug",
+     "h2_t": 13629.231007310427,
+     "pv_cf": 0.20055767895234322,
+     "wind_cf": 0.6851807354618713,
+     "el_cf": 0.9690676347939806,
+     "curtail_frac": 0.23702516762511328
+    },
+    {
+     "month": "Sep",
+     "h2_t": 9956.899515131145,
+     "pv_cf": 0.21854881835757953,
+     "wind_cf": 0.3771940596683139,
+     "el_cf": 0.7315555338200521,
+     "curtail_frac": 0.15604906571607835
+    },
+    {
+     "month": "Oct",
+     "h2_t": 11179.17930162696,
+     "pv_cf": 0.21660782124694206,
+     "wind_cf": 0.44228923782429497,
+     "el_cf": 0.7948636895914868,
+     "curtail_frac": 0.16763585510678547
+    },
+    {
+     "month": "Nov",
+     "h2_t": 8130.764730761594,
+     "pv_cf": 0.19364527417984972,
+     "wind_cf": 0.32287125186379884,
+     "el_cf": 0.5973853531351228,
+     "curtail_frac": 0.2057840506191151
+    },
+    {
+     "month": "Dec",
+     "h2_t": 9641.500587215893,
+     "pv_cf": 0.20277308960238138,
+     "wind_cf": 0.3979597470381027,
+     "el_cf": 0.6855314261609149,
+     "curtail_frac": 0.21333665636852805
+    }
+   ],
+   "sensitivity": {
+    "swing": 0.2,
+    "base": 1049.8972232592794,
+    "rows": [
+     {
+      "key": "electrolyser.kwh_per_kg_h2",
+      "input": "Electrolyser energy use",
+      "low": 891.2419169891456,
+      "high": 1210.5006978534025,
+      "span": 319.2587808642569
+     },
+     {
+      "key": "plant.wacc",
+      "input": "WACC",
+      "low": 957.2108429593336,
+      "high": 1147.6986902679373,
+      "span": 190.4878473086037
+     },
+     {
+      "key": "electrolyser.capex_usd_per_kw",
+      "input": "Electrolyser capex",
+      "low": 969.3108450200846,
+      "high": 1130.4836014984742,
+      "span": 161.1727564783896
+     },
+     {
+      "key": "wind.capex_usd_per_kw",
+      "input": "Wind capex",
+      "low": 1010.5991195691535,
+      "high": 1089.1953269494054,
+      "span": 78.59620738025194
+     },
+     {
+      "key": "pv.capex_usd_per_kw",
+      "input": "PV capex",
+      "low": 1020.1163265773595,
+      "high": 1079.6781199411994,
+      "span": 59.56179336383991
+     },
+     {
+      "key": "synthesis.min_load_frac",
+      "input": "Loop minimum load",
+      "low": 1025.367986264583,
+      "high": 1077.3921361380442,
+      "span": 52.02414987346128
+     },
+     {
+      "key": "synthesis.capex_usd_per_tpa",
+      "input": "Synthesis capex",
+      "low": 1028.452605296533,
+      "high": 1071.341841222026,
+      "span": 42.88923592549304
+     },
+     {
+      "key": "storage.h2_buffer_usd_per_kg",
+      "input": "H2 buffer cost",
+      "low": 1030.4760110334787,
+      "high": 1069.3184354850803,
+      "span": 38.84242445160157
+     }
+    ]
+   },
+   "benchmark": {
+    "low": 720,
+    "high": 1400,
+    "unit": "USD/t NH3",
+    "year": 2020,
+    "src": "IRENA2022NH3 Annex H Table 14, p.143: renewable ammonia production cost 2020, low end 720, high end 1400 USD/t (new plants). Forward reference: IEA2023Oman printed p.26 - Oman 2030 LCOA USD 400/t (440-520 delivered).",
+    "verdict": "pass"
+   },
+   "assumptions_used": {
+    "plant.wacc": {
+     "v": 0.075,
+     "unit": "-/yr (real)",
+     "src": "IRENA2024RPGC Annex I, printed p.204: WACC for countries outside the benchmark set '7.5% elsewhere in 2023' (real, after tax). Range to test: 3.5-5% (IEA2023Oman Fig 2.5 notes, 2030) to 9% (IEA2024GHR pdf p.84). No Oman-specific value verified.",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "plant.life_yr": {
+     "v": 25,
+     "unit": "yr",
+     "src": "IEA2023Oman Fig 2.4/2.5/2.7 notes, printed pp.23-27: 'technical lifetime 25 years'; IEA2025GHRannex p.7: '25-year lifetime is assumed for all technologies'",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "plant.hub_height_m": {
+     "v": 110,
+     "unit": "m",
+     "src": "Bortolotti2019 abstract p.iii: IEA 3.4-MW reference turbine, 'hub height of 110 m'",
+     "year": 2019,
+     "status": "sourced"
+    },
+    "plant.wind_shear_alpha": {
+     "v": 0.143,
+     "unit": "-",
+     "src": "FLAGGED: 1/7 power law for open terrain (textbook, e.g. Manwell et al., Wind Energy Explained) - not checked against a source page. Matters less now that the wind mean is scaled to the Global Wind Atlas at 100 m.",
+     "year": null,
+     "status": "flagged"
+    },
+    "pv.capex_usd_per_kw": {
+     "v": 794,
+     "unit": "USD/kW",
+     "src": "IRENA2024RPGC Fig 3.6, printed p.93: utility PV total installed cost, Saudi Arabia 2023 = USD 794/kW (read from the chart label; global weighted average 758, printed p.32)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "pv.opex_usd_per_kw_yr": {
+     "v": 9.6,
+     "unit": "USD/kW/yr",
+     "src": "IRENA2024RPGC Annex Table A4, printed p.207: PV O&M, non-OECD, 2023 = USD 9.6/kW/yr",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "pv.tracking": {
+     "v": 1,
+     "unit": "flag",
+     "src": "design choice: horizontal N-S single-axis tracker (standard for utility PV in the Gulf)",
+     "year": null,
+     "status": "sourced"
+    },
+    "pv.tracker_max_deg": {
+     "v": 60,
+     "unit": "deg",
+     "src": "FLAGGED: typical single-axis tracker rotation limit +/-60 deg; not checked against a source page (small effect)",
+     "year": null,
+     "status": "flagged"
+    },
+    "pv.albedo": {
+     "v": 0.2,
+     "unit": "-",
+     "src": "DuffieBeckman2013: customary ground reflectance 0.2",
+     "year": 2013,
+     "status": "sourced"
+    },
+    "pv.noct_c": {
+     "v": 45,
+     "unit": "degC",
+     "src": "Dobos2014 thermal model section: INOCT 45 degC for open-rack arrays (PVWatts uses the Fuentes model; this engine uses the NOCT relation of DuffieBeckman2013 with that value)",
+     "year": 2014,
+     "status": "sourced"
+    },
+    "pv.temp_coeff_per_c": {
+     "v": -0.0047,
+     "unit": "1/degC",
+     "src": "Dobos2014 Table 3: 'standard' crystalline module, -0.47 %/degC (premium -0.35 %/degC for sensitivity)",
+     "year": 2014,
+     "status": "sourced"
+    },
+    "pv.system_losses": {
+     "v": 0.14,
+     "unit": "-",
+     "src": "Dobos2014 Table 6 'System Losses': soiling 2, shading 3, mismatch 2, wiring 2, connections 0.5, LID 1.5, nameplate 1, availability 3 -> total 14%",
+     "year": 2014,
+     "status": "sourced"
+    },
+    "pv.inverter_eff": {
+     "v": 0.96,
+     "unit": "-",
+     "src": "Dobos2014 Table 2: nominal inverter efficiency 96%",
+     "year": 2014,
+     "status": "sourced"
+    },
+    "wind.capex_usd_per_kw": {
+     "v": 1160,
+     "unit": "USD/kW",
+     "src": "IRENA2024RPGC printed p.64: onshore wind global weighted-average total installed cost fell 'from USD 2 272/kW to USD 1 160/kW' (2010-2023)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "wind.opex_usd_per_kw_yr": {
+     "v": 33,
+     "unit": "USD/kW/yr",
+     "src": "IRENA2024RPGC Annex Table A3, printed p.207: onshore wind O&M, other non-OECD = USD 33/kW/yr (NREL US: 43, Stehly2024 slide 29)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "wind.losses": {
+     "v": 0.188,
+     "unit": "-",
+     "src": "Stehly2024 slide 27, land-based reference project: 'Total losses 18.8%' (gross CF 57.7% -> net 46.9%)",
+     "year": 2024,
+     "status": "sourced"
+    },
+    "wind.cut_in_ms": {
+     "v": 4.0,
+     "unit": "m/s",
+     "src": "Bortolotti2019 Table 7 (operational data): cut-in 4.0 m/s",
+     "year": 2019,
+     "status": "sourced"
+    },
+    "wind.rated_ms": {
+     "v": 9.8,
+     "unit": "m/s",
+     "src": "Bortolotti2019 Table 7: rated wind speed 9.8 m/s",
+     "year": 2019,
+     "status": "sourced"
+    },
+    "wind.cut_out_ms": {
+     "v": 25.0,
+     "unit": "m/s",
+     "src": "Bortolotti2019 Table 7: cut-out 25.0 m/s. (The power curve between cut-in and rated is approximated as cubic, not the tabulated curve.)",
+     "year": 2019,
+     "status": "sourced"
+    },
+    "electrolyser.capex_usd_per_kw": {
+     "v": 2000,
+     "unit": "USD/kW",
+     "src": "IEA2024GHR printed p.77: installed system cost 'USD 2 000/kW for alkaline' (2023, outside China); China 750-1 300. IEA2025GHRannex p.6: 2000-2600 (2024), 1400-1820 (2030)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "electrolyser.opex_frac": {
+     "v": 0.03,
+     "unit": "frac capex/yr",
+     "src": "IEA2025GHRannex p.6: OPEX 3.0%; IEA2023Oman Fig 2.5 notes: 'annual OPEX 3% of CAPEX'",
+     "year": 2025,
+     "status": "sourced"
+    },
+    "electrolyser.kwh_per_kg_h2": {
+     "v": 52.9,
+     "unit": "kWh/kg",
+     "src": "IEA2025GHRannex p.6: system efficiency 63% (LHV) -> 33.33 kWh/kg / 0.63 = 52.9 kWh/kg",
+     "year": 2025,
+     "status": "sourced"
+    },
+    "electrolyser.min_load_frac": {
+     "v": 0.15,
+     "unit": "-",
+     "src": "IRENA2020H2 Table (alkaline), pdf p.65: 'Load range 15%-100%' (state of the art 2020)",
+     "year": 2020,
+     "status": "sourced"
+    },
+    "electrolyser.stack_life_h": {
+     "v": 50000,
+     "unit": "h",
+     "src": "IEA2025GHRannex p.6: stack lifetime 50 000 h (footnote: 'can reach up to 95000 hr')",
+     "year": 2025,
+     "status": "sourced"
+    },
+    "electrolyser.stack_replacement_frac": {
+     "v": 0.3,
+     "unit": "frac capex",
+     "src": "FLAGGED: stack replacement cost as share of installed system capex; typical literature value ~30% not verified against a source page",
+     "year": null,
+     "status": "flagged"
+    },
+    "synthesis.capex_usd_per_tpa": {
+     "v": 744,
+     "unit": "USD per t/yr NH3",
+     "src": "IEA2023Oman Fig 2.7 notes, printed p.27: 'Haber-Bosch synthesis CAPEX USD 40/GJ per year' x NH3 LHV 18.6 GJ/t = 744; inside IEA2025GHRannex p.7 range 560-980 USD/(t/yr) incl. ASU",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "synthesis.opex_frac": {
+     "v": 0.03,
+     "unit": "frac capex/yr",
+     "src": "IEA2023Oman Fig 2.7 notes, printed p.27: 'annual OPEX 3% of CAPEX' (IEA2025GHRannex p.7: 2.9%)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "synthesis.kwh_per_t_nh3": {
+     "v": 600,
+     "unit": "kWh/t",
+     "src": "IEA2025GHRannex p.7, 'Haber-Bosch (using hydrogen from electrolysis)' row: electricity 0.6 MWh/t NH3 (synthesis loop + ASU)",
+     "year": 2025,
+     "status": "sourced"
+    },
+    "synthesis.min_load_frac": {
+     "v": 0.3,
+     "unit": "-",
+     "src": "IRENA2022NH3 p.46: Haber-Bosch loop can be ramped down 'at least as far as 10-30% of nominal capacity' (Cheema and Krewer 2018; Ostuni and Zardi 2012) - conservative end used",
+     "year": 2022,
+     "status": "sourced"
+    },
+    "synthesis.h2_t_per_t_nh3": {
+     "v": 0.1776,
+     "unit": "t/t",
+     "src": "stoichiometry: 3 H2 + N2 -> 2 NH3 (3 x 2.016 / (2 x 17.031))",
+     "year": null,
+     "status": "sourced"
+    },
+    "storage.h2_buffer_usd_per_kg": {
+     "v": 500,
+     "unit": "USD/kg H2",
+     "src": "FLAGGED (lead): Armijo and Philibert (2020) IJHE 45(3) 1541-1558, doi 10.1016/j.ijhydene.2019.11.028 - reported buffer-storage costs 200-1500 USD/kg, 'current costs around 500 USD/kg' (seen only in a search snippet, not on the page). IRENA2022NH3 p.46: one-day storage costs USD 35-150 per t NH3.",
+     "year": 2020,
+     "status": "flagged"
+    },
+    "storage.h2_buffer_opex_frac": {
+     "v": 0.02,
+     "unit": "frac capex/yr",
+     "src": "FLAGGED: assumed 2%/yr fixed O&M on storage",
+     "year": null,
+     "status": "flagged"
+    },
+    "battery.capex_usd_per_kwh": {
+     "v": 273,
+     "unit": "USD/kWh",
+     "src": "IRENA2024RPGC Executive Summary p.14: battery storage project costs 'declined 89%, from USD 2 511/kWh to USD 273/kWh' (2010-2023). Upper sensitivity: Cole2023 printed p.4, 2022 starting point USD 482/kWh (4-h)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "battery.opex_frac": {
+     "v": 0.025,
+     "unit": "frac capex/yr",
+     "src": "Cole2023 printed p.7: fixed O&M 2.5% of capex per year",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "battery.rte": {
+     "v": 0.85,
+     "unit": "-",
+     "src": "Cole2023 printed p.8: 'round-trip efficiency is chosen to be 85%'",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "battery.life_yr": {
+     "v": 15,
+     "unit": "yr",
+     "src": "Cole2023 printed p.8: 'lifetime we selected is 15 years'",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "grid.price_usd_per_mwh": {
+     "v": 54.6,
+     "unit": "USD/MWh",
+     "src": "Nama2024 CRT sheet: flat tariff, high voltage (132-400 kV) = 21 Bz/kWh x 2.6008 USD/OMR = 54.6 USD/MWh (IEA2023Oman printed p.35: gas-fired LCOE 30-40 USD/MWh)",
+     "year": 2024,
+     "status": "sourced"
+    },
+    "grid.co2_kg_per_mwh": {
+     "v": 542,
+     "unit": "kg/MWh",
+     "src": "Ember2026 via OWID: Oman 2023 = 542.4 gCO2e/kWh (lifecycle basis, not direct combustion)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "water.l_per_kg_h2": {
+     "v": 10,
+     "unit": "L/kg",
+     "src": "IEA2023Oman Box 2.1, printed p.21: 'typically around 10 litres of purified water is needed to produce 1 kg of hydrogen'",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "water.usd_per_m3": {
+     "v": 2.0,
+     "unit": "USD/m3",
+     "src": "IRENA2022NH3 Annex D Table 12, p.135: 'maximum cost of desalination is around USD 0.02 per kilogram of hydrogen' (Salmon and Banares-Alcantara 2021) / 10 L/kg = 2.0 USD/m3 (upper bound; IEA2023Oman Box 2.1: RO adds < USD 0.1/kg H2)",
+     "year": 2022,
+     "status": "sourced"
+    }
+   },
+   "flagged_inputs": [
+    "electrolyser.stack_replacement_frac",
+    "plant.wind_shear_alpha",
+    "pv.tracker_max_deg",
+    "storage.h2_buffer_opex_frac",
+    "storage.h2_buffer_usd_per_kg"
+   ],
+   "data_source": {
+    "resource": "NASA POWER hourly API v2, community=RE, time-standard=UTC",
+    "year": 2023,
+    "hours": 8760,
+    "retrieved": "2026-09-30",
+    "wind_scale": 1.2198,
+    "nasa_ws100_mean_ms": 6.87,
+    "ws100_used_mean_ms": 8.38
+   },
+   "warnings": [],
+   "config": {
+    "process": "green_ammonia",
+    "site": "Thumrait (Dhofar, inland)",
+    "year": 2023,
+    "design": {
+     "el_mw": 1000.0,
+     "pv_mw": null,
+     "wind_mw": null
+    },
+    "optimise": {
+     "step": 0.1,
+     "max_ratio": 3.0
+    },
+    "night_power": {
+     "mode": "battery"
+    },
+    "wind_correction": "gwa",
+    "overrides": {},
+    "sensitivity": {
+     "swing": 0.2
+    }
+   }
+  },
+  {
+   "ok": true,
+   "engine_version": "0.2.0",
+   "process": "green_ammonia",
+   "product": "NH3",
+   "site": {
+    "name": "Duqm (Al Wusta)",
+    "lat": 19.6664,
+    "lon": 57.705
+   },
+   "night_power_mode": "battery",
+   "optimised": true,
+   "lcox": {
+    "value": 1325.891674709028,
+    "unit": "USD/t NH3"
+   },
+   "lcoh_usd_per_kg": 5.1684100331035525,
+   "design": {
+    "pv_mw": 1750.0,
+    "wind_mw": 1700.0,
+    "el_mw": 1000.0,
+    "battery_mwh": 258.78337698602223,
+    "battery_mw": 18.12417420686746,
+    "synth_capacity_tpa": 882044.8605175266,
+    "h2_buffer_t": 3247.9304122102076
+   },
+   "production": {
+    "h2_t_yr": 126001.57803471893,
+    "product_t_yr": 709468.344790084,
+    "el_cf": 0.7608999404151405,
+    "pv_cf": 0.21300701636195643,
+    "wind_cf": 0.4215269075164708,
+    "curtail_frac": 0.2569076036065552,
+    "synth_cf": 0.8043449676400972,
+    "synth_min_load_frac": 0.3,
+    "grid_mwh_yr": 0.0,
+    "grid_share": 0.0,
+    "grid_co2_kg_per_t_product": 0.0,
+    "electrolyser_full_load_h": 6665.483478036631,
+    "stack_replacements": 3
+   },
+   "capex_usd": {
+    "PV": 1389500000.0,
+    "Wind": 1972000000.0,
+    "Electrolyser": 2000000000.0,
+    "Synthesis": 656241376.2250398,
+    "H2 buffer": 1623965206.1051037,
+    "Battery": 70647861.91718407
+   },
+   "capex_total_usd": 7712354444.247327,
+   "annual_usd": {
+    "PV": 141452978.25690246,
+    "Wind": 233009444.49270362,
+    "Electrolyser": 239421343.29888803,
+    "Synthesis": 78559095.912055,
+    "H2 buffer": 178166313.4971187,
+    "Battery": 10246047.419226227,
+    "Electrolyser stacks": 57302917.389178224,
+    "Water": 2520031.560694379,
+    "Grid power": 0.0
+   },
+   "breakdown_per_unit": {
+    "PV": 199.37884374355738,
+    "Wind": 328.42824659308224,
+    "Electrolyser": 337.46585743684943,
+    "Synthesis": 110.72952935666058,
+    "H2 buffer": 251.12651579942468,
+    "Battery": 14.441866919739464,
+    "Electrolyser stacks": 80.76881485971427,
+    "Water": 3.5520000000000005,
+    "Grid power": 0.0
+   },
+   "monthly": [
+    {
+     "month": "Jan",
+     "h2_t": 9223.7903435088,
+     "pv_cf": 0.18733803711084948,
+     "wind_cf": 0.33095141164005765,
+     "el_cf": 0.6558313295317413,
+     "curtail_frac": 0.2634906767106743
+    },
+    {
+     "month": "Feb",
+     "h2_t": 7644.400537250964,
+     "pv_cf": 0.2394339340905376,
+     "wind_cf": 0.2045397968647907,
+     "el_cf": 0.6017690303877619,
+     "curtail_frac": 0.21514567829155373
+    },
+    {
+     "month": "Mar",
+     "h2_t": 9645.510290426555,
+     "pv_cf": 0.22927257703541545,
+     "wind_cf": 0.30162614677125205,
+     "el_cf": 0.6858165246822107,
+     "curtail_frac": 0.24964668139227386
+    },
+    {
+     "month": "Apr",
+     "h2_t": 10392.715680463278,
+     "pv_cf": 0.23209677429408151,
+     "wind_cf": 0.3617851067366009,
+     "el_cf": 0.7635759159673714,
+     "curtail_frac": 0.2522787917983833
+    },
+    {
+     "month": "May",
+     "h2_t": 12499.16634950539,
+     "pv_cf": 0.25852433455583346,
+     "wind_cf": 0.5586964301812131,
+     "el_cf": 0.8887176073774667,
+     "curtail_frac": 0.3661983696766927
+    },
+    {
+     "month": "Jun",
+     "h2_t": 12629.482536056747,
+     "pv_cf": 0.22259146277467717,
+     "wind_cf": 0.5936815376487002,
+     "el_cf": 0.9279161474408361,
+     "curtail_frac": 0.33663115241203245
+    },
+    {
+     "month": "Jul",
+     "h2_t": 13412.338112260028,
+     "pv_cf": 0.18940299651369258,
+     "wind_cf": 0.7104725038682898,
+     "el_cf": 0.9536460835195637,
+     "curtail_frac": 0.38045098778064623
+    },
+    {
+     "month": "Aug",
+     "h2_t": 14053.258254804361,
+     "pv_cf": 0.21304735699919744,
+     "wind_cf": 0.7908715858528624,
+     "el_cf": 0.9992168839773531,
+     "curtail_frac": 0.41815151339981094
+    },
+    {
+     "month": "Sep",
+     "h2_t": 12013.39614250119,
+     "pv_cf": 0.21921410556125095,
+     "wind_cf": 0.4666446766306647,
+     "el_cf": 0.8826509110254346,
+     "curtail_frac": 0.2500336175835719
+    },
+    {
+     "month": "Oct",
+     "h2_t": 9357.872328901707,
+     "pv_cf": 0.20779977796799998,
+     "wind_cf": 0.25651820121469554,
+     "el_cf": 0.6653648470415326,
+     "curtail_frac": 0.16801372146892768
+    },
+    {
+     "month": "Nov",
+     "h2_t": 6731.024056595558,
+     "pv_cf": 0.17269479932486004,
+     "wind_cf": 0.1750862953204625,
+     "el_cf": 0.4945432952693125,
+     "curtail_frac": 0.1755723818127829
+    },
+    {
+     "month": "Dec",
+     "h2_t": 8398.623402444342,
+     "pv_cf": 0.18705029268581674,
+     "wind_cf": 0.28358237986533436,
+     "el_cf": 0.597160185469497,
+     "curtail_frac": 0.26224427286815255
+    }
+   ],
+   "sensitivity": {
+    "swing": 0.2,
+    "base": 1325.891674709028,
+    "rows": [
+     {
+      "key": "electrolyser.kwh_per_kg_h2",
+      "input": "Electrolyser energy use",
+      "low": 1146.901331988659,
+      "high": 1508.324914858862,
+      "span": 361.42358287020306
+     },
+     {
+      "key": "plant.wacc",
+      "input": "WACC",
+      "low": 1205.3859189147934,
+      "high": 1453.1310430192382,
+      "span": 247.7451241044448
+     },
+     {
+      "key": "electrolyser.capex_usd_per_kw",
+      "input": "Electrolyser capex",
+      "low": 1242.244740249715,
+      "high": 1409.5386091683408,
+      "span": 167.29386891862578
+     },
+     {
+      "key": "synthesis.min_load_frac",
+      "input": "Loop minimum load",
+      "low": 1264.573983559785,
+      "high": 1393.540217350482,
+      "span": 128.96623379069706
+     },
+     {
+      "key": "storage.h2_buffer_usd_per_kg",
+      "input": "H2 buffer cost",
+      "low": 1275.666371549143,
+      "high": 1376.116977868913,
+      "span": 100.45060631977003
+     },
+     {
+      "key": "wind.capex_usd_per_kw",
+      "input": "Wind capex",
+      "low": 1276.020684469133,
+      "high": 1375.762664948923,
+      "span": 99.74198047979007
+     },
+     {
+      "key": "pv.capex_usd_per_kw",
+      "input": "PV capex",
+      "low": 1290.7518466469924,
+      "high": 1361.0315027710635,
+      "span": 70.27965612407115
+     },
+     {
+      "key": "synthesis.capex_usd_per_tpa",
+      "input": "Synthesis capex",
+      "low": 1303.745768837696,
+      "high": 1348.03758058036,
+      "span": 44.291811742664095
+     }
+    ]
+   },
+   "benchmark": {
+    "low": 720,
+    "high": 1400,
+    "unit": "USD/t NH3",
+    "year": 2020,
+    "src": "IRENA2022NH3 Annex H Table 14, p.143: renewable ammonia production cost 2020, low end 720, high end 1400 USD/t (new plants). Forward reference: IEA2023Oman printed p.26 - Oman 2030 LCOA USD 400/t (440-520 delivered).",
+    "verdict": "pass"
+   },
+   "assumptions_used": {
+    "plant.wacc": {
+     "v": 0.075,
+     "unit": "-/yr (real)",
+     "src": "IRENA2024RPGC Annex I, printed p.204: WACC for countries outside the benchmark set '7.5% elsewhere in 2023' (real, after tax). Range to test: 3.5-5% (IEA2023Oman Fig 2.5 notes, 2030) to 9% (IEA2024GHR pdf p.84). No Oman-specific value verified.",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "plant.life_yr": {
+     "v": 25,
+     "unit": "yr",
+     "src": "IEA2023Oman Fig 2.4/2.5/2.7 notes, printed pp.23-27: 'technical lifetime 25 years'; IEA2025GHRannex p.7: '25-year lifetime is assumed for all technologies'",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "plant.hub_height_m": {
+     "v": 110,
+     "unit": "m",
+     "src": "Bortolotti2019 abstract p.iii: IEA 3.4-MW reference turbine, 'hub height of 110 m'",
+     "year": 2019,
+     "status": "sourced"
+    },
+    "plant.wind_shear_alpha": {
+     "v": 0.143,
+     "unit": "-",
+     "src": "FLAGGED: 1/7 power law for open terrain (textbook, e.g. Manwell et al., Wind Energy Explained) - not checked against a source page. Matters less now that the wind mean is scaled to the Global Wind Atlas at 100 m.",
+     "year": null,
+     "status": "flagged"
+    },
+    "pv.capex_usd_per_kw": {
+     "v": 794,
+     "unit": "USD/kW",
+     "src": "IRENA2024RPGC Fig 3.6, printed p.93: utility PV total installed cost, Saudi Arabia 2023 = USD 794/kW (read from the chart label; global weighted average 758, printed p.32)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "pv.opex_usd_per_kw_yr": {
+     "v": 9.6,
+     "unit": "USD/kW/yr",
+     "src": "IRENA2024RPGC Annex Table A4, printed p.207: PV O&M, non-OECD, 2023 = USD 9.6/kW/yr",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "pv.tracking": {
+     "v": 1,
+     "unit": "flag",
+     "src": "design choice: horizontal N-S single-axis tracker (standard for utility PV in the Gulf)",
+     "year": null,
+     "status": "sourced"
+    },
+    "pv.tracker_max_deg": {
+     "v": 60,
+     "unit": "deg",
+     "src": "FLAGGED: typical single-axis tracker rotation limit +/-60 deg; not checked against a source page (small effect)",
+     "year": null,
+     "status": "flagged"
+    },
+    "pv.albedo": {
+     "v": 0.2,
+     "unit": "-",
+     "src": "DuffieBeckman2013: customary ground reflectance 0.2",
+     "year": 2013,
+     "status": "sourced"
+    },
+    "pv.noct_c": {
+     "v": 45,
+     "unit": "degC",
+     "src": "Dobos2014 thermal model section: INOCT 45 degC for open-rack arrays (PVWatts uses the Fuentes model; this engine uses the NOCT relation of DuffieBeckman2013 with that value)",
+     "year": 2014,
+     "status": "sourced"
+    },
+    "pv.temp_coeff_per_c": {
+     "v": -0.0047,
+     "unit": "1/degC",
+     "src": "Dobos2014 Table 3: 'standard' crystalline module, -0.47 %/degC (premium -0.35 %/degC for sensitivity)",
+     "year": 2014,
+     "status": "sourced"
+    },
+    "pv.system_losses": {
+     "v": 0.14,
+     "unit": "-",
+     "src": "Dobos2014 Table 6 'System Losses': soiling 2, shading 3, mismatch 2, wiring 2, connections 0.5, LID 1.5, nameplate 1, availability 3 -> total 14%",
+     "year": 2014,
+     "status": "sourced"
+    },
+    "pv.inverter_eff": {
+     "v": 0.96,
+     "unit": "-",
+     "src": "Dobos2014 Table 2: nominal inverter efficiency 96%",
+     "year": 2014,
+     "status": "sourced"
+    },
+    "wind.capex_usd_per_kw": {
+     "v": 1160,
+     "unit": "USD/kW",
+     "src": "IRENA2024RPGC printed p.64: onshore wind global weighted-average total installed cost fell 'from USD 2 272/kW to USD 1 160/kW' (2010-2023)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "wind.opex_usd_per_kw_yr": {
+     "v": 33,
+     "unit": "USD/kW/yr",
+     "src": "IRENA2024RPGC Annex Table A3, printed p.207: onshore wind O&M, other non-OECD = USD 33/kW/yr (NREL US: 43, Stehly2024 slide 29)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "wind.losses": {
+     "v": 0.188,
+     "unit": "-",
+     "src": "Stehly2024 slide 27, land-based reference project: 'Total losses 18.8%' (gross CF 57.7% -> net 46.9%)",
+     "year": 2024,
+     "status": "sourced"
+    },
+    "wind.cut_in_ms": {
+     "v": 4.0,
+     "unit": "m/s",
+     "src": "Bortolotti2019 Table 7 (operational data): cut-in 4.0 m/s",
+     "year": 2019,
+     "status": "sourced"
+    },
+    "wind.rated_ms": {
+     "v": 9.8,
+     "unit": "m/s",
+     "src": "Bortolotti2019 Table 7: rated wind speed 9.8 m/s",
+     "year": 2019,
+     "status": "sourced"
+    },
+    "wind.cut_out_ms": {
+     "v": 25.0,
+     "unit": "m/s",
+     "src": "Bortolotti2019 Table 7: cut-out 25.0 m/s. (The power curve between cut-in and rated is approximated as cubic, not the tabulated curve.)",
+     "year": 2019,
+     "status": "sourced"
+    },
+    "electrolyser.capex_usd_per_kw": {
+     "v": 2000,
+     "unit": "USD/kW",
+     "src": "IEA2024GHR printed p.77: installed system cost 'USD 2 000/kW for alkaline' (2023, outside China); China 750-1 300. IEA2025GHRannex p.6: 2000-2600 (2024), 1400-1820 (2030)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "electrolyser.opex_frac": {
+     "v": 0.03,
+     "unit": "frac capex/yr",
+     "src": "IEA2025GHRannex p.6: OPEX 3.0%; IEA2023Oman Fig 2.5 notes: 'annual OPEX 3% of CAPEX'",
+     "year": 2025,
+     "status": "sourced"
+    },
+    "electrolyser.kwh_per_kg_h2": {
+     "v": 52.9,
+     "unit": "kWh/kg",
+     "src": "IEA2025GHRannex p.6: system efficiency 63% (LHV) -> 33.33 kWh/kg / 0.63 = 52.9 kWh/kg",
+     "year": 2025,
+     "status": "sourced"
+    },
+    "electrolyser.min_load_frac": {
+     "v": 0.15,
+     "unit": "-",
+     "src": "IRENA2020H2 Table (alkaline), pdf p.65: 'Load range 15%-100%' (state of the art 2020)",
+     "year": 2020,
+     "status": "sourced"
+    },
+    "electrolyser.stack_life_h": {
+     "v": 50000,
+     "unit": "h",
+     "src": "IEA2025GHRannex p.6: stack lifetime 50 000 h (footnote: 'can reach up to 95000 hr')",
+     "year": 2025,
+     "status": "sourced"
+    },
+    "electrolyser.stack_replacement_frac": {
+     "v": 0.3,
+     "unit": "frac capex",
+     "src": "FLAGGED: stack replacement cost as share of installed system capex; typical literature value ~30% not verified against a source page",
+     "year": null,
+     "status": "flagged"
+    },
+    "synthesis.capex_usd_per_tpa": {
+     "v": 744,
+     "unit": "USD per t/yr NH3",
+     "src": "IEA2023Oman Fig 2.7 notes, printed p.27: 'Haber-Bosch synthesis CAPEX USD 40/GJ per year' x NH3 LHV 18.6 GJ/t = 744; inside IEA2025GHRannex p.7 range 560-980 USD/(t/yr) incl. ASU",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "synthesis.opex_frac": {
+     "v": 0.03,
+     "unit": "frac capex/yr",
+     "src": "IEA2023Oman Fig 2.7 notes, printed p.27: 'annual OPEX 3% of CAPEX' (IEA2025GHRannex p.7: 2.9%)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "synthesis.kwh_per_t_nh3": {
+     "v": 600,
+     "unit": "kWh/t",
+     "src": "IEA2025GHRannex p.7, 'Haber-Bosch (using hydrogen from electrolysis)' row: electricity 0.6 MWh/t NH3 (synthesis loop + ASU)",
+     "year": 2025,
+     "status": "sourced"
+    },
+    "synthesis.min_load_frac": {
+     "v": 0.3,
+     "unit": "-",
+     "src": "IRENA2022NH3 p.46: Haber-Bosch loop can be ramped down 'at least as far as 10-30% of nominal capacity' (Cheema and Krewer 2018; Ostuni and Zardi 2012) - conservative end used",
+     "year": 2022,
+     "status": "sourced"
+    },
+    "synthesis.h2_t_per_t_nh3": {
+     "v": 0.1776,
+     "unit": "t/t",
+     "src": "stoichiometry: 3 H2 + N2 -> 2 NH3 (3 x 2.016 / (2 x 17.031))",
+     "year": null,
+     "status": "sourced"
+    },
+    "storage.h2_buffer_usd_per_kg": {
+     "v": 500,
+     "unit": "USD/kg H2",
+     "src": "FLAGGED (lead): Armijo and Philibert (2020) IJHE 45(3) 1541-1558, doi 10.1016/j.ijhydene.2019.11.028 - reported buffer-storage costs 200-1500 USD/kg, 'current costs around 500 USD/kg' (seen only in a search snippet, not on the page). IRENA2022NH3 p.46: one-day storage costs USD 35-150 per t NH3.",
+     "year": 2020,
+     "status": "flagged"
+    },
+    "storage.h2_buffer_opex_frac": {
+     "v": 0.02,
+     "unit": "frac capex/yr",
+     "src": "FLAGGED: assumed 2%/yr fixed O&M on storage",
+     "year": null,
+     "status": "flagged"
+    },
+    "battery.capex_usd_per_kwh": {
+     "v": 273,
+     "unit": "USD/kWh",
+     "src": "IRENA2024RPGC Executive Summary p.14: battery storage project costs 'declined 89%, from USD 2 511/kWh to USD 273/kWh' (2010-2023). Upper sensitivity: Cole2023 printed p.4, 2022 starting point USD 482/kWh (4-h)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "battery.opex_frac": {
+     "v": 0.025,
+     "unit": "frac capex/yr",
+     "src": "Cole2023 printed p.7: fixed O&M 2.5% of capex per year",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "battery.rte": {
+     "v": 0.85,
+     "unit": "-",
+     "src": "Cole2023 printed p.8: 'round-trip efficiency is chosen to be 85%'",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "battery.life_yr": {
+     "v": 15,
+     "unit": "yr",
+     "src": "Cole2023 printed p.8: 'lifetime we selected is 15 years'",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "grid.price_usd_per_mwh": {
+     "v": 54.6,
+     "unit": "USD/MWh",
+     "src": "Nama2024 CRT sheet: flat tariff, high voltage (132-400 kV) = 21 Bz/kWh x 2.6008 USD/OMR = 54.6 USD/MWh (IEA2023Oman printed p.35: gas-fired LCOE 30-40 USD/MWh)",
+     "year": 2024,
+     "status": "sourced"
+    },
+    "grid.co2_kg_per_mwh": {
+     "v": 542,
+     "unit": "kg/MWh",
+     "src": "Ember2026 via OWID: Oman 2023 = 542.4 gCO2e/kWh (lifecycle basis, not direct combustion)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "water.l_per_kg_h2": {
+     "v": 10,
+     "unit": "L/kg",
+     "src": "IEA2023Oman Box 2.1, printed p.21: 'typically around 10 litres of purified water is needed to produce 1 kg of hydrogen'",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "water.usd_per_m3": {
+     "v": 2.0,
+     "unit": "USD/m3",
+     "src": "IRENA2022NH3 Annex D Table 12, p.135: 'maximum cost of desalination is around USD 0.02 per kilogram of hydrogen' (Salmon and Banares-Alcantara 2021) / 10 L/kg = 2.0 USD/m3 (upper bound; IEA2023Oman Box 2.1: RO adds < USD 0.1/kg H2)",
+     "year": 2022,
+     "status": "sourced"
+    }
+   },
+   "flagged_inputs": [
+    "electrolyser.stack_replacement_frac",
+    "plant.wind_shear_alpha",
+    "pv.tracker_max_deg",
+    "storage.h2_buffer_opex_frac",
+    "storage.h2_buffer_usd_per_kg"
+   ],
+   "data_source": {
+    "resource": "NASA POWER hourly API v2, community=RE, time-standard=UTC",
+    "year": 2023,
+    "hours": 8760,
+    "retrieved": "2026-09-30",
+    "wind_scale": 1.1182,
+    "nasa_ws100_mean_ms": 7.056,
+    "ws100_used_mean_ms": 7.89
+   },
+   "warnings": [],
+   "config": {
+    "process": "green_ammonia",
+    "site": "Duqm (Al Wusta)",
+    "year": 2023,
+    "design": {
+     "el_mw": 1000.0,
+     "pv_mw": null,
+     "wind_mw": null
+    },
+    "optimise": {
+     "step": 0.1,
+     "max_ratio": 3.0
+    },
+    "night_power": {
+     "mode": "battery"
+    },
+    "wind_correction": "gwa",
+    "overrides": {},
+    "sensitivity": {
+     "swing": 0.2
+    }
+   }
+  },
+  {
+   "ok": true,
+   "engine_version": "0.2.0",
+   "process": "green_ammonia",
+   "product": "NH3",
+   "site": {
+    "name": "Masirah Island",
+    "lat": 20.6754,
+    "lon": 58.8903
+   },
+   "night_power_mode": "battery",
+   "optimised": true,
+   "lcox": {
+    "value": 1488.6272296740142,
+    "unit": "USD/t NH3"
+   },
+   "lcoh_usd_per_kg": 5.697306104118085,
+   "design": {
+    "pv_mw": 2050.0,
+    "wind_mw": 2000.0,
+    "el_mw": 1000.0,
+    "battery_mwh": 266.2437908721793,
+    "battery_mw": 17.980959832256357,
+    "synth_capacity_tpa": 875074.8211434282,
+    "h2_buffer_t": 4027.392758748698
+   },
+   "production": {
+    "h2_t_yr": 125086.10970870955,
+    "product_t_yr": 704313.6807922835,
+    "el_cf": 0.7553715985834171,
+    "pv_cf": 0.2043611509641738,
+    "wind_cf": 0.393879088186149,
+    "curtail_frac": 0.33404057618576666,
+    "synth_cf": 0.8048610973310631,
+    "synth_min_load_frac": 0.3,
+    "grid_mwh_yr": 0.0,
+    "grid_share": 0.0,
+    "grid_co2_kg_per_t_product": 0.0,
+    "electrolyser_full_load_h": 6617.055203590734,
+    "stack_replacements": 3
+   },
+   "capex_usd": {
+    "PV": 1627700000.0,
+    "Wind": 2320000000.0,
+    "Electrolyser": 2000000000.0,
+    "Synthesis": 651055666.9307106,
+    "H2 buffer": 2013696379.374349,
+    "Battery": 72684554.90810496
+   },
+   "capex_total_usd": 8685136601.213165,
+   "annual_usd": {
+    "PV": 165702060.2438,
+    "Wind": 274128758.2267101,
+    "Electrolyser": 239421343.29888803,
+    "Synthesis": 77938311.16945207,
+    "H2 buffer": 220923982.27921346,
+    "Battery": 10541428.657908913,
+    "Electrolyser stacks": 57302917.389178224,
+    "Water": 2501722.194174191,
+    "Grid power": 0.0
+   },
+   "breakdown_per_unit": {
+    "PV": 235.26741672460702,
+    "Wind": 389.21401884220427,
+    "Electrolyser": 339.93567046654925,
+    "Synthesis": 110.65852232456872,
+    "H2 buffer": 313.67271189549484,
+    "Battery": 14.96695143852785,
+    "Electrolyser stacks": 81.35993798206232,
+    "Water": 3.552,
+    "Grid power": 0.0
+   },
+   "monthly": [
+    {
+     "month": "Jan",
+     "h2_t": 9543.43670379003,
+     "pv_cf": 0.17876084456175872,
+     "wind_cf": 0.2976261097836948,
+     "el_cf": 0.6785588731592641,
+     "curtail_frac": 0.29442607788034125
+    },
+    {
+     "month": "Feb",
+     "h2_t": 6472.83146920162,
+     "pv_cf": 0.230727294387558,
+     "wind_cf": 0.09359174158675018,
+     "el_cf": 0.5095428344059013,
+     "curtail_frac": 0.2281693956863199
+    },
+    {
+     "month": "Mar",
+     "h2_t": 9704.34828241049,
+     "pv_cf": 0.22090282241398163,
+     "wind_cf": 0.26846488520553813,
+     "el_cf": 0.6900000324455846,
+     "curtail_frac": 0.3028757455255545
+    },
+    {
+     "month": "Apr",
+     "h2_t": 11027.360062409687,
+     "pv_cf": 0.23265947013297555,
+     "wind_cf": 0.3766313781376132,
+     "el_cf": 0.8102046490298228,
+     "curtail_frac": 0.3414119756852476
+    },
+    {
+     "month": "May",
+     "h2_t": 12691.646270126574,
+     "pv_cf": 0.25057182434017605,
+     "wind_cf": 0.5697991719602412,
+     "el_cf": 0.902403343668946,
+     "curtail_frac": 0.4541708099680477
+    },
+    {
+     "month": "Jun",
+     "h2_t": 13093.236217022177,
+     "pv_cf": 0.2122085543354514,
+     "wind_cf": 0.6460233801931048,
+     "el_cf": 0.9619891609451016,
+     "curtail_frac": 0.44299491762336796
+    },
+    {
+     "month": "Jul",
+     "h2_t": 12729.143708251984,
+     "pv_cf": 0.18202289404922686,
+     "wind_cf": 0.6573692681765575,
+     "el_cf": 0.9050694921593144,
+     "curtail_frac": 0.4637850086991173
+    },
+    {
+     "month": "Aug",
+     "h2_t": 14043.40935761924,
+     "pv_cf": 0.19143656022619507,
+     "wind_cf": 0.7926021903657812,
+     "el_cf": 0.9985166062070671,
+     "curtail_frac": 0.49509926180220243
+    },
+    {
+     "month": "Sep",
+     "h2_t": 11889.032170662138,
+     "pv_cf": 0.2070165760357668,
+     "wind_cf": 0.4424113821098792,
+     "el_cf": 0.8735136136500375,
+     "curtail_frac": 0.3327916947235605
+    },
+    {
+     "month": "Oct",
+     "h2_t": 9102.990926646602,
+     "pv_cf": 0.19245329198757813,
+     "wind_cf": 0.23032492698233387,
+     "el_cf": 0.6472422312091469,
+     "curtail_frac": 0.2431500848332806
+    },
+    {
+     "month": "Nov",
+     "h2_t": 6712.704020962479,
+     "pv_cf": 0.1754494585028969,
+     "wind_cf": 0.12189769336031893,
+     "el_cf": 0.49319728154016,
+     "curtail_frac": 0.18272670406689628
+    },
+    {
+     "month": "Dec",
+     "h2_t": 8075.970519606516,
+     "pv_cf": 0.1809947975455705,
+     "wind_cf": 0.20111613815449436,
+     "el_cf": 0.5742188716225601,
+     "curtail_frac": 0.25741632920678725
+    }
+   ],
+   "sensitivity": {
+    "swing": 0.2,
+    "base": 1488.6272296740142,
+    "rows": [
+     {
+      "key": "electrolyser.kwh_per_kg_h2",
+      "input": "Electrolyser energy use",
+      "low": 1290.0915929044895,
+      "high": 1689.0274544402077,
+      "span": 398.93586153571823
+     },
+     {
+      "key": "plant.wacc",
+      "input": "WACC",
+      "low": 1351.384865523957,
+      "high": 1633.4971139727334,
+      "span": 282.1122484487764
+     },
+     {
+      "key": "electrolyser.capex_usd_per_kw",
+      "input": "Electrolyser capex",
+      "low": 1404.368107984292,
+      "high": 1572.8863513637368,
+      "span": 168.5182433794448
+     },
+     {
+      "key": "synthesis.min_load_frac",
+      "input": "Loop minimum load",
+      "low": 1414.1061702096154,
+      "high": 1567.1105641440222,
+      "span": 153.00439393440683
+     },
+     {
+      "key": "storage.h2_buffer_usd_per_kg",
+      "input": "H2 buffer cost",
+      "low": 1425.8926872949153,
+      "high": 1551.3617720531133,
+      "span": 125.46908475819805
+     },
+     {
+      "key": "wind.capex_usd_per_kw",
+      "input": "Wind capex",
+      "low": 1429.5260752018803,
+      "high": 1547.7283841461485,
+      "span": 118.20230894426822
+     },
+     {
+      "key": "pv.capex_usd_per_kw",
+      "input": "PV capex",
+      "low": 1447.1621653919917,
+      "high": 1530.0922939560369,
+      "span": 82.93012856404516
+     },
+     {
+      "key": "synthesis.capex_usd_per_tpa",
+      "input": "Synthesis capex",
+      "low": 1466.4955252091004,
+      "high": 1510.758934138928,
+      "span": 44.26340892982762
+     }
+    ]
+   },
+   "benchmark": {
+    "low": 720,
+    "high": 1400,
+    "unit": "USD/t NH3",
+    "year": 2020,
+    "src": "IRENA2022NH3 Annex H Table 14, p.143: renewable ammonia production cost 2020, low end 720, high end 1400 USD/t (new plants). Forward reference: IEA2023Oman printed p.26 - Oman 2030 LCOA USD 400/t (440-520 delivered).",
+    "verdict": "above_band"
+   },
+   "assumptions_used": {
+    "plant.wacc": {
+     "v": 0.075,
+     "unit": "-/yr (real)",
+     "src": "IRENA2024RPGC Annex I, printed p.204: WACC for countries outside the benchmark set '7.5% elsewhere in 2023' (real, after tax). Range to test: 3.5-5% (IEA2023Oman Fig 2.5 notes, 2030) to 9% (IEA2024GHR pdf p.84). No Oman-specific value verified.",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "plant.life_yr": {
+     "v": 25,
+     "unit": "yr",
+     "src": "IEA2023Oman Fig 2.4/2.5/2.7 notes, printed pp.23-27: 'technical lifetime 25 years'; IEA2025GHRannex p.7: '25-year lifetime is assumed for all technologies'",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "plant.hub_height_m": {
+     "v": 110,
+     "unit": "m",
+     "src": "Bortolotti2019 abstract p.iii: IEA 3.4-MW reference turbine, 'hub height of 110 m'",
+     "year": 2019,
+     "status": "sourced"
+    },
+    "plant.wind_shear_alpha": {
+     "v": 0.143,
+     "unit": "-",
+     "src": "FLAGGED: 1/7 power law for open terrain (textbook, e.g. Manwell et al., Wind Energy Explained) - not checked against a source page. Matters less now that the wind mean is scaled to the Global Wind Atlas at 100 m.",
+     "year": null,
+     "status": "flagged"
+    },
+    "pv.capex_usd_per_kw": {
+     "v": 794,
+     "unit": "USD/kW",
+     "src": "IRENA2024RPGC Fig 3.6, printed p.93: utility PV total installed cost, Saudi Arabia 2023 = USD 794/kW (read from the chart label; global weighted average 758, printed p.32)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "pv.opex_usd_per_kw_yr": {
+     "v": 9.6,
+     "unit": "USD/kW/yr",
+     "src": "IRENA2024RPGC Annex Table A4, printed p.207: PV O&M, non-OECD, 2023 = USD 9.6/kW/yr",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "pv.tracking": {
+     "v": 1,
+     "unit": "flag",
+     "src": "design choice: horizontal N-S single-axis tracker (standard for utility PV in the Gulf)",
+     "year": null,
+     "status": "sourced"
+    },
+    "pv.tracker_max_deg": {
+     "v": 60,
+     "unit": "deg",
+     "src": "FLAGGED: typical single-axis tracker rotation limit +/-60 deg; not checked against a source page (small effect)",
+     "year": null,
+     "status": "flagged"
+    },
+    "pv.albedo": {
+     "v": 0.2,
+     "unit": "-",
+     "src": "DuffieBeckman2013: customary ground reflectance 0.2",
+     "year": 2013,
+     "status": "sourced"
+    },
+    "pv.noct_c": {
+     "v": 45,
+     "unit": "degC",
+     "src": "Dobos2014 thermal model section: INOCT 45 degC for open-rack arrays (PVWatts uses the Fuentes model; this engine uses the NOCT relation of DuffieBeckman2013 with that value)",
+     "year": 2014,
+     "status": "sourced"
+    },
+    "pv.temp_coeff_per_c": {
+     "v": -0.0047,
+     "unit": "1/degC",
+     "src": "Dobos2014 Table 3: 'standard' crystalline module, -0.47 %/degC (premium -0.35 %/degC for sensitivity)",
+     "year": 2014,
+     "status": "sourced"
+    },
+    "pv.system_losses": {
+     "v": 0.14,
+     "unit": "-",
+     "src": "Dobos2014 Table 6 'System Losses': soiling 2, shading 3, mismatch 2, wiring 2, connections 0.5, LID 1.5, nameplate 1, availability 3 -> total 14%",
+     "year": 2014,
+     "status": "sourced"
+    },
+    "pv.inverter_eff": {
+     "v": 0.96,
+     "unit": "-",
+     "src": "Dobos2014 Table 2: nominal inverter efficiency 96%",
+     "year": 2014,
+     "status": "sourced"
+    },
+    "wind.capex_usd_per_kw": {
+     "v": 1160,
+     "unit": "USD/kW",
+     "src": "IRENA2024RPGC printed p.64: onshore wind global weighted-average total installed cost fell 'from USD 2 272/kW to USD 1 160/kW' (2010-2023)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "wind.opex_usd_per_kw_yr": {
+     "v": 33,
+     "unit": "USD/kW/yr",
+     "src": "IRENA2024RPGC Annex Table A3, printed p.207: onshore wind O&M, other non-OECD = USD 33/kW/yr (NREL US: 43, Stehly2024 slide 29)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "wind.losses": {
+     "v": 0.188,
+     "unit": "-",
+     "src": "Stehly2024 slide 27, land-based reference project: 'Total losses 18.8%' (gross CF 57.7% -> net 46.9%)",
+     "year": 2024,
+     "status": "sourced"
+    },
+    "wind.cut_in_ms": {
+     "v": 4.0,
+     "unit": "m/s",
+     "src": "Bortolotti2019 Table 7 (operational data): cut-in 4.0 m/s",
+     "year": 2019,
+     "status": "sourced"
+    },
+    "wind.rated_ms": {
+     "v": 9.8,
+     "unit": "m/s",
+     "src": "Bortolotti2019 Table 7: rated wind speed 9.8 m/s",
+     "year": 2019,
+     "status": "sourced"
+    },
+    "wind.cut_out_ms": {
+     "v": 25.0,
+     "unit": "m/s",
+     "src": "Bortolotti2019 Table 7: cut-out 25.0 m/s. (The power curve between cut-in and rated is approximated as cubic, not the tabulated curve.)",
+     "year": 2019,
+     "status": "sourced"
+    },
+    "electrolyser.capex_usd_per_kw": {
+     "v": 2000,
+     "unit": "USD/kW",
+     "src": "IEA2024GHR printed p.77: installed system cost 'USD 2 000/kW for alkaline' (2023, outside China); China 750-1 300. IEA2025GHRannex p.6: 2000-2600 (2024), 1400-1820 (2030)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "electrolyser.opex_frac": {
+     "v": 0.03,
+     "unit": "frac capex/yr",
+     "src": "IEA2025GHRannex p.6: OPEX 3.0%; IEA2023Oman Fig 2.5 notes: 'annual OPEX 3% of CAPEX'",
+     "year": 2025,
+     "status": "sourced"
+    },
+    "electrolyser.kwh_per_kg_h2": {
+     "v": 52.9,
+     "unit": "kWh/kg",
+     "src": "IEA2025GHRannex p.6: system efficiency 63% (LHV) -> 33.33 kWh/kg / 0.63 = 52.9 kWh/kg",
+     "year": 2025,
+     "status": "sourced"
+    },
+    "electrolyser.min_load_frac": {
+     "v": 0.15,
+     "unit": "-",
+     "src": "IRENA2020H2 Table (alkaline), pdf p.65: 'Load range 15%-100%' (state of the art 2020)",
+     "year": 2020,
+     "status": "sourced"
+    },
+    "electrolyser.stack_life_h": {
+     "v": 50000,
+     "unit": "h",
+     "src": "IEA2025GHRannex p.6: stack lifetime 50 000 h (footnote: 'can reach up to 95000 hr')",
+     "year": 2025,
+     "status": "sourced"
+    },
+    "electrolyser.stack_replacement_frac": {
+     "v": 0.3,
+     "unit": "frac capex",
+     "src": "FLAGGED: stack replacement cost as share of installed system capex; typical literature value ~30% not verified against a source page",
+     "year": null,
+     "status": "flagged"
+    },
+    "synthesis.capex_usd_per_tpa": {
+     "v": 744,
+     "unit": "USD per t/yr NH3",
+     "src": "IEA2023Oman Fig 2.7 notes, printed p.27: 'Haber-Bosch synthesis CAPEX USD 40/GJ per year' x NH3 LHV 18.6 GJ/t = 744; inside IEA2025GHRannex p.7 range 560-980 USD/(t/yr) incl. ASU",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "synthesis.opex_frac": {
+     "v": 0.03,
+     "unit": "frac capex/yr",
+     "src": "IEA2023Oman Fig 2.7 notes, printed p.27: 'annual OPEX 3% of CAPEX' (IEA2025GHRannex p.7: 2.9%)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "synthesis.kwh_per_t_nh3": {
+     "v": 600,
+     "unit": "kWh/t",
+     "src": "IEA2025GHRannex p.7, 'Haber-Bosch (using hydrogen from electrolysis)' row: electricity 0.6 MWh/t NH3 (synthesis loop + ASU)",
+     "year": 2025,
+     "status": "sourced"
+    },
+    "synthesis.min_load_frac": {
+     "v": 0.3,
+     "unit": "-",
+     "src": "IRENA2022NH3 p.46: Haber-Bosch loop can be ramped down 'at least as far as 10-30% of nominal capacity' (Cheema and Krewer 2018; Ostuni and Zardi 2012) - conservative end used",
+     "year": 2022,
+     "status": "sourced"
+    },
+    "synthesis.h2_t_per_t_nh3": {
+     "v": 0.1776,
+     "unit": "t/t",
+     "src": "stoichiometry: 3 H2 + N2 -> 2 NH3 (3 x 2.016 / (2 x 17.031))",
+     "year": null,
+     "status": "sourced"
+    },
+    "storage.h2_buffer_usd_per_kg": {
+     "v": 500,
+     "unit": "USD/kg H2",
+     "src": "FLAGGED (lead): Armijo and Philibert (2020) IJHE 45(3) 1541-1558, doi 10.1016/j.ijhydene.2019.11.028 - reported buffer-storage costs 200-1500 USD/kg, 'current costs around 500 USD/kg' (seen only in a search snippet, not on the page). IRENA2022NH3 p.46: one-day storage costs USD 35-150 per t NH3.",
+     "year": 2020,
+     "status": "flagged"
+    },
+    "storage.h2_buffer_opex_frac": {
+     "v": 0.02,
+     "unit": "frac capex/yr",
+     "src": "FLAGGED: assumed 2%/yr fixed O&M on storage",
+     "year": null,
+     "status": "flagged"
+    },
+    "battery.capex_usd_per_kwh": {
+     "v": 273,
+     "unit": "USD/kWh",
+     "src": "IRENA2024RPGC Executive Summary p.14: battery storage project costs 'declined 89%, from USD 2 511/kWh to USD 273/kWh' (2010-2023). Upper sensitivity: Cole2023 printed p.4, 2022 starting point USD 482/kWh (4-h)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "battery.opex_frac": {
+     "v": 0.025,
+     "unit": "frac capex/yr",
+     "src": "Cole2023 printed p.7: fixed O&M 2.5% of capex per year",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "battery.rte": {
+     "v": 0.85,
+     "unit": "-",
+     "src": "Cole2023 printed p.8: 'round-trip efficiency is chosen to be 85%'",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "battery.life_yr": {
+     "v": 15,
+     "unit": "yr",
+     "src": "Cole2023 printed p.8: 'lifetime we selected is 15 years'",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "grid.price_usd_per_mwh": {
+     "v": 54.6,
+     "unit": "USD/MWh",
+     "src": "Nama2024 CRT sheet: flat tariff, high voltage (132-400 kV) = 21 Bz/kWh x 2.6008 USD/OMR = 54.6 USD/MWh (IEA2023Oman printed p.35: gas-fired LCOE 30-40 USD/MWh)",
+     "year": 2024,
+     "status": "sourced"
+    },
+    "grid.co2_kg_per_mwh": {
+     "v": 542,
+     "unit": "kg/MWh",
+     "src": "Ember2026 via OWID: Oman 2023 = 542.4 gCO2e/kWh (lifecycle basis, not direct combustion)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "water.l_per_kg_h2": {
+     "v": 10,
+     "unit": "L/kg",
+     "src": "IEA2023Oman Box 2.1, printed p.21: 'typically around 10 litres of purified water is needed to produce 1 kg of hydrogen'",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "water.usd_per_m3": {
+     "v": 2.0,
+     "unit": "USD/m3",
+     "src": "IRENA2022NH3 Annex D Table 12, p.135: 'maximum cost of desalination is around USD 0.02 per kilogram of hydrogen' (Salmon and Banares-Alcantara 2021) / 10 L/kg = 2.0 USD/m3 (upper bound; IEA2023Oman Box 2.1: RO adds < USD 0.1/kg H2)",
+     "year": 2022,
+     "status": "sourced"
+    }
+   },
+   "flagged_inputs": [
+    "electrolyser.stack_replacement_frac",
+    "plant.wind_shear_alpha",
+    "pv.tracker_max_deg",
+    "storage.h2_buffer_opex_frac",
+    "storage.h2_buffer_usd_per_kg"
+   ],
+   "data_source": {
+    "resource": "NASA POWER hourly API v2, community=RE, time-standard=UTC",
+    "year": 2023,
+    "hours": 8760,
+    "retrieved": "2026-09-30",
+    "wind_scale": 1.0486,
+    "nasa_ws100_mean_ms": 7.2,
+    "ws100_used_mean_ms": 7.55
+   },
+   "warnings": [],
+   "config": {
+    "process": "green_ammonia",
+    "site": "Masirah Island",
+    "year": 2023,
+    "design": {
+     "el_mw": 1000.0,
+     "pv_mw": null,
+     "wind_mw": null
+    },
+    "optimise": {
+     "step": 0.1,
+     "max_ratio": 3.0
+    },
+    "night_power": {
+     "mode": "battery"
+    },
+    "wind_correction": "gwa",
+    "overrides": {},
+    "sensitivity": {
+     "swing": 0.2
+    }
+   }
+  },
+  {
+   "ok": true,
+   "engine_version": "0.2.0",
+   "process": "green_ammonia",
+   "product": "NH3",
+   "site": {
+    "name": "Salalah (Dhofar)",
+    "lat": 17.0151,
+    "lon": 54.0924
+   },
+   "night_power_mode": "battery",
+   "optimised": true,
+   "lcox": {
+    "value": 1752.5073760030257,
+    "unit": "USD/t NH3"
+   },
+   "lcoh_usd_per_kg": 7.197639871680046,
+   "design": {
+    "pv_mw": 2400.0,
+    "wind_mw": 200.0,
+    "el_mw": 1000.0,
+    "battery_mwh": 1355.180720909356,
+    "battery_mw": 12.86824744462326,
+    "synth_capacity_tpa": 626289.0746606627,
+    "h2_buffer_t": 921.032276846587
+   },
+   "production": {
+    "h2_t_yr": 64885.87534112947,
+    "product_t_yr": 365348.3971910443,
+    "el_cf": 0.39183365360111294,
+    "pv_cf": 0.21907746318968116,
+    "wind_cf": 0.03730868579084261,
+    "curtail_frac": 0.2182665646064832,
+    "synth_cf": 0.5833542560023073,
+    "synth_min_load_frac": 0.3,
+    "grid_mwh_yr": 0.0,
+    "grid_share": 0.0,
+    "grid_co2_kg_per_t_product": 0.0,
+    "electrolyser_full_load_h": 3432.4628055457492,
+    "stack_replacements": 1
+   },
+   "capex_usd": {
+    "PV": 1905600000.0,
+    "Wind": 232000000.0,
+    "Electrolyser": 2000000000.0,
+    "Synthesis": 465959071.54753304,
+    "H2 buffer": 460516138.42329353,
+    "Battery": 369964336.80825424
+   },
+   "capex_total_usd": 5434039546.77908,
+   "annual_usd": {
+    "PV": 193992655.89518052,
+    "Wind": 27412875.82267101,
+    "Electrolyser": 239421343.29888803,
+    "Synthesis": 55780273.41610652,
+    "H2 buffer": 50523534.85182787,
+    "Battery": 53655864.954604246,
+    "Electrolyser stacks": 18191495.14208745,
+    "Water": 1297717.5068225893,
+    "Grid power": 0.0
+   },
+   "breakdown_per_unit": {
+    "PV": 530.9799013398705,
+    "Wind": 75.03215022546424,
+    "Electrolyser": 655.3233711702647,
+    "Synthesis": 152.676934796948,
+    "H2 buffer": 138.2886451405687,
+    "Battery": 146.8621878927994,
+    "Electrolyser stacks": 49.79218543711014,
+    "Water": 3.552,
+    "Grid power": 0.0
+   },
+   "monthly": [
+    {
+     "month": "Jan",
+     "h2_t": 5222.690797003965,
+     "pv_cf": 0.19914946136059147,
+     "wind_cf": 0.04760152725133051,
+     "el_cf": 0.3713445472600937,
+     "curtail_frac": 0.23823480073248915
+    },
+    {
+     "month": "Feb",
+     "h2_t": 5274.505786397076,
+     "pv_cf": 0.24778992850882792,
+     "wind_cf": 0.03744531857539395,
+     "el_cf": 0.4152103513398889,
+     "curtail_frac": 0.31049357637166897
+    },
+    {
+     "month": "Mar",
+     "h2_t": 5523.002312474391,
+     "pv_cf": 0.22844301784015855,
+     "wind_cf": 0.005599087778261109,
+     "el_cf": 0.39269734184125715,
+     "curtail_frac": 0.28520303925037427
+    },
+    {
+     "month": "Apr",
+     "h2_t": 5567.185385531568,
+     "pv_cf": 0.24003402574799815,
+     "wind_cf": 0.0036323459631379573,
+     "el_cf": 0.40903348179808335,
+     "curtail_frac": 0.2908673442283387
+    },
+    {
+     "month": "May",
+     "h2_t": 6196.328926131167,
+     "pv_cf": 0.2638441694571091,
+     "wind_cf": 0.01508437966770197,
+     "el_cf": 0.44057231208647685,
+     "curtail_frac": 0.3075406827894218
+    },
+    {
+     "month": "Jun",
+     "h2_t": 5584.66097146471,
+     "pv_cf": 0.2299923095320951,
+     "wind_cf": 0.05399213388576619,
+     "el_cf": 0.41031745193122654,
+     "curtail_frac": 0.2709096377695185
+    },
+    {
+     "month": "Jul",
+     "h2_t": 5052.939823965902,
+     "pv_cf": 0.17956654336823052,
+     "wind_cf": 0.11306536922540898,
+     "el_cf": 0.35927488802123164,
+     "curtail_frac": 0.20790024114365757
+    },
+    {
+     "month": "Aug",
+     "h2_t": 5475.239139856187,
+     "pv_cf": 0.20992871728137427,
+     "wind_cf": 0.09181039550191221,
+     "el_cf": 0.38930127755160254,
+     "curtail_frac": 0.25448489705409727
+    },
+    {
+     "month": "Sep",
+     "h2_t": 5347.991475177569,
+     "pv_cf": 0.22668959982680567,
+     "wind_cf": 0.0019495905111752078,
+     "el_cf": 0.39292881810679636,
+     "curtail_frac": 0.2782946879030489
+    },
+    {
+     "month": "Oct",
+     "h2_t": 5423.335846617229,
+     "pv_cf": 0.21867880762658448,
+     "wind_cf": 0.01608832623022801,
+     "el_cf": 0.3856108417823272,
+     "curtail_frac": 0.26974116841533924
+    },
+    {
+     "month": "Nov",
+     "h2_t": 4964.883431689155,
+     "pv_cf": 0.19054690662514512,
+     "wind_cf": 0.006339174806697593,
+     "el_cf": 0.3647810188004949,
+     "curtail_frac": 0.20454295438599468
+    },
+    {
+     "month": "Dec",
+     "h2_t": 5253.111444820548,
+     "pv_cf": 0.19739801900224574,
+     "wind_cf": 0.052422012362680244,
+     "el_cf": 0.37350752074060084,
+     "curtail_frac": 0.22867216217600073
+    }
+   ],
+   "sensitivity": {
+    "swing": 0.2,
+    "base": 1752.5073760030257,
+    "rows": [
+     {
+      "key": "electrolyser.kwh_per_kg_h2",
+      "input": "Electrolyser energy use",
+      "low": 1528.3556570674707,
+      "high": 1984.6246847866719,
+      "span": 456.2690277192012
+     },
+     {
+      "key": "plant.wacc",
+      "input": "WACC",
+      "low": 1587.8648425079002,
+      "high": 1926.1212553740504,
+      "span": 338.2564128661502
+     },
+     {
+      "key": "electrolyser.capex_usd_per_kw",
+      "input": "Electrolyser capex",
+      "low": 1611.4842646815507,
+      "high": 1893.5304873245007,
+      "span": 282.04622264294994
+     },
+     {
+      "key": "pv.capex_usd_per_kw",
+      "input": "PV capex",
+      "low": 1658.9240143627185,
+      "high": 1846.0907376433331,
+      "span": 187.16672328061463
+     },
+     {
+      "key": "synthesis.min_load_frac",
+      "input": "Loop minimum load",
+      "low": 1706.1939067731116,
+      "high": 1795.8263573845352,
+      "span": 89.63245061142356
+     },
+     {
+      "key": "synthesis.capex_usd_per_tpa",
+      "input": "Synthesis capex",
+      "low": 1721.9719890436363,
+      "high": 1783.0427629624155,
+      "span": 61.070773918779196
+     },
+     {
+      "key": "storage.h2_buffer_usd_per_kg",
+      "input": "H2 buffer cost",
+      "low": 1724.849646974912,
+      "high": 1780.1651050311393,
+      "span": 55.31545805622727
+     },
+     {
+      "key": "wind.capex_usd_per_kw",
+      "input": "Wind capex",
+      "low": 1741.1139356689832,
+      "high": 1763.9008163370681,
+      "span": 22.786880668084905
+     }
+    ]
+   },
+   "benchmark": {
+    "low": 720,
+    "high": 1400,
+    "unit": "USD/t NH3",
+    "year": 2020,
+    "src": "IRENA2022NH3 Annex H Table 14, p.143: renewable ammonia production cost 2020, low end 720, high end 1400 USD/t (new plants). Forward reference: IEA2023Oman printed p.26 - Oman 2030 LCOA USD 400/t (440-520 delivered).",
+    "verdict": "above_band"
+   },
+   "assumptions_used": {
+    "plant.wacc": {
+     "v": 0.075,
+     "unit": "-/yr (real)",
+     "src": "IRENA2024RPGC Annex I, printed p.204: WACC for countries outside the benchmark set '7.5% elsewhere in 2023' (real, after tax). Range to test: 3.5-5% (IEA2023Oman Fig 2.5 notes, 2030) to 9% (IEA2024GHR pdf p.84). No Oman-specific value verified.",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "plant.life_yr": {
+     "v": 25,
+     "unit": "yr",
+     "src": "IEA2023Oman Fig 2.4/2.5/2.7 notes, printed pp.23-27: 'technical lifetime 25 years'; IEA2025GHRannex p.7: '25-year lifetime is assumed for all technologies'",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "plant.hub_height_m": {
+     "v": 110,
+     "unit": "m",
+     "src": "Bortolotti2019 abstract p.iii: IEA 3.4-MW reference turbine, 'hub height of 110 m'",
+     "year": 2019,
+     "status": "sourced"
+    },
+    "plant.wind_shear_alpha": {
+     "v": 0.143,
+     "unit": "-",
+     "src": "FLAGGED: 1/7 power law for open terrain (textbook, e.g. Manwell et al., Wind Energy Explained) - not checked against a source page. Matters less now that the wind mean is scaled to the Global Wind Atlas at 100 m.",
+     "year": null,
+     "status": "flagged"
+    },
+    "pv.capex_usd_per_kw": {
+     "v": 794,
+     "unit": "USD/kW",
+     "src": "IRENA2024RPGC Fig 3.6, printed p.93: utility PV total installed cost, Saudi Arabia 2023 = USD 794/kW (read from the chart label; global weighted average 758, printed p.32)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "pv.opex_usd_per_kw_yr": {
+     "v": 9.6,
+     "unit": "USD/kW/yr",
+     "src": "IRENA2024RPGC Annex Table A4, printed p.207: PV O&M, non-OECD, 2023 = USD 9.6/kW/yr",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "pv.tracking": {
+     "v": 1,
+     "unit": "flag",
+     "src": "design choice: horizontal N-S single-axis tracker (standard for utility PV in the Gulf)",
+     "year": null,
+     "status": "sourced"
+    },
+    "pv.tracker_max_deg": {
+     "v": 60,
+     "unit": "deg",
+     "src": "FLAGGED: typical single-axis tracker rotation limit +/-60 deg; not checked against a source page (small effect)",
+     "year": null,
+     "status": "flagged"
+    },
+    "pv.albedo": {
+     "v": 0.2,
+     "unit": "-",
+     "src": "DuffieBeckman2013: customary ground reflectance 0.2",
+     "year": 2013,
+     "status": "sourced"
+    },
+    "pv.noct_c": {
+     "v": 45,
+     "unit": "degC",
+     "src": "Dobos2014 thermal model section: INOCT 45 degC for open-rack arrays (PVWatts uses the Fuentes model; this engine uses the NOCT relation of DuffieBeckman2013 with that value)",
+     "year": 2014,
+     "status": "sourced"
+    },
+    "pv.temp_coeff_per_c": {
+     "v": -0.0047,
+     "unit": "1/degC",
+     "src": "Dobos2014 Table 3: 'standard' crystalline module, -0.47 %/degC (premium -0.35 %/degC for sensitivity)",
+     "year": 2014,
+     "status": "sourced"
+    },
+    "pv.system_losses": {
+     "v": 0.14,
+     "unit": "-",
+     "src": "Dobos2014 Table 6 'System Losses': soiling 2, shading 3, mismatch 2, wiring 2, connections 0.5, LID 1.5, nameplate 1, availability 3 -> total 14%",
+     "year": 2014,
+     "status": "sourced"
+    },
+    "pv.inverter_eff": {
+     "v": 0.96,
+     "unit": "-",
+     "src": "Dobos2014 Table 2: nominal inverter efficiency 96%",
+     "year": 2014,
+     "status": "sourced"
+    },
+    "wind.capex_usd_per_kw": {
+     "v": 1160,
+     "unit": "USD/kW",
+     "src": "IRENA2024RPGC printed p.64: onshore wind global weighted-average total installed cost fell 'from USD 2 272/kW to USD 1 160/kW' (2010-2023)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "wind.opex_usd_per_kw_yr": {
+     "v": 33,
+     "unit": "USD/kW/yr",
+     "src": "IRENA2024RPGC Annex Table A3, printed p.207: onshore wind O&M, other non-OECD = USD 33/kW/yr (NREL US: 43, Stehly2024 slide 29)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "wind.losses": {
+     "v": 0.188,
+     "unit": "-",
+     "src": "Stehly2024 slide 27, land-based reference project: 'Total losses 18.8%' (gross CF 57.7% -> net 46.9%)",
+     "year": 2024,
+     "status": "sourced"
+    },
+    "wind.cut_in_ms": {
+     "v": 4.0,
+     "unit": "m/s",
+     "src": "Bortolotti2019 Table 7 (operational data): cut-in 4.0 m/s",
+     "year": 2019,
+     "status": "sourced"
+    },
+    "wind.rated_ms": {
+     "v": 9.8,
+     "unit": "m/s",
+     "src": "Bortolotti2019 Table 7: rated wind speed 9.8 m/s",
+     "year": 2019,
+     "status": "sourced"
+    },
+    "wind.cut_out_ms": {
+     "v": 25.0,
+     "unit": "m/s",
+     "src": "Bortolotti2019 Table 7: cut-out 25.0 m/s. (The power curve between cut-in and rated is approximated as cubic, not the tabulated curve.)",
+     "year": 2019,
+     "status": "sourced"
+    },
+    "electrolyser.capex_usd_per_kw": {
+     "v": 2000,
+     "unit": "USD/kW",
+     "src": "IEA2024GHR printed p.77: installed system cost 'USD 2 000/kW for alkaline' (2023, outside China); China 750-1 300. IEA2025GHRannex p.6: 2000-2600 (2024), 1400-1820 (2030)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "electrolyser.opex_frac": {
+     "v": 0.03,
+     "unit": "frac capex/yr",
+     "src": "IEA2025GHRannex p.6: OPEX 3.0%; IEA2023Oman Fig 2.5 notes: 'annual OPEX 3% of CAPEX'",
+     "year": 2025,
+     "status": "sourced"
+    },
+    "electrolyser.kwh_per_kg_h2": {
+     "v": 52.9,
+     "unit": "kWh/kg",
+     "src": "IEA2025GHRannex p.6: system efficiency 63% (LHV) -> 33.33 kWh/kg / 0.63 = 52.9 kWh/kg",
+     "year": 2025,
+     "status": "sourced"
+    },
+    "electrolyser.min_load_frac": {
+     "v": 0.15,
+     "unit": "-",
+     "src": "IRENA2020H2 Table (alkaline), pdf p.65: 'Load range 15%-100%' (state of the art 2020)",
+     "year": 2020,
+     "status": "sourced"
+    },
+    "electrolyser.stack_life_h": {
+     "v": 50000,
+     "unit": "h",
+     "src": "IEA2025GHRannex p.6: stack lifetime 50 000 h (footnote: 'can reach up to 95000 hr')",
+     "year": 2025,
+     "status": "sourced"
+    },
+    "electrolyser.stack_replacement_frac": {
+     "v": 0.3,
+     "unit": "frac capex",
+     "src": "FLAGGED: stack replacement cost as share of installed system capex; typical literature value ~30% not verified against a source page",
+     "year": null,
+     "status": "flagged"
+    },
+    "synthesis.capex_usd_per_tpa": {
+     "v": 744,
+     "unit": "USD per t/yr NH3",
+     "src": "IEA2023Oman Fig 2.7 notes, printed p.27: 'Haber-Bosch synthesis CAPEX USD 40/GJ per year' x NH3 LHV 18.6 GJ/t = 744; inside IEA2025GHRannex p.7 range 560-980 USD/(t/yr) incl. ASU",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "synthesis.opex_frac": {
+     "v": 0.03,
+     "unit": "frac capex/yr",
+     "src": "IEA2023Oman Fig 2.7 notes, printed p.27: 'annual OPEX 3% of CAPEX' (IEA2025GHRannex p.7: 2.9%)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "synthesis.kwh_per_t_nh3": {
+     "v": 600,
+     "unit": "kWh/t",
+     "src": "IEA2025GHRannex p.7, 'Haber-Bosch (using hydrogen from electrolysis)' row: electricity 0.6 MWh/t NH3 (synthesis loop + ASU)",
+     "year": 2025,
+     "status": "sourced"
+    },
+    "synthesis.min_load_frac": {
+     "v": 0.3,
+     "unit": "-",
+     "src": "IRENA2022NH3 p.46: Haber-Bosch loop can be ramped down 'at least as far as 10-30% of nominal capacity' (Cheema and Krewer 2018; Ostuni and Zardi 2012) - conservative end used",
+     "year": 2022,
+     "status": "sourced"
+    },
+    "synthesis.h2_t_per_t_nh3": {
+     "v": 0.1776,
+     "unit": "t/t",
+     "src": "stoichiometry: 3 H2 + N2 -> 2 NH3 (3 x 2.016 / (2 x 17.031))",
+     "year": null,
+     "status": "sourced"
+    },
+    "storage.h2_buffer_usd_per_kg": {
+     "v": 500,
+     "unit": "USD/kg H2",
+     "src": "FLAGGED (lead): Armijo and Philibert (2020) IJHE 45(3) 1541-1558, doi 10.1016/j.ijhydene.2019.11.028 - reported buffer-storage costs 200-1500 USD/kg, 'current costs around 500 USD/kg' (seen only in a search snippet, not on the page). IRENA2022NH3 p.46: one-day storage costs USD 35-150 per t NH3.",
+     "year": 2020,
+     "status": "flagged"
+    },
+    "storage.h2_buffer_opex_frac": {
+     "v": 0.02,
+     "unit": "frac capex/yr",
+     "src": "FLAGGED: assumed 2%/yr fixed O&M on storage",
+     "year": null,
+     "status": "flagged"
+    },
+    "battery.capex_usd_per_kwh": {
+     "v": 273,
+     "unit": "USD/kWh",
+     "src": "IRENA2024RPGC Executive Summary p.14: battery storage project costs 'declined 89%, from USD 2 511/kWh to USD 273/kWh' (2010-2023). Upper sensitivity: Cole2023 printed p.4, 2022 starting point USD 482/kWh (4-h)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "battery.opex_frac": {
+     "v": 0.025,
+     "unit": "frac capex/yr",
+     "src": "Cole2023 printed p.7: fixed O&M 2.5% of capex per year",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "battery.rte": {
+     "v": 0.85,
+     "unit": "-",
+     "src": "Cole2023 printed p.8: 'round-trip efficiency is chosen to be 85%'",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "battery.life_yr": {
+     "v": 15,
+     "unit": "yr",
+     "src": "Cole2023 printed p.8: 'lifetime we selected is 15 years'",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "grid.price_usd_per_mwh": {
+     "v": 54.6,
+     "unit": "USD/MWh",
+     "src": "Nama2024 CRT sheet: flat tariff, high voltage (132-400 kV) = 21 Bz/kWh x 2.6008 USD/OMR = 54.6 USD/MWh (IEA2023Oman printed p.35: gas-fired LCOE 30-40 USD/MWh)",
+     "year": 2024,
+     "status": "sourced"
+    },
+    "grid.co2_kg_per_mwh": {
+     "v": 542,
+     "unit": "kg/MWh",
+     "src": "Ember2026 via OWID: Oman 2023 = 542.4 gCO2e/kWh (lifecycle basis, not direct combustion)",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "water.l_per_kg_h2": {
+     "v": 10,
+     "unit": "L/kg",
+     "src": "IEA2023Oman Box 2.1, printed p.21: 'typically around 10 litres of purified water is needed to produce 1 kg of hydrogen'",
+     "year": 2023,
+     "status": "sourced"
+    },
+    "water.usd_per_m3": {
+     "v": 2.0,
+     "unit": "USD/m3",
+     "src": "IRENA2022NH3 Annex D Table 12, p.135: 'maximum cost of desalination is around USD 0.02 per kilogram of hydrogen' (Salmon and Banares-Alcantara 2021) / 10 L/kg = 2.0 USD/m3 (upper bound; IEA2023Oman Box 2.1: RO adds < USD 0.1/kg H2)",
+     "year": 2022,
+     "status": "sourced"
+    }
+   },
+   "flagged_inputs": [
+    "electrolyser.stack_replacement_frac",
+    "plant.wind_shear_alpha",
+    "pv.tracker_max_deg",
+    "storage.h2_buffer_opex_frac",
+    "storage.h2_buffer_usd_per_kg"
+   ],
+   "data_source": {
+    "resource": "NASA POWER hourly API v2, community=RE, time-standard=UTC",
+    "year": 2023,
+    "hours": 8760,
+    "retrieved": "2026-09-30",
+    "wind_scale": 0.6168,
+    "nasa_ws100_mean_ms": 5.999,
+    "ws100_used_mean_ms": 3.7
+   },
+   "warnings": [],
+   "config": {
+    "process": "green_ammonia",
+    "site": "Salalah (Dhofar)",
+    "year": 2023,
+    "design": {
+     "el_mw": 1000.0,
+     "pv_mw": null,
+     "wind_mw": null
+    },
+    "optimise": {
+     "step": 0.1,
+     "max_ratio": 3.0
+    },
+    "night_power": {
+     "mode": "battery"
+    },
+    "wind_correction": "gwa",
+    "overrides": {},
+    "sensitivity": {
+     "swing": 0.2
+    }
+   }
+  }
+ ],
+ "night_modes": {
+  "ideal": {
+   "Thumrait (Dhofar, inland)": 1061.5896104000471,
+   "Duqm (Al Wusta)": 1331.214941232106,
+   "Masirah Island": 1490.4965862826612,
+   "Salalah (Dhofar)": 1584.620390407684
+  },
+  "grid": {
+   "Thumrait (Dhofar, inland)": 1037.9955025978904,
+   "Duqm (Al Wusta)": 1310.0552885460468,
+   "Masirah Island": 1471.367223440036,
+   "Salalah (Dhofar)": 1542.140264025282
+  }
+ },
+ "years": {
+  "2019": {
+   "Thumrait (Dhofar, inland)": 1083.7508621983577,
+   "Duqm (Al Wusta)": 1296.8695963720868,
+   "Masirah Island": 1431.0668806135823,
+   "Salalah (Dhofar)": 1670.0818757481838
+  },
+  "2020": {
+   "Thumrait (Dhofar, inland)": 1087.3498603537469,
+   "Duqm (Al Wusta)": 1268.4167837533441,
+   "Masirah Island": 1393.083888027018,
+   "Salalah (Dhofar)": 1701.766263669007
+  },
+  "2021": {
+   "Thumrait (Dhofar, inland)": 1117.8114415395185,
+   "Duqm (Al Wusta)": 1349.452681795885,
+   "Masirah Island": 1507.1211787447317,
+   "Salalah (Dhofar)": 1693.677494842217
+  },
+  "2022": {
+   "Thumrait (Dhofar, inland)": 1072.7684514978755,
+   "Duqm (Al Wusta)": 1348.6177636371137,
+   "Masirah Island": 1514.2598860072108,
+   "Salalah (Dhofar)": 1810.4976004377052
+  },
+  "2023": {
+   "Thumrait (Dhofar, inland)": 1049.8972232592794,
+   "Duqm (Al Wusta)": 1325.891674709028,
+   "Masirah Island": 1488.6272296740142,
+   "Salalah (Dhofar)": 1752.5073760030257
+  }
+ },
+ "figures": {
+  "monthly_h2": "E:\\ANSUH\\projects\\chpe5412-ammonia-tool\\results\\figures\\fig_monthly_h2.png",
+  "cost_waterfall": "E:\\ANSUH\\projects\\chpe5412-ammonia-tool\\results\\figures\\fig_cost_waterfall.png",
+  "tornado": "E:\\ANSUH\\projects\\chpe5412-ammonia-tool\\results\\figures\\fig_tornado.png",
+  "site_comparison": "E:\\ANSUH\\projects\\chpe5412-ammonia-tool\\results\\figures\\fig_site_comparison.png",
+  "dispatch_week": "E:\\ANSUH\\projects\\chpe5412-ammonia-tool\\results\\figures\\fig_dispatch_week.png"
+ }
+}

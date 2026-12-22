@@ -1,0 +1,72 @@
+{
+ "_README": "Candidate sites. Coordinates carried over from the FYP resource file (projects/fyp-green-ammonia/oman_resource_data.json). gwa_ws100_ms = Global Wind Atlas mean wind speed at 100 m at the point; null = not yet validated (engine then falls back to no correction and warns).",
+ "sites": {
+  "Salalah (Dhofar)": {
+   "lat": 17.0151,
+   "lon": 54.0924,
+   "note": "Coastal Dhofar; Khareef monsoon Jun-Sep (cloud, stronger wind)",
+   "gwa_ws100_ms": 3.7
+  },
+  "Duqm (Al Wusta)": {
+   "lat": 19.6664,
+   "lon": 57.705,
+   "note": "SEZAD; Hydrom green-hydrogen blocks; port",
+   "gwa_ws100_ms": 7.89
+  },
+  "Thumrait (Dhofar, inland)": {
+   "lat": 17.666,
+   "lon": 54.0246,
+   "note": "Inland of the Dhofar mountains; Dhofar wind farm region",
+   "gwa_ws100_ms": 8.38
+  },
+  "Masirah Island": {
+   "lat": 20.6754,
+   "lon": 58.8903,
+   "note": "Exposed island site, strong SW monsoon wind",
+   "gwa_ws100_ms": 7.55
+  },
+  "Sohar (Al Batinah North)": {
+   "lat": 24.49,
+   "lon": 56.61,
+   "note": "Sohar industrial port and freezone (coordinates given by the user; not checked against a port map)",
+   "gwa_ws100_ms": 3.42
+  },
+  "Sur (South Ash Sharqiyah)": {
+   "lat": 22.57,
+   "lon": 59.53,
+   "note": "Sur coastal industrial area (coordinates given by the user; not checked against a map)",
+   "gwa_ws100_ms": 7.2
+  }
+ },
+ "_gwa_source": "Global Wind Atlas 3 (DTU / World Bank), country layer OMN wind-speed 100 m, 3x3-pixel mean at each site, downloaded 2026-09-30 from https://globalwindatlas.info/api/gis/country/OMN/wind-speed/100. Sohar and Sur added 2026-11-16 with the same method (gwa.sample on the cached OMN GeoTIFF, 3x3-pixel mean; the method reproduces Duqm 7.89 m/s).",
+ "process_sites": {
+  "_README": "Candidate sites per process (feasibility.sites_for). Sites not listed for a process are still accepted by evaluate().",
+  "green_ammonia": [
+   "Duqm (Al Wusta)",
+   "Salalah (Dhofar)",
+   "Sohar (Al Batinah North)",
+   "Sur (South Ash Sharqiyah)",
+   "Thumrait (Dhofar, inland)",
+   "Masirah Island"
+  ],
+  "green_hydrogen": [
+   "Duqm (Al Wusta)",
+   "Sohar (Al Batinah North)",
+   "Thumrait (Dhofar, inland)",
+   "Salalah (Dhofar)"
+  ]
+ },
+ "location_only_sites": {
+  "_README": "v0.9: sites used by factored products only (no NASA POWER weather data cached, so not offered for Power-to-X). Coordinates are APPROXIMATE map placements (not surveyed); location costs and incentives are in locations.json.",
+  "Muscat (Rusayl Industrial City)": {
+   "lat": 23.55,
+   "lon": 58.18,
+   "note": "Rusayl Industrial City (Madayn), Muscat Governorate; approximate coordinates (map placement only)"
+  },
+  "Al Mazunah Free Zone (Dhofar)": {
+   "lat": 17.84,
+   "lon": 52.65,
+   "note": "Al Mazunah Free Zone (OPAZ) near the Yemen border; approximate coordinates (map placement only)"
+  }
+ }
+}

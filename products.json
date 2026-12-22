@@ -1,0 +1,202 @@
+{
+ "_README": "v0.8 product library. engine 'ptx' = the hourly renewable Power-to-X engine (processes.py); engine 'factored' = factored.py (Peters / Turton / Sinnott factored estimate: CAPEX by the six-tenths rule or a typed FCI, raw materials and utilities per tonne, textbook fixed costs). Every number carries a src; a src starting with FLAGGED is NOT verified and is shown flagged in the UI. 'capabilities' decide which UI panels show. Presets are examples: any chemical can be modelled with 'custom'.",
+ "products": {
+  "green_ammonia": {
+   "engine": "ptx",
+   "name": "Green ammonia",
+   "formula": "NH3",
+   "unit": "USD/t NH3",
+   "cost_label": "LCOA",
+   "chain": "solar + wind -> electrolysers -> H2 buffer -> Haber-Bosch loop",
+   "capabilities": [
+    "renewables",
+    "balance",
+    "mech_design",
+    "hse_nh3",
+    "design_checks"
+   ],
+   "default_capacity": 175200,
+   "capacity_presets": [
+    100000,
+    175200,
+    400000,
+    1000000
+   ],
+   "capacity_src": "FYPcap2026 section 3: 600 t/d x 365 x load factor 0.80 = 175,200 t/yr",
+   "market": "green_ammonia",
+   "benchmark": "green_ammonia",
+   "default_sales": "export",
+   "land_m2": 300000,
+   "land_src": "FLAGGED: judgement, not from a source - plot area for the process plant only (used to cost the land lease). Replace with your plot plan. The PV / wind fields are NOT included (renewable land is allocated under Hydrom block terms, not costed).",
+   "basis_hours": 7008,
+   "basis_hours_src": "FYPcap2026: 600 t/d x 365 d x load factor 0.80 = 175,200 t/yr -> 0.80 x 8,760 h = 7,008 equivalent full-load hours (the hourly simulation then sets the real electrolyser and loop hours)."
+  },
+  "green_hydrogen": {
+   "engine": "ptx",
+   "name": "Green hydrogen",
+   "formula": "H2",
+   "unit": "USD/t H2",
+   "cost_label": "LCOH",
+   "chain": "solar + wind -> electrolysers (hydrogen at the electrolyser outlet, no compression or storage)",
+   "capabilities": [
+    "renewables"
+   ],
+   "default_capacity": 180000,
+   "capacity_presets": [
+    20000,
+    90000,
+    180000,
+    360000
+   ],
+   "capacity_src": "design choice (example sizes)",
+   "market": "green_hydrogen",
+   "benchmark": "green_hydrogen",
+   "default_sales": "export",
+   "land_m2": 100000,
+   "land_src": "FLAGGED: judgement, not from a source - plot area for the process plant only (used to cost the land lease). Replace with your plot plan. The PV / wind fields are NOT included.",
+   "basis_hours": null,
+   "basis_hours_src": "set by the hourly simulation (electrolyser full-load hours)"
+  },
+  "methanol": {
+   "engine": "factored",
+   "name": "Methanol",
+   "formula": "CH3OH",
+   "unit": "USD/t MeOH",
+   "cost_label": "LCOM",
+   "chain": "natural gas -> reforming -> methanol synthesis -> distillation (factored estimate)",
+   "capabilities": [],
+   "default_capacity": 1000000,
+   "capacity_presets": [
+    250000,
+    500000,
+    1000000,
+    1800000
+   ],
+   "capacity_src": "IRENA2021MeOH p.33: 'A typical world-scale methanol plant using natural gas as the feedstock has a production capacity of about 3 000-5 000 t per day or 1-1.7 Mt per year (Sheldon, 2017).' Low end used.",
+   "market": "methanol",
+   "benchmark": "methanol",
+   "default_sales": "export",
+   "raw_materials": [
+    {
+     "name": "Natural gas (feed + fuel)",
+     "qty": 28.43,
+     "unit": "GJ (LHV)",
+     "price": 2.076,
+     "price_unit": "USD/GJ",
+     "qty_src": "Derived: methanol LHV 19.9 GJ/t (IRENA2021MeOH Table 10, p.57: 'Methanol 19.9' MJ/kg) / overall energy conversion efficiency 0.70 (IRENA2021MeOH p.53: 'The overall energy conversion efficiency for a large, modern natural gas-based plant is around 70%') = 28.43 GJ per t. Covers feed AND fuel.",
+     "price_src": "FLAGGED: proxy, not an Oman price. WB2025Pink 'Natural gas, U.S.' 2024 annual average 2.19 USD/mmbtu / 1.055056 GJ per mmbtu = 2.076 USD/GJ. US Henry Hub stands in for Oman's industrial gas tariff (not researched), and it is quoted per mmbtu on a gross (HHV) basis while the use above is LHV.",
+     "tariff": "gas"
+    }
+   ],
+   "utilities": [],
+   "utilities_note": "FLAGGED: no separate utilities. The 70% efficiency covers the natural gas burnt as fuel; cooling water, raw water, catalysts and chemicals are not costed. Add them in Custom if you have flow-sheet values.",
+   "byproducts": [],
+   "capex": {
+    "method": "scaled",
+    "ref_label": "Methanex Geismar 3, Louisiana (1.8 Mt/yr, FID 2019)",
+    "ref_cost_usd": 1350000000.0,
+    "ref_capacity_tpa": 1800000,
+    "ref_year": 2019,
+    "exponent": 0.6,
+    "cepci_ref": 607.5,
+    "cepci_new": 797.9,
+    "src": "Methanex2019G3: '1.8 million tonne methanol plant in Geismar, Louisiana', cost 'expected to be between US$1.3-$1.4 billion' (mid-point used), built 'adjacent to its existing Geismar 1 and Geismar 2 facilities' with 'substantial capital and operating cost advantages' vs a standalone greenfield plant: a brownfield cost, so it likely reads LOW for a new Omani site. CEPCI 2019 = 607.5 -> 2023 = 797.9 (CE2024cepci). Exponent 0.6 = six-tenths rule (CHPE5412ch6 slide 28)."
+   },
+   "n_np": 10,
+   "n_p": 0,
+   "n_np_src": "FLAGGED: judgement, not from a source. Fluid-processing steps: desulphurisation, pre-reformer, reformer, syngas cooling / heat recovery, syngas compression, methanol converter, recycle compression, separation, topping column, refining column. Replace with the count from your PFD.",
+   "land_m2": 200000,
+   "land_src": "FLAGGED: judgement, not from a source - plot area for the process plant only (used to cost the land lease). Replace with your plot plan.",
+   "basis_hours": 8000,
+   "basis_hours_src": "Derived from IRENA2021MeOH p.33: 'about 3 000-5 000 t per day or 1-1.7 Mt per year' -> 1 Mt/yr / 3,000 t/d = 333 operating days = 8,000 h/yr."
+  },
+  "urea": {
+   "engine": "factored",
+   "name": "Urea",
+   "formula": "CO(NH2)2",
+   "unit": "USD/t urea",
+   "cost_label": "LCOU",
+   "chain": "bought NH3 + CO2 -> urea synthesis and stripping -> evaporation -> granulation (factored estimate, standalone urea plant)",
+   "capabilities": [],
+   "default_capacity": 1000000,
+   "capacity_presets": [
+    300000,
+    600000,
+    1000000,
+    1500000
+   ],
+   "capacity_src": "design choice (example size)",
+   "market": "urea",
+   "benchmark": null,
+   "default_sales": "export",
+   "raw_materials": [
+    {
+     "name": "Ammonia",
+     "qty": 0.5672,
+     "unit": "t NH3",
+     "price": 485.0,
+     "price_unit": "USD/t",
+     "qty_src": "FLAGGED: stoichiometric minimum, 2 NH3 + CO2 -> CO(NH2)2 + H2O: 2 x 17.031 / 60.056 = 0.5672 t NH3 per t urea (molar masses from standard atomic weights). Real plants use slightly more (losses); no plant figure was verified.",
+     "price_src": "USGS2025N printed p.128: 2024 average 440 USD per short ton f.o.b. US Gulf Coast = 485.0 USD/t (grey ammonia market price, a proxy for an Omani supply contract)."
+    },
+    {
+     "name": "Carbon dioxide",
+     "qty": 0.7328,
+     "unit": "t CO2",
+     "price": 0.0,
+     "price_unit": "USD/t",
+     "qty_src": "FLAGGED: stoichiometric minimum, 44.009 / 60.056 = 0.7328 t CO2 per t urea; real consumption slightly higher.",
+     "price_src": "FLAGGED: no sourced CO2 price. Set to 0 as if CO2 came free from an adjacent ammonia plant's CO2 removal; a captured or bought CO2 price would raise the break-even."
+    }
+   ],
+   "utilities": [],
+   "utilities_note": "FLAGGED: steam, power and cooling water for the urea synthesis are NOT costed (no verified per-tonne figures found). The break-even reads low until they are added in Custom.",
+   "byproducts": [],
+   "capex": {
+    "method": "scaled",
+    "ref_label": "PLACEHOLDER reference (no verified plant cost)",
+    "ref_cost_usd": 400000000.0,
+    "ref_capacity_tpa": 1155000,
+    "ref_year": 2023,
+    "exponent": 0.6,
+    "cepci_ref": null,
+    "cepci_new": null,
+    "src": "FLAGGED: PLACEHOLDER, not a source. No verified cost for a standalone urea plant was found (published contract values found bundle ammonia + urea complexes). 400 M USD for 1,155,000 t/yr (3,500 t/d x 330 d) is a stand-in so the preset computes; replace it with a real reference before quoting any number. Exponent 0.6 = six-tenths rule (CHPE5412ch6 slide 28)."
+   },
+   "n_np": 8,
+   "n_p": 1,
+   "n_np_src": "FLAGGED: judgement, not from a source. Fluid steps: CO2 compression, HP synthesis reactor, HP stripper, HP carbamate condenser, HP scrubber, LP recirculation, evaporation, condensate treatment; P = 1 particulate step (granulation). Replace with the count from your PFD.",
+   "land_m2": 200000,
+   "land_src": "FLAGGED: judgement, not from a source - plot area for the process plant only (used to cost the land lease). Replace with your plot plan.",
+   "basis_hours": 8000,
+   "basis_hours_src": "FLAGGED: assumed the same 8,000 h/yr convention as methanol (no product-specific source)."
+  },
+  "custom": {
+   "engine": "factored",
+   "name": "Custom product",
+   "formula": "product",
+   "unit": "USD/t product",
+   "cost_label": "LCOX",
+   "chain": "your own raw materials, utilities, by-products and CAPEX basis (factored estimate)",
+   "capabilities": [
+    "custom"
+   ],
+   "default_capacity": 1000000,
+   "capacity_presets": [
+    100000,
+    250000,
+    500000,
+    1000000
+   ],
+   "capacity_src": "user input",
+   "market": null,
+   "benchmark": null,
+   "default_sales": "export",
+   "template": "methanol",
+   "land_m2": 200000,
+   "land_src": "FLAGGED: judgement, not from a source - plot area for the process plant only (used to cost the land lease). Replace with your plot plan.",
+   "basis_hours": 8000,
+   "basis_hours_src": "FLAGGED: assumed the same 8,000 h/yr convention as methanol (no product-specific source)."
+  }
+ }
+}

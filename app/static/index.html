@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feasibility Desk</title>
+<meta name="description" content="Check whether a chemical plant in Oman makes sense, for any product: what it costs to make, the break-even price, the selling price at your margin, taxes and VAT, and what changes the answer. An AI assistant explains the results but only quotes the model's numbers.">
+<link rel="preload" href="static/fonts/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="static/fonts/Barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="static/vendor/maplibre-gl-4.7.1/maplibre-gl.css">
+<link rel="stylesheet" href="static/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0F12'/%3E%3Cpath d='M7 22h18M9 22V12m7 10V8m7 14v-6' stroke='%238CC8E8' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="static/theme-init.js"></script>
+</head>
+<body>
+<header class="bar dk" id="top">
+  <div class="brand"><b>Feasibility Desk</b><small id="brandSub">Chemical plant feasibility in Oman &middot; CHPE5412</small></div>
+  <div class="proc"><span class="prod-tag" id="prodTag" title="The product being screened. Pick another in Your plant.">-</span></div>
+  <nav class="steps" id="stepper" aria-label="Sections">
+    <a href="#s1" data-view="1"><span class="s">&sect;01</span>Your plant</a>
+    <a href="#s2" data-view="2"><span class="s">&sect;02</span>Cost</a>
+    <a href="#s3" data-view="3"><span class="s">&sect;03</span>Profit</a>
+    <a href="#s4" data-view="4"><span class="s">&sect;04</span>What if</a>
+    <a href="#s5" data-view="5"><span class="s">&sect;05</span>Report</a>
+  </nav>
+  <div class="bar-acts">
+    <button type="button" class="ask-btn" id="askBtn" aria-controls="asst" aria-expanded="false"><i aria-hidden="true"></i>Ask AI</button>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to light pages">Light</button>
+  </div>
+</header>
+<nav class="mobsteps dk" id="mobsteps" aria-label="Sections">
+  <a href="#s1" data-view="1"><span class="s">&sect;01</span>Plant</a>
+  <a href="#s2" data-view="2"><span class="s">&sect;02</span>Cost</a>
+  <a href="#s3" data-view="3"><span class="s">&sect;03</span>Profit</a>
+  <a href="#s4" data-view="4"><span class="s">&sect;04</span>What if</a>
+  <a href="#s5" data-view="5"><span class="s">&sect;05</span>Report</a>
+</nav>
+<div class="slim dk" id="slim" aria-live="polite"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<main id="main">
+<!-- ================================================================== §01 YOUR PLANT -->
+<section class="view" id="view-1" data-view="1" aria-label="Your plant">
+  <div class="howto dk" id="howto" role="note" aria-label="How to use this tool">
+    <b>How to use</b>
+    <ol>
+      <li><span>1</span>Pick the product (or Custom for any chemical) and a site.</li>
+      <li><span>2</span>Set the plant size and your profit margin.</li>
+      <li><span>3</span>Read the answer: levelised cost, break-even price, selling price, break-even vs market.</li>
+      <li><span>4</span>Open &sect;02&ndash;&sect;05 (top bar) for cost detail, profit, what-ifs and the report.</li>
+    </ol>
+    <button type="button" class="link" id="howtoClose">Hide</button>
+  </div>
+  <div class="stage dk" id="stage">
+    <div class="map" id="map" aria-label="Map of Oman with the candidate sites"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="mode" id="mapMode" hidden></div>
+    <div class="mapctl"><em>Click a site to fly there</em><button type="button" id="mapOver">Whole country</button></div>
+    <div class="attrib" id="attrib">Imagery &copy; Esri, Maxar, Earthstar Geographics and the GIS User Community &middot; Terrain: Mapzen terrain tiles on AWS &middot; Border: Natural Earth &middot; MapLibre</div>
+
+    <section class="glass plant" id="step-1" aria-labelledby="h-plant">
+      <div class="hd"><h2 id="h-plant"><span class="s">&sect;01</span>Your plant</h2><button type="button" class="link" id="resetAll">Reset</button></div>
+      <div class="bd">
+        <div class="field-label">Product <span class="term">presets are examples; Custom = any chemical</span></div>
+        <div class="prodpick" id="prodPick" role="radiogroup" aria-label="Product"></div>
+        <p class="hint" id="prodHint"></p>
+        <div class="sel" id="selCard">
+          <div class="t"><b id="selName">-</b><span class="rg" id="selRegion"></span></div>
+          <div class="g">
+            <div data-cap="renewables"><label title="Capacity factor: average output as a share of the panels' full rating over the year">Solar capacity factor</label><span id="selSolar">-</span></div>
+            <div data-cap="renewables"><label title="Capacity factor: average output as a share of the turbines' full rating over the year">Wind capacity factor</label><span id="selWind">-</span></div>
+            <div><label id="selCostLab">Levelised cost</label><span id="selCost">-</span></div>
+          </div>
+        </div>
+        <div class="list">
+          <div class="cap"><span id="listCap">Candidate sites</span><span id="listUnit">cost per tonne, USD/t</span></div>
+          <div id="sites" role="radiogroup" aria-label="Site"></div>
+        </div>
+        <div class="inp">
+          <label for="capacity">Plant size<small id="capUnit">tonnes per year</small></label>
+          <input id="capacity" class="v num" type="number" min="1000" max="20000000" step="100" inputmode="numeric" aria-describedby="capErr">
+        </div>
+        <input type="range" id="capRange" min="0" max="1000" step="1" aria-label="Plant size slider (50 kt to 2 Mt)">
+        <p class="field-err" id="capErr" hidden>Choose between 1,000 and 20,000,000 t per year.</p>
+        <div class="presets" id="capPresets"></div>
+        <div class="inp">
+          <label for="marginIn">Profit margin<small>markup on the break-even price</small></label>
+          <span class="v vwrap"><input id="marginIn" class="num" type="number" min="0" max="200" step="1" inputmode="decimal" aria-describedby="marginErr"><small>%</small></span>
+        </div>
+        <input type="range" id="marginRange" min="0" max="50" step="1" aria-label="Profit margin slider, 0 to 50 percent">
+        <p class="field-err" id="marginErr" hidden>Margin must be 0% or more: the price can never go below break-even.</p>
+        <p class="hint price-eq" id="priceHint"></p>
+        <div class="mkt" id="mktLine"></div>
+        <div class="runline" id="runline">Ready</div>
+      </div>
+    </section>
+
+    <section class="glass answer" id="answer" aria-live="polite" aria-labelledby="h-answer" data-loading="1">
+      <div class="hd"><h2 id="h-answer"><span class="s">&sect;02</span>The answer</h2><span id="ansCase"></span></div>
+      <div class="bd">
+        <p class="lede" id="ansLine"><span class="skeleton w60"></span></p>
+        <span class="pill" id="ansPill">Calculating...</span>
+        <div class="chart gapbar" id="gapbar"></div>
+        <div class="answer-err" id="ansErr" hidden><span id="ansErrMsg"></span> <button type="button" class="btn sm" id="ansRetry">Try again</button></div>
+        <div class="note answer-actions" id="ansActions">
+          <span id="baseNote">Change the product, site, size or margin and every number updates.</span>
+          <span class="acts"><button type="button" class="btn ghost sm" id="toBase" hidden>Back to base case</button><button type="button" class="btn ghost sm" id="setBase" hidden>Make this the base case</button></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass kpis-strip" id="tiles" aria-label="Key results">
+      <div class="tile"><div class="tl">Levelised cost</div><div class="tv"><span class="skeleton"></span></div></div>
+      <div class="tile"><div class="tl">Break-even price</div><div class="tv"><span class="skeleton"></span></div></div>
+      <div class="tile"><div class="tl">Selling price</div><div class="tv"><span class="skeleton"></span></div></div>
+      <div class="tile"><div class="tl">NPV / IRR</div><div class="tv"><span class="skeleton"></span></div></div>
+      <div class="tile"><div class="tl">Break-even vs market</div><div class="tv"><span class="skeleton"></span></div></div>
+      <div class="tile"><div class="tl">Cost to build</div><div class="tv"><span class="skeleton"></span></div></div>
+    </section>
+  </div>
+
+  <div class="viewbody">
+    <div class="vhead"><span class="s">&sect;01</span><div><h2>Your plant in detail</h2><p class="hint">What goes into one tonne, how the plant is sized, the less common settings, and whether the size is reasonable.</p></div></div>
+    <section class="panel" id="recipePanel" data-engine="factored" hidden>
+      <div class="sheet-head"><h3 class="ptitle" id="recipeTitle">What goes into one tonne <span class="term">raw materials, utilities, by-products, CAPEX basis</span></h3><span class="kicker" id="recipeCtx"></span></div>
+      <p class="hint intro-line" id="recipeIntro"></p>
+      <div id="recipeBody"></div>
+      <div class="warns" id="recipeWarns"></div>
+      <p class="footnote" id="recipeNote"></p>
+    </section>
+    <div class="grid2">
+      <section class="panel" id="settingsPanel">
+        <div class="sheet-head"><h3 class="ptitle">More settings <span class="term" id="settingsTerm">weather year, night power, renewable sizing, every input</span></h3></div>
+        <p class="hint" id="processChain"></p>
+        <div data-cap="renewables">
+        <div class="two-col">
+          <div>
+            <label class="field-label" for="year">Weather year</label>
+            <select id="year" class="select"></select>
+          </div>
+          <div>
+            <div class="field-label">Power at night (no sun)</div>
+            <div class="seg2 seg3" id="nightMode"></div>
+          </div>
+        </div>
+        <p class="hint" id="nightHint"></p>
+        <div class="field-label">How much solar and wind to build <span class="term">optimise or fix the ratios</span></div>
+        <div class="seg2" role="group" aria-label="Renewable sizing" id="designMode">
+          <button type="button" data-mode="optimise" class="on">Let the model choose (cheapest)</button>
+          <button type="button" data-mode="fixed">I'll set it myself</button>
+        </div>
+        <div class="fixed-ratios" id="fixedRatios" hidden>
+          <label>Solar <input class="num sm" id="pvRatio" type="number" step="0.1" min="0" max="5" value="1.9"></label>
+          <label>Wind <input class="num sm" id="windRatio" type="number" step="0.1" min="0" max="5" value="0"></label>
+          <span class="hint">MW of solar or wind for every 1 MW of electrolyser</span>
+        </div>
+        </div>
+        <details class="all-params" id="moreSettings">
+          <summary>All inputs (advanced) <span class="mono" id="paramCount"></span></summary>
+          <p class="hint legend-ph"><i></i>&nbsp;no published source yet (unsourced), so treat it as a rough guess</p>
+          <div id="allParams"></div>
+        </details>
+      </section>
+      <div class="stack">
+        <section class="panel" id="factSummary" data-engine="factored" hidden>
+          <div class="sheet-head"><h3 class="ptitle">What the plant looks like <span class="term">factored estimate</span></h3><span class="kicker" id="factCtx"></span></div>
+          <p class="hint intro-line">A factored (Peters / Turton) estimate: the build cost comes from a known plant scaled to your size, the running cost from the quantities per tonne. No hourly weather model, so the cost is the same at every site and the map is for site selection only.</p>
+          <div class="kpis" id="factKpis"></div>
+        </section>
+        <section class="panel chain-panel" data-cap="renewables">
+          <div class="sheet-head"><h3 class="ptitle">What the plant looks like <span class="term">plant as sized by the engine</span></h3><span class="kicker" id="chainMode"></span></div>
+          <p class="hint intro-line">How big each part must be (solar, wind, electrolysers, storage) to make your target output.</p>
+          <div class="chain" id="chain"></div>
+        </section>
+        <section class="panel" data-cap="renewables">
+          <div class="sheet-head"><h3 class="ptitle">Output through the year <span class="term">monthly hydrogen, Khareef</span></h3><span class="kicker">thousand tonnes of H<sub>2</sub> per month</span></div>
+          <div id="monthly" class="chart"></div>
+          <p class="footnote" id="monthNote">Shaded: Khareef monsoon (Jun to Sep). Clouds cut solar output in the south, but the monsoon winds raise wind output.</p>
+        </section>
+      </div>
+    </div>
+    <section class="panel" data-cap="design_checks" id="capPanel">
+      <div class="sheet-head"><h3 class="ptitle">Is the plant size reasonable? <span class="term">capacity basis</span></h3><span class="kicker">your choice vs model vs real Oman projects</span></div>
+      <p class="hint intro-line">Your chosen size, compared with what the model builds and with real Omani projects.</p>
+      <div class="kpis" id="capKpis"></div>
+      <div id="capRefs" class="scen-wrap"></div>
+      <p class="footnote" id="capNote"></p>
+    </section>
+  </div>
+</section>
+
+<!-- ================================================================== §02 COST -->
+<section class="view" id="view-2" data-view="2" aria-label="Cost" hidden>
+  <div class="viewbody">
+    <div class="vhead"><span class="s">&sect;02</span><div><h2>What does it cost?</h2><p class="hint">What one tonne costs to make here, how that compares with other studies, where the money goes, and how sure the number is.</p></div></div>
+
+    <section class="panel verdict" id="verdict">
+      <div class="sheet-head"><h3 class="ptitle" id="verdictTitle">Is it cheap enough? <span class="term">feasibility verdict: levelised cost vs published range</span></h3><span class="kicker" id="verdictCtx"></span></div>
+      <div class="verdict-body">
+        <div class="lcoa">
+          <div class="lcoa-num"><span id="lcoaVal">---</span><span class="lcoa-unit" id="lcoaUnit">USD per tonne</span></div>
+          <div class="lcoa-cap"><span id="lcoaCap">Levelised cost: capital + maintenance + feedstock + utilities</span> <button type="button" class="info" data-gloss="lcoa" aria-label="What is LCOA?"></button></div>
+        </div>
+        <div class="verdict-text"><div class="pill" id="verdictPill">Calculating...</div><p id="verdictReason"></p></div>
+      </div>
+      <div class="gauge" id="gauge"></div>
+      <h4 class="mini">Key plant numbers</h4>
+      <div class="kpis" id="kpis"></div>
+      <div class="warns" id="warns"></div>
+    </section>
+
+    <section class="panel" id="wfPanel">
+      <div class="sheet-head"><h3 class="ptitle">From levelised cost to break-even price <span class="term">cost bridge: what the break-even adds on top of the levelised cost</span></h3><span class="kicker" id="wfCtx"></span></div>
+      <p class="hint intro-line">The levelised cost counts capital, maintenance, feedstock and utilities. The break-even price must also cover the other running costs, the years of building before any sales, the slow first year, the cash tied up in running the plant, and income tax. Each bar is one of those steps; they add up to the break-even exactly.</p>
+      <div id="wfChart" class="wf"></div>
+      <p class="footnote" id="wfNote"></p>
+    </section>
+
+    <div class="grid2">
+      <section class="panel" id="brkPanel">
+        <div class="sheet-head"><h3 class="ptitle">Where the money goes <span class="term">levelised cost breakdown</span></h3><span class="kicker" id="brkUnit">USD per tonne</span></div>
+        <p class="hint intro-line">Which parts of the plant make up the cost of each tonne. Click a bar to test that cost in &sect;04.</p>
+        <div id="breakdown" class="chart"></div>
+        <div id="opexSplit" class="split"></div>
+      </section>
+      <section class="panel econ" id="fciPanel" data-econ="fci" hidden>
+        <div class="sheet-head"><h3 class="ptitle">What the build money buys <span class="term">fixed capital investment (FCI) breakdown</span></h3><span class="kicker" id="fciCtx"></span></div>
+        <div id="fciChart" class="chart"></div>
+        <div class="kpis kpis-sub" id="fciKpis"></div>
+        <p class="footnote" id="fciNote"></p>
+      </section>
+    </div>
+
+    <section class="panel econ" id="tpcPanel" data-econ="tpc" hidden>
+      <div class="sheet-head"><h3 class="ptitle">Yearly cost of making the product <span class="term">total product cost (TPC), item by item</span></h3><span class="kicker" id="tpcCtx"></span></div>
+      <p class="hint intro-line">Every yearly cost in the course's total product cost layout: direct production costs, fixed charges, plant overhead and general expenses. Hover a row for its source.</p>
+      <div id="tpcTable" class="scen-wrap"></div>
+      <p class="footnote" id="tpcNote"></p>
+    </section>
+
+    <section class="panel" data-cap="design_checks" id="cfPanel">
+      <div class="sheet-head"><h3 class="ptitle">Cost check: scaling a known plant <span class="term">CAPEX by capacity ratio (six-tenths rule) with CEPCI</span></h3><span class="kicker">second opinion on the model's cost</span></div>
+      <p class="hint intro-line">A second, independent cost estimate: take a real plant's cost and scale it to our size. If it is close to the model's figure, the model's cost is believable.</p>
+      <p class="hint dc-lead" id="cfFormula">C<sub>n</sub> = C<sub>0</sub> &times; f<sub>e</sub> &times; (Q<sub>1</sub> &divide; Q<sub>0</sub>)<sup>x</sup></p>
+      <p class="hint">New cost = known plant's cost &times; price-index correction &times; (our size &divide; its size) to the power x</p>
+      <form class="dc-form" id="cfForm" autocomplete="off">
+        <label>Known plant's cost <span>USD bn</span><input class="num sm" data-k="ref_cost_usd" data-scale="1e9" type="number" step="any" min="0"></label>
+        <label>Known plant's size <span>t H<sub>2</sub> per day</span><input class="num sm" data-k="ref_capacity" type="number" step="any" min="0"></label>
+        <label>Scaling exponent x <span>0.3 to 1.2 (0.6 is the rule of thumb)</span><input class="num sm" data-k="exponent" type="number" step="0.01" min="0.3" max="1.2"></label>
+        <label>Price index (CEPCI), known plant's year <span>blank = no correction</span><input class="num sm" data-k="cepci_ref" type="number" step="any" min="1" placeholder="type a value"></label>
+        <label>Price index (CEPCI) today<span>blank = no correction</span><input class="num sm" data-k="cepci_new" type="number" step="any" min="1" placeholder="type a value"></label>
+        <label>Fixed running cost <span>% of build cost per year</span><input class="num sm" data-k="fixed_opex_frac" data-scale="0.01" type="number" step="0.1" min="0" max="20"></label>
+      </form>
+      <div id="cfTable" class="scen-wrap"></div>
+      <div class="warns" id="cfWarns"></div>
+      <p class="footnote" id="cfNote"></p>
+    </section>
+
+    <section class="panel" id="mechPanel" hidden>
+      <div class="sheet-head"><h3 class="ptitle">Mechanical design (ASME) <span class="term">ASME VIII vessels, B31.3 piping, API 620/625 ammonia storage</span></h3><span class="kicker" id="mechCtx"></span></div>
+      <p class="hint intro-line">Wall thickness, weight and cost of the main pressure vessels from the ASME code equations, the main pipe runs, and how ammonia storage is covered. Costs are compared with the model's own cost line for the same equipment.</p>
+      <div class="mech-vessels" id="mechVessels"></div>
+      <h4 class="mini" id="mechPipeHead" hidden>Piping <span class="term">ASME B31.3</span></h4>
+      <div id="mechPiping" class="scen-wrap"></div>
+      <ul class="mech-notes" id="mechNotes"></ul>
+      <p class="footnote" id="mechNote"></p>
+    </section>
+
+    <section class="panel" id="mcPanel" data-cap="renewables">
+      <div class="sheet-head"><h3 class="ptitle">How sure is this? <span class="term">uncertainty, Monte Carlo</span></h3><span class="kicker" id="mcCtx"></span></div>
+      <p class="hint intro-line">The model was re-run many times with random input values inside their ranges. This shows the range of costs you could realistically get.</p>
+      <div id="mc" class="chart"></div>
+      <p class="mc-cap" id="mcCap"></p>
+      <p class="footnote">P10: only 1 run in 10 was cheaper &middot; P50: the middle result &middot; P90: 9 runs in 10 were cheaper</p>
+      <p class="footnote" id="mcNote"></p>
+    </section>
+  </div>
+</section>
+
+<!-- ================================================================== §03 PROFIT -->
+<section class="view" id="view-3" data-view="3" aria-label="Profit" hidden>
+  <div class="viewbody">
+    <div class="vhead"><span class="s">&sect;03</span><div><h2>Price, taxes and profit</h2><p class="hint">The break-even price, the selling price at your margin, how taxes and VAT enter, and what the project earns at that price.</p></div></div>
+
+    <section class="panel" id="pricePanel">
+      <div class="sheet-head"><h3 class="ptitle">Break-even and selling price <span class="term">NPV = 0 price, margin, VAT, market reference</span></h3><span class="kicker" id="priceCtx"></span></div>
+      <p class="hint intro-line">The break-even price is the selling price at which the project's after-tax NPV is exactly zero, with every textbook running cost included. Your selling price is the break-even plus your margin, so it can never be below break-even. Whether the plant is worth building is decided by comparing the break-even with what the market pays.</p>
+      <div class="kpis kpis-top" id="priceKpis"></div>
+      <div class="kpis kpis-sub" id="priceKpis2"></div>
+      <div class="be-rate">
+        <div class="field-label">Break-even at <button type="button" class="info" data-gloss="marr" aria-label="What is MARR?"></button></div>
+        <div class="seg2" id="beRate" role="group" aria-label="Discount rate for the break-even price"><button type="button" data-rate="wacc" class="on">Cost of capital (WACC)</button><button type="button" data-rate="marr">Minimum return (MARR)</button></div>
+      </div>
+      <p class="footnote" id="priceNote"></p>
+    </section>
+
+    <section class="panel" id="locPanel">
+      <div class="sheet-head"><h3 class="ptitle">Site conditions and incentives <span class="term">location-specific costs: tariffs, gas, land lease, infrastructure, tax holiday, customs, VAT zone</span></h3><span class="kicker" id="locCtx"></span></div>
+      <p class="hint intro-line">What this site changes in the numbers. Only verified or clearly labelled indicative values are used; a value that is unpublished or out of date is listed and left out, never guessed. Change the zone regime, the plot area or add a quote for site infrastructure.</p>
+      <div class="tax-sw loc-sw">
+        <div><div class="field-label">Zone regime</div><select class="select sm" id="locRegime" aria-label="Zone regime"></select></div>
+        <div><div class="field-label">Plot area, m&sup2; <span class="muted" id="locAreaHint"></span></div><input class="num sm" id="locArea" type="number" min="0" step="1000" aria-label="Plot area in square metres"></div>
+        <div><div class="field-label">Site infrastructure quote, USD (once)</div><input class="num sm" id="locInfra" type="number" min="0" step="100000" placeholder="published fees only" aria-label="Site infrastructure cost in USD"></div>
+        <div><div class="field-label">Tax holiday</div>
+          <div class="seg2" id="locHol" role="group" aria-label="Apply the tax holiday"><button type="button" data-v="1">Apply</button><button type="button" data-v="0">Ignore</button></div></div>
+        <div><div class="field-label">Location data</div>
+          <div class="seg2" id="locApply" role="group" aria-label="Apply location data"><button type="button" data-v="1">Use</button><button type="button" data-v="0">Off (v0.8)</button></div></div>
+      </div>
+      <div id="locTable" class="scen-wrap"></div>
+      <p class="footnote" id="locNote"></p>
+    </section>
+
+    <section class="panel" id="taxPanel">
+      <div class="sheet-head"><h3 class="ptitle">Taxes and VAT <span class="term">corporate income tax, VAT, customs duty, local taxes</span></h3><span class="kicker" id="taxCtx"></span></div>
+      <div class="tax-banner" id="taxBanner" role="note"></div>
+      <div class="tax-sw">
+        <div><div class="field-label">Sold to</div>
+          <div class="seg2" id="taxSales" role="group" aria-label="Where the product is sold"><button type="button" data-v="export">Export (VAT 0%)</button><button type="button" data-v="domestic">Oman (VAT on sales)</button></div></div>
+        <div><div class="field-label">VAT on purchases</div>
+          <div class="seg2" id="taxInVat" role="group" aria-label="Input VAT"><button type="button" data-v="1">Recoverable</button><button type="button" data-v="0">Not recoverable</button></div></div>
+        <div><div class="field-label">Tax losses</div>
+          <div class="seg2" id="taxLcf" role="group" aria-label="Loss carry-forward"><button type="button" data-v="0">Not carried forward</button><button type="button" data-v="1">Carried forward</button></div></div>
+        <div><div class="field-label">Customs duty on equipment</div>
+          <div class="seg2" id="taxDuty" role="group" aria-label="Customs duty"><button type="button" data-v="0">Off</button><button type="button" data-v="1">Assess 5% (zone exemption applies)</button></div></div>
+      </div>
+      <div id="taxTable" class="scen-wrap"></div>
+      <p class="footnote" id="taxNote"></p>
+    </section>
+
+    <section class="panel" id="profitPanel">
+      <div class="sheet-head"><h3 class="ptitle">Profit over the plant's life <span class="term">profitability, discounted cash flow</span></h3><span class="kicker" id="profitCtx"></span></div>
+      <div class="acct" id="acct">
+        <div><div class="field-label">Write off the equipment by <button type="button" class="info" data-gloss="macrs" aria-label="What is MACRS?"></button></div>
+          <div class="seg2" id="depMode" role="group" aria-label="Depreciation method"><button type="button" data-dep="straight_line" class="on">Straight line</button><button type="button" data-dep="macrs7">MACRS 7-year</button></div></div>
+        <div data-cap="renewables"><div class="field-label">Sell the oxygen by-product <button type="button" class="info" data-gloss="o2_credit" aria-label="What is the oxygen credit?"></button></div>
+          <div class="seg2" id="o2Mode" role="group" aria-label="Oxygen by-product credit"><button type="button" data-o2="off" class="on">No (vented)</button><button type="button" data-o2="on">Yes, count it</button></div></div>
+        <label class="o2p" id="o2PriceWrap" data-cap="renewables"><span class="field-label">Oxygen price <span class="term">USD per t</span></span><input class="num sm" id="o2Price" type="number" min="0" step="1" inputmode="decimal" aria-label="Oxygen price, USD per tonne"></label>
+        <p class="hint acct-hint" id="o2Hint" data-cap="renewables"></p>
+      </div>
+      <p class="h2-note econ-note" id="econNote" hidden></p>
+      <div class="kpis kpis-top" id="profitKpis"></div>
+      <div class="kpis kpis-sub econ" id="incomeKpis" data-econ="income" hidden></div>
+      <div class="marr-box">
+        <form class="dc-form marr-form" id="marrForm" autocomplete="off">
+          <label>MARR, minimum acceptable rate of return <span>% per year, after tax (default: Peters Table 8-1)</span><input class="num sm" id="marrIn" type="number" step="0.5" min="0" max="60" inputmode="decimal" aria-describedby="marrHint"></label>
+        </form>
+        <div class="kpis kpis-sub" id="marrKpis"></div>
+        <p class="hint" id="marrHint">The investment decision uses MARR: accept if the IRR is at least the MARR (the same as NPV at MARR being zero or more). The levelised cost still uses the cost of capital (WACC).</p>
+      </div>
+      <div id="cashflow" class="chart" style="margin-top:18px"></div>
+      <details class="more inner">
+        <summary>More profit measures <span class="term">discounted payback, ROI, break-even rate, TCI, sources</span></summary>
+        <div class="kpis kpis-sub" id="profitKpis2"></div>
+        <div class="kpis kpis-sub econ" id="extraKpis" data-econ="extra" hidden></div>
+        <p class="footnote" id="profitNote"></p>
+      </details>
+    </section>
+
+    <div class="grid2">
+      <section class="panel econ" id="bePanel" data-econ="breakeven" hidden>
+        <div class="sheet-head"><h3 class="ptitle">Where income meets cost <span class="term">break-even chart: total revenue vs total cost</span></h3><span class="kicker" id="beCtx"></span></div>
+        <div id="beChart" class="chart"></div>
+        <p class="footnote" id="beNote"></p>
+      </section>
+      <section class="panel econ" id="deprPanel" data-econ="depr" hidden>
+        <div class="sheet-head"><h3 class="ptitle">Writing off the equipment <span class="term">depreciation: MACRS vs straight line</span></h3><span class="kicker" id="deprCtx"></span></div>
+        <div id="deprBody"></div>
+        <p class="footnote" id="deprNote"></p>
+      </section>
+    </div>
+
+    <section class="panel" id="finPanel">
+      <div class="sheet-head"><h3 class="ptitle">How the project is paid for <span class="term">project financing: debt, equity, interest, repayment, tax shield, WACC</span></h3><span class="kicker" id="finCtx"></span></div>
+      <p class="hint intro-line">The NPV above is the project's (after-tax cash flows at the WACC): it decides whether the plant is worth building. This panel shows the same project from the shareholders' side once part of it is paid with a bank loan: interest is tax-deductible, the loan is repaid from the plant's cash, and what is left is the equity cash flow.</p>
+      <div class="tax-sw fin-sw">
+        <div><div class="field-label">Debt share of capital, %</div><input class="num sm" id="finDebt" type="number" min="0" max="90" step="5" aria-label="Debt share in percent"></div>
+        <div><div class="field-label">Loan rate, nominal %/yr</div><input class="num sm" id="finKd" type="number" min="0" max="30" step="0.1" aria-label="Nominal loan interest rate in percent"></div>
+        <div><div class="field-label">Repayment period, yr</div><input class="num sm" id="finTenor" type="number" min="1" max="30" step="1" aria-label="Loan tenor in years"></div>
+        <div><div class="field-label">Grace after start-up, yr</div><input class="num sm" id="finGrace" type="number" min="0" max="10" step="1" aria-label="Grace period in years"></div>
+        <div><div class="field-label">Repayment</div><div class="seg2" id="finRep" role="group" aria-label="Repayment profile"><button type="button" data-v="annuity">Level payments</button><button type="button" data-v="equal_principal">Equal principal</button></div></div>
+        <div><div class="field-label">Cost of equity, % (empty = implied)</div><input class="num sm" id="finKe" type="number" min="0" max="60" step="0.5" placeholder="implied" aria-label="Cost of equity in percent; empty = implied by the WACC"></div>
+      </div>
+      <div class="kpis kpis-sub" id="finKpis"></div>
+      <details class="more inner"><summary>Loan schedule, year by year <span class="term">draw, interest, principal, tax shield, DSCR, equity cash flow</span></summary><div id="finTable" class="scen-wrap"></div></details>
+      <p class="footnote" id="finNote"></p>
+    </section>
+
+    <section class="panel econ" id="cftPanel" data-econ="cft" hidden>
+      <div class="sheet-head"><h3 class="ptitle">Year by year <span class="term">cash-flow table</span></h3><span class="kicker" id="cftCtx">USD million</span></div>
+      <p class="hint intro-line">Money in and out each year. Year 0 is the start of construction.</p>
+      <div id="cftTable" class="scen-wrap cft-wrap"></div>
+      <p class="footnote" id="cftNote"></p>
+    </section>
+  </div>
+</section>
+
+<!-- ================================================================== §04 WHAT IF -->
+<section class="view" id="view-4" data-view="4" aria-label="What if" hidden>
+  <div class="viewbody">
+    <div class="vhead"><span class="s">&sect;04</span><div><h2>What if...?</h2><p class="hint">Drag the main costs, try a ready-made scenario, move the plant to another site, or ask in plain words. The answer bar at the top updates each time.</p></div></div>
+    <div class="grid2">
+      <section class="panel" id="sliderPanel">
+        <div class="sheet-head"><h3 class="ptitle">Main costs (drag to test)</h3><span class="kicker" id="sliderDelta"></span></div>
+        <p class="hint legend-ph"><i></i>&nbsp;no published source yet (unsourced), so treat it as a rough guess</p>
+        <div id="keyInputs" class="sliders"></div>
+      </section>
+      <section class="panel">
+        <div class="sheet-head"><h3 class="ptitle">What matters most <span class="term">sensitivity (tornado)</span></h3><span class="kicker">each input moved &plusmn;20%</span></div>
+        <p class="hint intro-line">Each input moved 20% down and 20% up, one at a time, plant size kept the same. Longest bar = the input worth getting right first. Click a row to test it.</p>
+        <div id="tornado" class="chart"></div>
+      </section>
+    </div>
+
+    <section class="panel" id="npvTornadoPanel">
+      <div class="sheet-head"><h3 class="ptitle">What moves the profit most <span class="term">sensitivity of NPV and IRR (tornado)</span></h3><span class="kicker" id="ntCtx">each input moved &plusmn;20%, selling price held</span></div>
+      <p class="hint intro-line">The same test on the investment result: each input 20% down and 20% up, the selling price held at today's value, so a cost change shows up as lost or gained NPV. Capacity utilisation and the selling price are included.</p>
+      <div class="seg2 nt-metric" id="ntMetric" role="group" aria-label="Show NPV or IRR"><button type="button" data-v="npv" class="on">NPV</button><button type="button" data-v="irr">IRR</button></div>
+      <div id="npvTornado" class="chart"></div>
+      <p class="footnote" id="ntNote"></p>
+    </section>
+
+    <section class="panel">
+      <div class="sheet-head"><h3 class="ptitle">Optimistic, realistic, pessimistic <span class="term">scenario analysis</span></h3><span class="kicker">same plant size and the same selling price in every row</span></div>
+      <p class="hint intro-line">The same plant under three futures, every row sold at the realistic case's price so NPV and IRR rank them. Press "Try this" to load one.</p>
+      <div id="scenarios" class="scen-wrap"></div>
+      <p class="footnote" id="scenNote"></p>
+    </section>
+
+    <div class="grid2">
+      <section class="panel">
+        <div class="sheet-head"><h3 class="ptitle">Which site is cheapest? <span class="term">location comparison</span></h3><span class="kicker" id="siteKicker">plant redesigned for each site</span></div>
+        <p class="hint intro-line" id="siteIntro">The same plant redesigned for each Omani site, ranked by cost. Click a site to move the plant there.</p>
+        <div id="sitecmp" class="chart"></div>
+        <div id="siteTable" class="scen-wrap"></div>
+        <p class="footnote" id="siteNote"></p>
+      </section>
+      <section class="panel ask-panel" id="askPanel">
+        <div class="sheet-head"><h3 class="ptitle">Ask in plain words <span class="term">AI assistant, grounded in this project</span></h3><span class="kicker" id="askMode"></span></div>
+        <p class="hint intro-line">Ask "what if" and the assistant changes the inputs and re-runs the model. Ask "why" and it answers from the project's own files and today's results, and shows where each number came from.</p>
+        <div class="suggest" id="suggest">
+          <button type="button" data-q="What if electrolyser capex drops 30%?">What if electrolysers get 30% cheaper?</button>
+          <button type="button" data-q="What if WACC is 9%?">What if the cost of capital (WACC) is 9%?</button>
+          <button type="button" data-q="Would Salalah be cheaper?">Would Salalah be cheaper?</button>
+          <button type="button" data-q="What drives the cost most, and how sure is that number?">What drives the cost most?</button>
+        </div>
+        <button type="button" class="btn" id="askOpen">Open the assistant</button>
+      </section>
+    </div>
+
+    <section class="panel" id="smPanel" data-cap="renewables">
+      <div class="sheet-head"><h3 class="ptitle">Which site is best overall? <span class="term">site factor matrix (location justification)</span></h3><span class="kicker" id="smCtx">weighted scores, 1 to 5 (5 = best)</span></div>
+      <p class="hint intro-line">Cost is not the only reason to pick a site. Each factor gets a score from 1 to 5 based on the facts listed below, and a weight. Change any weight or score and the totals update. A dot marks a score with no verified source behind it.</p>
+      <div id="smTable" class="scen-wrap"></div>
+      <div class="dc-export"><button type="button" class="btn ghost sm" id="smReset">Reset weights and scores</button><span class="hint" id="smRank"></span></div>
+      <details class="more inner">
+        <summary>Facts behind the scores <span class="term">sources, verified or not</span></summary>
+        <ul class="hse-list sm-facts" id="smFacts"></ul>
+      </details>
+      <p class="footnote" id="smNote"></p>
+    </section>
+  </div>
+</section>
+
+<!-- ================================================================== §05 REPORT -->
+<section class="view" id="view-5" data-view="5" aria-label="Report" hidden>
+  <div class="viewbody">
+    <div class="vhead"><span class="s">&sect;05</span><div><h2>Report and checks</h2><p class="hint">A plain-English summary, the course design checks (built for the green-ammonia plant), and where every number comes from.</p></div></div>
+
+    <section class="panel ai" id="aiPanel">
+      <div class="sheet-head">
+        <h3 class="ptitle">AI summary <span class="term">AI feasibility report</span></h3>
+        <span class="kicker"><span class="chip" id="aiChip"><i class="dot"></i><span>AI assistant</span></span> <span class="chip" id="engineChip">Calculator</span> <span id="reportMeta"></span></span>
+      </div>
+      <div class="report" id="report">
+        <div class="report-empty">
+          <p>The AI reads the results and writes a short summary. It cannot calculate. Every number it writes is checked against the model, and any number that does not match is highlighted.</p>
+          <button class="btn" id="genReport" type="button">Write the summary</button>
+        </div>
+      </div>
+      <div class="dc-export">
+        <button class="btn" id="exportPdf" type="button">Download feasibility report (PDF)</button>
+        <button class="btn ghost" id="exportMd" type="button">Download report map (.md)</button>
+        <span class="hint">Puts the tool's results in the order of the case-study report. Parts the tool cannot do are marked "out of scope".</span>
+      </div>
+    </section>
+
+    <div class="grid2">
+      <section class="panel" id="hsePanel">
+        <div class="sheet-head"><h3 class="ptitle">Safety and environment check <span class="term">HSE and environmental screen</span></h3><span class="kicker">first check only, not a HAZOP</span></div>
+        <p class="hint intro-line">Water use, CO<sub>2</sub> saved, and whether the stored chemicals fall under major-hazard rules.</p>
+        <div class="kpis" id="envKpis"></div>
+        <ul class="hse-list" id="hseList"></ul>
+      </section>
+      <section class="panel" data-cap="design_checks" id="consPanel">
+        <div class="sheet-head"><h3 class="ptitle">Design limits and report checklist <span class="term">design constraints and report map</span></h3><span class="kicker" id="consCtx"></span></div>
+        <p class="hint intro-line">Each design limit, and whether this tool models it, partly checks it, or leaves it to the written report.</p>
+        <div id="consTable" class="scen-wrap"></div>
+        <p class="footnote" id="consNote"></p>
+      </section>
+    </div>
+
+    <section class="panel" data-cap="balance" id="balPanel">
+      <div class="sheet-head"><h3 class="ptitle">Hand calculation check <span class="term">mass and energy balance vs simulation</span></h3><span class="kicker" id="balCtx">hand calculation vs simulation</span></div>
+      <p class="hint intro-line">Inputs and outputs per day worked out by hand. Type your simulation (e.g. HYSYS) values next to them to see the % difference, or upload the HYSYS results and the tool fills them in.</p>
+      <form class="dc-form" id="balForm" autocomplete="off">
+        <label>Daily output to check <span>t NH<sub>3</sub> per day</span><input class="num sm" data-k="basis_tpd" type="number" step="any" min="1"></label>
+      </form>
+      <div class="sim-upload">
+        <label class="btn ghost sm" for="simFile">Upload simulation results</label>
+        <input id="simFile" type="file" accept=".xlsx,.xlsm,.xls,.csv,.txt,.tsv,.zip" hidden>
+        <a class="link" href="api/sim-template.csv" download="simulation-values-template.csv">Download the template (CSV)</a>
+        <span class="hint" id="simStatus">HYSYS hand-over .zip, workbook or stream table (.xlsx / .csv), or the template.</span>
+      </div>
+      <div id="simMap" class="scen-wrap"></div>
+      <div id="balTable" class="scen-wrap"></div>
+      <p class="footnote" id="balNote"></p>
+    </section>
+
+    <section class="panel provenance">
+      <div class="sheet-head"><h3 class="ptitle">Where the numbers come from <span class="term">assumptions, sources and limits</span></h3><span class="kicker" id="provCount"></span></div>
+      <div class="prov-grid">
+        <div>
+          <h3>Sources</h3>
+          <p id="bandSrc"></p>
+          <p id="dataSrc">Weather data: NASA POWER hourly (8760 h). The model is a fixed Python calculation; the AI only reads it.</p>
+          <h3>Inputs with no published source yet (unsourced)</h3>
+          <p class="flag-list" id="flagList"></p>
+        </div>
+        <div>
+          <h3>What this tool leaves out (limits)</h3>
+          <ul id="limits"></ul>
+        </div>
+      </div>
+    </section>
+
+    <details class="more" id="glossary">
+      <summary>Glossary <span class="term">every technical term in this tool, in plain words</span><span class="count" id="glossCount"></span></summary>
+      <section class="panel"><dl class="gloss" id="glossList"></dl></section>
+    </details>
+    <footer class="foot">CHPE5412 Plant and Process Design &middot; Sultan Qaboos University &middot; a first-look screening tool, not an investment decision</footer>
+  </div>
+</section>
+</main>
+
+<!-- ================================================================== AI assistant (slide-over, every section) -->
+<div class="asst-scrim" id="asstScrim" hidden></div>
+<aside class="asst" id="asst" aria-labelledby="asstTitle" hidden>
+  <div class="asst-head">
+    <div class="asst-t"><h2 id="asstTitle">Desk assistant</h2><span class="asst-mode" id="asstMode"></span></div>
+    <div class="asst-acts">
+      <button type="button" class="link" id="asstClear">New chat</button>
+      <button type="button" class="asst-x" id="asstClose" aria-label="Close the assistant">&times;</button>
+    </div>
+  </div>
+  <div class="asst-ctx" id="asstCtx"></div>
+  <div class="asst-log" id="asstLog" aria-live="polite"></div>
+  <form class="asst-form" id="asstForm" autocomplete="off">
+    <textarea id="asstInput" rows="1" maxlength="1000" placeholder="Ask about this project..." aria-label="Message the assistant"></textarea>
+    <button class="btn" type="submit" id="asstSend">Send</button>
+  </form>
+  <p class="asst-foot">Answers use the model's results and this project's files, with sources. Numbers not found there are highlighted.</p>
+</aside>
+<div id="tip" role="tooltip" hidden></div>
+<script src="static/vendor/maplibre-gl-4.7.1/maplibre-gl.js"></script>
+<script src="static/oman-geo.js"></script>
+<script src="static/vendor/three.r128.min.js"></script>
+<script src="static/oman-map.js"></script>
+<script src="static/app.js"></script>
+</body>
+</html>

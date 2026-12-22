@@ -1,0 +1,2019 @@
+{
+ "_README": "Every input carries v, unit, src and year. src starting with TODO or FLAGGED = not verified against the source text; the engine lists these as flagged_inputs in every result. Currency USD (nominal, year as stated). Locators: 'printed p.' = page number printed on the page.",
+ "_sources": {
+  "IEA2023Oman": "IEA (2023) Renewable Hydrogen from Oman: A Producer Economy in Transition, IEA, Paris, CC BY 4.0. https://www.iea.org/reports/renewable-hydrogen-from-oman",
+  "IRENA2024RPGC": "IRENA (2024) Renewable Power Generation Costs in 2023, IRENA, Abu Dhabi. https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2024/Sep/IRENA_Renewable_power_generation_costs_in_2023.pdf",
+  "IEA2024GHR": "IEA (2024) Global Hydrogen Review 2024, IEA, Paris. https://www.iea.org/reports/global-hydrogen-review-2024",
+  "IEA2025GHRannex": "IEA (2025) Global Hydrogen Review 2025 - Assumptions Annex, IEA, Paris. https://iea.blob.core.windows.net/assets/15673ab3-a86a-4434-bff4-490bb42d3563/GlobalHydrogenReview2025AssumptionsAnnex.pdf",
+  "IRENA2020H2": "IRENA (2020) Green Hydrogen Cost Reduction: Scaling up Electrolysers to Meet the 1.5C Climate Goal, IRENA, Abu Dhabi. https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Dec/IRENA_Green_hydrogen_cost_2020.pdf",
+  "IRENA2022NH3": "IRENA and AEA (2022) Innovation Outlook: Renewable Ammonia, IRENA, Abu Dhabi / AEA, Brooklyn. https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2022/May/IRENA_Innovation_Outlook_Ammonia_2022.pdf",
+  "Dobos2014": "Dobos, A.P. (2014) PVWatts Version 5 Manual, NREL/TP-6A20-62641, NREL, Golden CO. https://docs.nlr.gov/docs/fy14osti/62641.pdf",
+  "Bortolotti2019": "Bortolotti, P. et al. (2019) IEA Wind TCP Task 37: Systems Engineering in Wind Energy - WP2.1 Reference Wind Turbines, NREL/TP-5000-73492. https://docs.nlr.gov/docs/fy19osti/73492.pdf",
+  "Stehly2024": "Stehly, T., Duffy, P. and Mulas Hernando, D. (2024) Cost of Wind Energy Review: 2024 Edition, NREL (OSTI 2479271)",
+  "Cole2023": "Cole, W. and Karmakar, A. (2023) Cost Projections for Utility-Scale Battery Storage: 2023 Update, NREL/TP-6A40-85332",
+  "Nama2024": "Nama Supply (2024) Structure of Cost Reflective Tariffs (CRT Tariff EN 2024), Muscat. https://supply.nama.om/UploadsAll/Pages/2024-1-21-9-6-4CRT%20Tariff%20EN%202024.pdf",
+  "Ember2026": "Ember (2026) via Our World in Data, 'Carbon intensity of electricity generation' (lifecycle gCO2e/kWh), Oman series",
+  "DuffieBeckman2013": "Duffie, J.A. and Beckman, W.A. (2013) Solar Engineering of Thermal Processes, 4th ed., Wiley",
+  "CHPE5412ch6": "Qyyum, M.A. (2026) CHPE5412 lecture deck 'Chapter 6 - Analysis of Cost Estimations for Chemical Plants', SQU (after Peters, Timmerhaus and West, Plant Design and Economics for Chemical Engineers, 5th ed., ch.6)",
+  "PwC2026Oman": "PwC Worldwide Tax Summaries, 'Oman - Corporate - Taxes on corporate income', last reviewed 07 July 2026. https://taxsummaries.pwc.com/oman/corporate/taxes-on-corporate-income",
+  "PoR2024H2Global": "Port of Rotterdam (15 July 2024) 'H2Global pilot auction: first renewable hydrogen carrier ammonia supply EU' (Fertiglobe, Egypt, deliveries 2027-2033). https://www.portofrotterdam.com/en/news-and-press-releases/h2global-pilot-auction-first-renewable-hydrogen-carrier-ammonia-supply-eu",
+  "ECB2024fx": "ECB euro reference rate, 15 July 2024: 1 EUR = 1.0907 USD (read via api.frankfurter.dev/v1/2024-07-15, which republishes ECB reference rates)",
+  "USGS2025N": "U.S. Geological Survey (2025) Mineral Commodity Summaries 2025 - Nitrogen (Fixed)-Ammonia, printed p.128. https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-nitrogen.pdf",
+  "IEA2021NH3": "IEA (2021) Ammonia Technology Roadmap - Executive Summary, IEA, Paris. https://www.iea.org/reports/ammonia-technology-roadmap/executive-summary",
+  "NIOSHnh3": "CDC/NIOSH Pocket Guide to Chemical Hazards, Ammonia (npgd0028). https://www.cdc.gov/niosh/npg/npgd0028.html",
+  "Seveso2012": "Directive 2012/18/EU (Seveso III), Annex I Part 2 (named dangerous substances, qualifying quantities). https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32012L0018",
+  "Towler2021": "Towler, G. and Sinnott, R. (2021) Chemical Engineering Design: Principles, Practice and Economics of Plant and Process Design, 3rd ed., Butterworth-Heinemann",
+  "Peters2003": "Peters, M.S., Timmerhaus, K.D. and West, R.E. (2003) Plant Design and Economics for Chemical Engineers, 5th ed., McGraw-Hill",
+  "NGHC2023": "NEOM Green Hydrogen Company / Air Products press release, 22 May 2023, filed as SEC Form 8-K Exhibit 99.1: 'total investment value of USD 8.4 billion', 'up to 600 tonnes per day of carbon-free hydrogen', 'up to 4GW of solar and wind'. https://www.sec.gov/Archives/edgar/data/2969/000119312523149976/d431193dex991.htm (opened 2026-10-22)",
+  "G10FYP2025": "Al Balushi, S. et al. (Group 10) (2025) Sustainable Aviation Fuel (SAF) Production Plant, Final Year Project I final report, PCED, SQU, Fall 2025: eq. (6.1) capacity-factor CAPEX scaling with x = 0.65 'consistent with the literature values for large-scale chemical plants' (citing Boilley et al. 2025, Energy Convers. Manage. 345, 120354); sections 5.1.5 and 5.2 hand calculation vs HYSYS % difference. Plus the group's FYP Workshop deck, slide 9.",
+  "CHPE5412wk34": "Qyyum, M.A. (2026) CHPE5412 lecture deck 'Week 3 and 4', SQU: slide 2 'Design Constraints' (external constraints = outside the designer's influence; internal = choice of process, process conditions, materials, equipment; economic and time constraints), slides 3-5 (objectives vs constraints; example: green hydrogen plant in Sohar)",
+  "NISTnh3": "NIST Chemistry WebBook, SRD 69, Ammonia (CAS 7664-41-7), gas-phase thermochemistry: standard enthalpy of formation -45.94 kJ/mol. https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664417&Mask=1",
+  "Papadias2021": "Papadias, D.D. and Ahluwalia, R.K. (2021) Bulk storage of hydrogen, Int. J. Hydrogen Energy 46(70) 34527-34541, doi 10.1016/j.ijhydene.2021.08.028. Accepted manuscript (open): OSTI 1840539, https://www.osti.gov/servlets/purl/1840539 (manuscript page numbers used)",
+  "Ahluwalia2019AMR": "Ahluwalia, R.K. et al. (2019) System level analysis of hydrogen storage options, US DOE Hydrogen and Fuel Cells Program Annual Merit Review, project ST001, slide 15. https://www.hydrogen.energy.gov/pdfs/review19/st001_ahluwalia_2019_o.pdf",
+  "Elberry2021": "Elberry, A.M., Thakur, J., Santasalo-Aarnio, A. and Larmi, M. (2021) Large-scale compressed hydrogen storage as part of renewable electricity storage systems, Int. J. Hydrogen Energy 46(29) 15671-15690, doi 10.1016/j.ijhydene.2021.02.080. Open copy: https://acris.aalto.fi/ws/portalfiles/portal/61225644/ENG_Elberry_et_al_Large_scale_compresssed_hydrogen_storage_International_Journal_of_Hydrogen_Energy.pdf",
+  "CE2024cepci": "Chemical Engineering (Sept 2024) Economic Indicators, p.45 (free PDF): CEPCI 'Annual Index: 2016 = 541.7, 2017 = 567.5, 2018 = 603.1, 2019 = 607.5, 2020 = 596.2, 2021 = 708.8, 2022 = 816.0, 2023 = 797.9'. https://www.chemengonline.com/wp-content/uploads/2024/08/19_CHE_0924_EconInd_p45.pdf ; 2023 also in chemengonline.com '2023 CEPCI annual average value decreases from previous year' (25 Mar 2024). The 2024 annual average is behind the paywall (not on file).",
+  "FYPcap2026": "The author's group final-year project (CHPE5312, green ammonia, Duqm), capacity decision (2026-10-12): 600 t/d at load factor 0.80 = 175,200 t/yr. Facts there cite: [N1] Oman Observer 15 Dec 2025 (ACME Duqm phase 1, 100,000 t/yr, commissioning by Q4 2026); [N2] Energetica India 24 Mar 2026 (160 MW Sungrow electrolysers shipped); [N3] SolarQuarter 11 Jun 2026 (ACME phases 2 and 3, 400 kt NH3/yr each, COD 2030 / 2033); [N8] Argus Media 2 Dec 2025 (seven remaining projects, about 1 Mt H2/yr by 2030-31; only ACME phase 1 under construction)",
+  "Sinnott2005": "Sinnott, R.K. (2005) Coulson and Richardson's Chemical Engineering, Volume 6: Chemical Engineering Design, 4th ed., Elsevier Butterworth-Heinemann. Read from the PDF on file (study-app drive-cache): section 6.9 and Table 6.6 'Summary of production costs' printed pp.260-267; Table 6.1 'Typical factors for estimation of project fixed capital cost' printed p.252",
+  "LT2023ch6": "Verret, J., Qiao, R. and Barghout, R. (2023) Foundations of Chemical and Biological Engineering I, ch.6 'Process Economics', sections 6.4 'Cost of Operating Labour' and 6.5 'Costs of Manufacturing', Engineering LibreTexts (CC BY-NC-SA 4.0), opened 2026-11-16. https://eng.libretexts.org/Bookshelves/Chemical_Engineering/Foundations_of_Chemical_and_Biological_Engineering_I_(Verret_Qiao_Barghout)/06%3A_Process_Economics . Reproduces the Turton et al. cost-of-manufacturing factors and COM equation; the Turton book page itself was NOT checked.",
+  "CHPE5412ch6s41": "CHPE5412ch6 deck, slide 41: image of Peters2003 Table 6-9 'Ratio factors for estimating capital investment items based on delivered-equipment cost' (percent of delivered-equipment cost; solid / solid-fluid / fluid processing plant). Read from the deck file on 2026-11-16.",
+  "IRS946": "IRS Publication 946, How to Depreciate Property, Table A-1 (3-, 5-, 7-, 10-, 15- and 20-year property, half-year convention). 7-year column read via ustax.tools/macrs-7-year-property (which cites Pub 946 Table A-1); the irs.gov table image was not opened. Peters2003 Table 7-8 (the MACRS table in the textbook) was not checked.",
+  "PwC2026OmanOther": "PwC Worldwide Tax Summaries, 'Oman - Corporate - Other taxes', last reviewed 07 July 2026 (VAT, customs duty). https://taxsummaries.pwc.com/oman/corporate/other-taxes (opened 2026-11-24)",
+  "PwC2026OmanDed": "PwC Worldwide Tax Summaries, 'Oman - Corporate - Deductions', last reviewed 07 July 2026 (net operating losses). https://taxsummaries.pwc.com/oman/corporate/deductions (opened 2026-11-24)",
+  "WB2025Pink": "World Bank (2025) Commodity Markets 'Pink Sheet', February 2025 edition, monthly prices table: annual averages 2022, 2023, 2024; footnote 'Urea, (E. Europe), prill spot f.o.b. Middle East'. https://thedocs.worldbank.org/en/doc/18675f1d1639c7a34d463f59263ba0a2-0050012025/original/CMO-Pink-Sheet-February-2025.pdf (read 2026-11-24)",
+  "IRENA2021MeOH": "IRENA and Methanol Institute (2021) Innovation Outlook: Renewable Methanol, IRENA, Abu Dhabi. https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2021/Jan/IRENA_Innovation_Renewable_Methanol_2021.pdf (text read 2026-11-24; page numbers = PDF pages, which match the printed numbers on the pages checked)",
+  "Methanex2019G3": "Methanex press release, 19 July 2019, 'Methanex Announces Final Investment Decision for Advantaged Geismar 3 Project'. https://www.methanex.com/news/release/methanex-announces-final-investment-decision-for-advantaged-geismar-3-project/ (opened 2026-11-24)",
+  "Methanex2026Px": "Methanex, 'Methanol Pricing' page, Asian Posted Contract Price for 1-30 Nov 2026 (posted 29 Oct 2026). https://www.methanex.com/about-methanol/pricing/ (opened 2026-11-24). A posted (list) contract price, before customer discounts."
+ },
+ "plant": {
+  "wacc": {
+   "v": 0.075,
+   "unit": "-/yr (real)",
+   "year": 2023,
+   "src": "IRENA2024RPGC Annex I, printed p.204: WACC for countries outside the benchmark set '7.5% elsewhere in 2023' (real, after tax). Range to test: 3.5-5% (IEA2023Oman Fig 2.5 notes, 2030) to 9% (IEA2024GHR pdf p.84). No Oman-specific value verified."
+  },
+  "life_yr": {
+   "v": 25,
+   "unit": "yr",
+   "year": 2023,
+   "src": "IEA2023Oman Fig 2.4/2.5/2.7 notes, printed pp.23-27: 'technical lifetime 25 years'; IEA2025GHRannex p.7: '25-year lifetime is assumed for all technologies'"
+  },
+  "hub_height_m": {
+   "v": 110,
+   "unit": "m",
+   "year": 2019,
+   "src": "Bortolotti2019 abstract p.iii: IEA 3.4-MW reference turbine, 'hub height of 110 m'"
+  },
+  "wind_shear_alpha": {
+   "v": 0.143,
+   "unit": "-",
+   "year": null,
+   "src": "FLAGGED: 1/7 power law for open terrain (textbook, e.g. Manwell et al., Wind Energy Explained) - not checked against a source page. Matters less now that the wind mean is scaled to the Global Wind Atlas at 100 m."
+  },
+  "utilisation": {
+   "v": 1.0,
+   "unit": "frac of design output (after year 1)",
+   "year": 2026,
+   "src": "design choice: 100% of the design output from operation year 2 (CHPE5412ch6 slide 51: 'during the first year use 50% of the design capacity'); lower it to test a plant that runs below nameplate. Scales sales and variable costs, never the CAPEX."
+  }
+ },
+ "pv": {
+  "capex_usd_per_kw": {
+   "v": 794,
+   "unit": "USD/kW",
+   "year": 2023,
+   "src": "IRENA2024RPGC Fig 3.6, printed p.93: utility PV total installed cost, Saudi Arabia 2023 = USD 794/kW (read from the chart label; global weighted average 758, printed p.32)"
+  },
+  "opex_usd_per_kw_yr": {
+   "v": 9.6,
+   "unit": "USD/kW/yr",
+   "year": 2023,
+   "src": "IRENA2024RPGC Annex Table A4, printed p.207: PV O&M, non-OECD, 2023 = USD 9.6/kW/yr"
+  },
+  "tracking": {
+   "v": 1,
+   "unit": "flag",
+   "year": null,
+   "src": "design choice: horizontal N-S single-axis tracker (standard for utility PV in the Gulf)"
+  },
+  "tracker_max_deg": {
+   "v": 60,
+   "unit": "deg",
+   "year": null,
+   "src": "FLAGGED: typical single-axis tracker rotation limit +/-60 deg; not checked against a source page (small effect)"
+  },
+  "albedo": {
+   "v": 0.2,
+   "unit": "-",
+   "year": 2013,
+   "src": "DuffieBeckman2013: customary ground reflectance 0.2"
+  },
+  "noct_c": {
+   "v": 45,
+   "unit": "degC",
+   "year": 2014,
+   "src": "Dobos2014 thermal model section: INOCT 45 degC for open-rack arrays (PVWatts uses the Fuentes model; this engine uses the NOCT relation of DuffieBeckman2013 with that value)"
+  },
+  "temp_coeff_per_c": {
+   "v": -0.0047,
+   "unit": "1/degC",
+   "year": 2014,
+   "src": "Dobos2014 Table 3: 'standard' crystalline module, -0.47 %/degC (premium -0.35 %/degC for sensitivity)"
+  },
+  "system_losses": {
+   "v": 0.14,
+   "unit": "-",
+   "year": 2014,
+   "src": "Dobos2014 Table 6 'System Losses': soiling 2, shading 3, mismatch 2, wiring 2, connections 0.5, LID 1.5, nameplate 1, availability 3 -> total 14%"
+  },
+  "inverter_eff": {
+   "v": 0.96,
+   "unit": "-",
+   "year": 2014,
+   "src": "Dobos2014 Table 2: nominal inverter efficiency 96%"
+  }
+ },
+ "wind": {
+  "capex_usd_per_kw": {
+   "v": 1160,
+   "unit": "USD/kW",
+   "year": 2023,
+   "src": "IRENA2024RPGC printed p.64: onshore wind global weighted-average total installed cost fell 'from USD 2 272/kW to USD 1 160/kW' (2010-2023)"
+  },
+  "opex_usd_per_kw_yr": {
+   "v": 33,
+   "unit": "USD/kW/yr",
+   "year": 2023,
+   "src": "IRENA2024RPGC Annex Table A3, printed p.207: onshore wind O&M, other non-OECD = USD 33/kW/yr (NREL US: 43, Stehly2024 slide 29)"
+  },
+  "losses": {
+   "v": 0.188,
+   "unit": "-",
+   "year": 2024,
+   "src": "Stehly2024 slide 27, land-based reference project: 'Total losses 18.8%' (gross CF 57.7% -> net 46.9%)"
+  },
+  "cut_in_ms": {
+   "v": 4.0,
+   "unit": "m/s",
+   "year": 2019,
+   "src": "Bortolotti2019 Table 7 (operational data): cut-in 4.0 m/s"
+  },
+  "rated_ms": {
+   "v": 9.8,
+   "unit": "m/s",
+   "year": 2019,
+   "src": "Bortolotti2019 Table 7: rated wind speed 9.8 m/s"
+  },
+  "cut_out_ms": {
+   "v": 25.0,
+   "unit": "m/s",
+   "year": 2019,
+   "src": "Bortolotti2019 Table 7: cut-out 25.0 m/s. (The power curve between cut-in and rated is approximated as cubic, not the tabulated curve.)"
+  }
+ },
+ "electrolyser": {
+  "capex_usd_per_kw": {
+   "v": 2000,
+   "unit": "USD/kW",
+   "year": 2023,
+   "src": "IEA2024GHR printed p.77: installed system cost 'USD 2 000/kW for alkaline' (2023, outside China); China 750-1 300. IEA2025GHRannex p.6: 2000-2600 (2024), 1400-1820 (2030)"
+  },
+  "opex_frac": {
+   "v": 0.03,
+   "unit": "frac capex/yr",
+   "year": 2025,
+   "src": "IEA2025GHRannex p.6: OPEX 3.0%; IEA2023Oman Fig 2.5 notes: 'annual OPEX 3% of CAPEX'"
+  },
+  "kwh_per_kg_h2": {
+   "v": 52.9,
+   "unit": "kWh/kg",
+   "year": 2025,
+   "src": "IEA2025GHRannex p.6: system efficiency 63% (LHV) -> 33.33 kWh/kg / 0.63 = 52.9 kWh/kg"
+  },
+  "min_load_frac": {
+   "v": 0.15,
+   "unit": "-",
+   "year": 2020,
+   "src": "IRENA2020H2 Table (alkaline), pdf p.65: 'Load range 15%-100%' (state of the art 2020)"
+  },
+  "stack_life_h": {
+   "v": 50000,
+   "unit": "h",
+   "year": 2025,
+   "src": "IEA2025GHRannex p.6: stack lifetime 50 000 h (footnote: 'can reach up to 95000 hr')"
+  },
+  "stack_replacement_frac": {
+   "v": 0.3,
+   "unit": "frac capex",
+   "year": null,
+   "src": "FLAGGED: stack replacement cost as share of installed system capex; typical literature value ~30% not verified against a source page"
+  }
+ },
+ "synthesis": {
+  "capex_usd_per_tpa": {
+   "v": 744,
+   "unit": "USD per t/yr NH3",
+   "year": 2023,
+   "src": "IEA2023Oman Fig 2.7 notes, printed p.27: 'Haber-Bosch synthesis CAPEX USD 40/GJ per year' x NH3 LHV 18.6 GJ/t = 744; inside IEA2025GHRannex p.7 range 560-980 USD/(t/yr) incl. ASU"
+  },
+  "opex_frac": {
+   "v": 0.03,
+   "unit": "frac capex/yr",
+   "year": 2023,
+   "src": "IEA2023Oman Fig 2.7 notes, printed p.27: 'annual OPEX 3% of CAPEX' (IEA2025GHRannex p.7: 2.9%)"
+  },
+  "kwh_per_t_nh3": {
+   "v": 600,
+   "unit": "kWh/t",
+   "year": 2025,
+   "src": "IEA2025GHRannex p.7, 'Haber-Bosch (using hydrogen from electrolysis)' row: electricity 0.6 MWh/t NH3 (synthesis loop + ASU)"
+  },
+  "min_load_frac": {
+   "v": 0.3,
+   "unit": "-",
+   "year": 2022,
+   "src": "IRENA2022NH3 p.46: Haber-Bosch loop can be ramped down 'at least as far as 10-30% of nominal capacity' (Cheema and Krewer 2018; Ostuni and Zardi 2012) - conservative end used"
+  },
+  "h2_t_per_t_nh3": {
+   "v": 0.1776,
+   "unit": "t/t",
+   "year": null,
+   "src": "stoichiometry: 3 H2 + N2 -> 2 NH3 (3 x 2.016 / (2 x 17.031))"
+  }
+ },
+ "storage": {
+  "h2_buffer_usd_per_kg": {
+   "v": 516,
+   "unit": "USD/kg H2 stored",
+   "year": 2019,
+   "src": "Papadias2021 Table 5 (manuscript p.35), 'Breakdown of capital costs ($/kg-H2 stored) for underground pipe storage': 500 t H2 in buried steel pipe, 24-inch schedule-60 pipe, working pressure 8-100 bar, 'Total Cost ($/kg) ... 516' (18-inch: 602, 32-inch: 564, 36-inch: 566). Same figure in Ahluwalia2019AMR slide 15 ('lowest overall capital cost ($516/kg-H2 stored)'), hence cost year ~2019 (the paper states none; not escalated, like the other inputs). Applies to compressed-gas pipe storage of hundreds of tonnes, the size of this tool's buffer (~800 t at the app default). Paper p.18: ~600 USD/kg below 20 t usable. Cross-check Elberry2021 p.8: above-ground steel vessels 350 / 450 / 600 USD/kg at 160 / 430 / 860 bar. Replaces the earlier flagged 500 USD/kg (Armijo and Philibert 2020, search snippet only)."
+  },
+  "h2_buffer_opex_frac": {
+   "v": 0.0022,
+   "unit": "frac capex/yr",
+   "year": 2019,
+   "src": "Papadias2021 Table 2 (manuscript p.32), 500 t underground pipe storage: 'Total O&M 577,285 $/year' (labour, maintenance, electricity, property tax, insurance) / capital 516 USD/kg x 500,000 kg = USD 258 M (Table 5) -> 0.22% of capex per year. Replaces the earlier unsourced 2%/yr assumption."
+  }
+ },
+ "battery": {
+  "capex_usd_per_kwh": {
+   "v": 273,
+   "unit": "USD/kWh",
+   "year": 2023,
+   "src": "IRENA2024RPGC Executive Summary p.14: battery storage project costs 'declined 89%, from USD 2 511/kWh to USD 273/kWh' (2010-2023). Upper sensitivity: Cole2023 printed p.4, 2022 starting point USD 482/kWh (4-h)"
+  },
+  "opex_frac": {
+   "v": 0.025,
+   "unit": "frac capex/yr",
+   "year": 2023,
+   "src": "Cole2023 printed p.7: fixed O&M 2.5% of capex per year"
+  },
+  "rte": {
+   "v": 0.85,
+   "unit": "-",
+   "year": 2023,
+   "src": "Cole2023 printed p.8: 'round-trip efficiency is chosen to be 85%'"
+  },
+  "life_yr": {
+   "v": 15,
+   "unit": "yr",
+   "year": 2023,
+   "src": "Cole2023 printed p.8: 'lifetime we selected is 15 years'"
+  }
+ },
+ "grid": {
+  "price_usd_per_mwh": {
+   "v": 54.6,
+   "unit": "USD/MWh",
+   "year": 2024,
+   "src": "Nama2024 CRT sheet: flat tariff, high voltage (132-400 kV) = 21 Bz/kWh x 2.6008 USD/OMR = 54.6 USD/MWh (IEA2023Oman printed p.35: gas-fired LCOE 30-40 USD/MWh)"
+  },
+  "co2_kg_per_mwh": {
+   "v": 542,
+   "unit": "kg/MWh",
+   "year": 2023,
+   "src": "Ember2026 via OWID: Oman 2023 = 542.4 gCO2e/kWh (lifecycle basis, not direct combustion)"
+  }
+ },
+ "water": {
+  "l_per_kg_h2": {
+   "v": 10,
+   "unit": "L/kg",
+   "year": 2023,
+   "src": "IEA2023Oman Box 2.1, printed p.21: 'typically around 10 litres of purified water is needed to produce 1 kg of hydrogen'"
+  },
+  "usd_per_m3": {
+   "v": 2.0,
+   "unit": "USD/m3",
+   "year": 2022,
+   "src": "IRENA2022NH3 Annex D Table 12, p.135: 'maximum cost of desalination is around USD 0.02 per kilogram of hydrogen' (Salmon and Banares-Alcantara 2021) / 10 L/kg = 2.0 USD/m3 (upper bound; IEA2023Oman Box 2.1: RO adds < USD 0.1/kg H2)"
+  }
+ },
+ "finance": {
+  "tax_rate": {
+   "v": 0.15,
+   "unit": "frac of taxable profit",
+   "year": 2026,
+   "src": "PwC2026Oman (last reviewed 07 Jul 2026, re-checked 2026-12-06): 'The income tax rate is 15% for all taxpayers other than Omani proprietorships' (and qualifying SMEs at 3%, not applicable at industrial scale). Loss carry-forward (5 years, PwC2026OmanDed) is ON by default in the app; the bare engine API (no margin) keeps the v0.7 no-carry-forward cash flows. Zone tax holidays: locations.json."
+  },
+  "construction_yr": {
+   "v": 2,
+   "unit": "yr",
+   "year": 2026,
+   "src": "CHPE5412ch6 slide 3 (cash-flow diagram for a new project): 'Construction time = 2 years'. Capex is spread evenly over the construction years."
+  },
+  "first_year_capacity_frac": {
+   "v": 0.5,
+   "unit": "frac of design output",
+   "year": 2026,
+   "src": "CHPE5412ch6 slide 51: 'during the first year use 50% of the design capacity for economic calculations of the revenue'"
+  },
+  "working_capital_frac": {
+   "v": 0.15,
+   "unit": "frac of TCI",
+   "year": 2026,
+   "src": "CHPE5412ch6 slide 13: 'WC/TCI = 10% - 20%' - mid-point used; invested at start-up, recovered in the last year (slide 3)"
+  },
+  "depreciation_yr": {
+   "v": 7,
+   "unit": "yr (straight line)",
+   "year": 2026,
+   "src": "CHPE5412ch6 slide 3: 'End of depreciation (assuming 7 yr)'. Straight-line on fixed capital; Oman tax-depreciation schedules not modelled."
+  },
+  "salvage_frac": {
+   "v": 0.0,
+   "unit": "frac of FCI",
+   "year": null,
+   "src": "design choice: no salvage value at end of life (conservative). CHPE5412ch6 slide 3 recovers land + WC + salvage at the end; land is not costed in this model."
+  },
+  "marr": {
+   "v": 0.16,
+   "unit": "-/yr (after tax)",
+   "year": 2003,
+   "src": "Peters2003 Table 8-1, printed p.322 'Suggested values for risk and minimum acceptable return on investment' (mar, after income taxes): 'New product entering into established market, or new process technology' = Medium risk, 16-24 %/yr; the low end is used (ammonia is an established product, renewable flexible synthesis is new process technology). 'New capacity with established corporate market position' = Low, 8-16. Printed p.328: 'The appropriate discount rate ... is the minimum acceptable rate of return'; NPV >= 0 at mar <=> DCFR (IRR) >= mar. Peters' mar is an after-tax nominal rate while these cash flows are real (no inflation), so the test is conservative. The CHPE5412ch6 deck gives no MARR value; earlier SQU FYP reports used 15-16% (CHPE5312 Group 1 final report: 15%; Group 03 ethylene glycol FYP II: 16%). WACC (plant.wacc) stays the rate for the levelised cost."
+  }
+ },
+ "economics": {
+  "n_np_green_ammonia": {
+   "v": 20,
+   "unit": "count (fluid-processing steps)",
+   "year": null,
+   "src": "FLAGGED: judgement, not from a source. Non-particulate processing steps for the Alkhayat-Gerrard operator correlation (pumps and vessels excluded): electrolyser blocks, H2 compression, ASU, N2 compression, synthesis converter, loop exchangers, refrigeration/separation, NH3 storage, water treatment, H2 buffer. Replace with the count from your PFD."
+  },
+  "n_np_green_hydrogen": {
+   "v": 10,
+   "unit": "count (fluid-processing steps)",
+   "year": null,
+   "src": "FLAGGED: judgement, not from a source (electrolyser blocks, purification, compression, water treatment). Replace with the count from your PFD."
+  },
+  "operators_per_position": {
+   "v": 4.5,
+   "unit": "operators per shift position",
+   "year": 2023,
+   "src": "LT2023ch6: section 6.4 'Cost of Operating Labour': N_OL = (6.29 + 31.7 P^2 + 0.23 N_np)^0.5 (Alkhayat and Gerrard 1984, AACE Transactions); 365 d x 3 shifts = 1095 shifts / (5 shifts/wk x 49 wk = 245 shifts per operator) = 4.5; N_OL and the operator count rounded up. P = 0 (no solids handling)."
+  },
+  "operator_wage_usd_yr": {
+   "v": 37450,
+   "unit": "USD per operator-yr (incl. allowances)",
+   "year": null,
+   "src": "FLAGGED: no sourced chemical-plant operator wage for Oman found. Placeholder = OMR 1,200/month x 12 x 2.6008 USD/OMR (OMR peg). NCSI 2024 bracket data (via news reports) only gives wage counts; the private-sector minimum is OMR 325/month (Ministerial Decision 222/2013), which is not representative of plant operators."
+  },
+  "supervision_frac_ol": {
+   "v": 0.2,
+   "unit": "frac of operating labour",
+   "year": 2005,
+   "src": "Sinnott2005 Table 6.6, printed p.267: '8. Supervision - 20 per cent of item (6)' [operating labour]"
+  },
+  "supplies_frac_maint": {
+   "v": 0.1,
+   "unit": "frac of maintenance",
+   "year": 2005,
+   "src": "Sinnott2005 Table 6.6, printed p.267: '2. Miscellaneous materials - 10 per cent of item (5)' [maintenance]; printed p.262: 'the cost of miscellaneous materials can be taken as 10 per cent of the total maintenance cost'"
+  },
+  "lab_frac_ol": {
+   "v": 0.215,
+   "unit": "frac of operating labour",
+   "year": 2005,
+   "src": "Sinnott2005 Table 6.6, printed p.267: '7. Laboratory costs - 20-23 per cent of 6' [operating labour]; mid-point used"
+  },
+  "royalties_frac_fci": {
+   "v": 0.01,
+   "unit": "frac of FCI per yr",
+   "year": 2005,
+   "src": "Sinnott2005 Table 6.6, printed p.267: '13. Royalties - 1 per cent of the fixed capital'"
+  },
+  "local_tax_frac_fci": {
+   "v": 0.0,
+   "unit": "frac of FCI per yr",
+   "year": 2026,
+   "src": "PwC2026OmanOther: 'There are no property taxes in Oman.' (municipal taxes apply only to property rents 3%, hotel occupancy 5%, leisure 10%; a 3% transfer fee applies when land is bought - neither is modelled, land is not costed). Set to 0 for an Oman plant. Optional textbook item: Sinnott2005 printed p.266 'Local taxes ... A typical figure would be 1 to 2 per cent of the fixed capital' - type 0.01-0.02 to test a non-Omani site."
+  },
+  "insurance_frac_fci": {
+   "v": 0.01,
+   "unit": "frac of FCI per yr",
+   "year": 2005,
+   "src": "Sinnott2005 Table 6.6, printed p.267: '11. Insurance - 1 per cent of the fixed capital' (text p.266: 'usually about 1 to 2 per cent')"
+  },
+  "overhead_frac_ol": {
+   "v": 0.5,
+   "unit": "frac of operating labour",
+   "year": 2005,
+   "src": "Sinnott2005 Table 6.6, printed p.267: '9. Plant overheads - 50 per cent of item (6)' [operating labour]"
+  },
+  "admin_frac_ol": {
+   "v": 0.177,
+   "unit": "frac of operating labour",
+   "year": 2023,
+   "src": "LT2023ch6 section 6.5 (Turton-style factor table): administration costs 0.147-0.207 C_OL + 0.0075-0.0105 FCI, average 0.177 C_OL + 0.009 FCI"
+  },
+  "admin_frac_fci": {
+   "v": 0.009,
+   "unit": "frac of FCI per yr",
+   "year": 2023,
+   "src": "LT2023ch6 section 6.5: administration costs, average 0.009 FCI (with 0.177 C_OL)"
+  },
+  "distribution_frac_tpc": {
+   "v": 0.11,
+   "unit": "frac of cash manufacturing cost (key name kept from v0.6)",
+   "year": 2023,
+   "src": "LT2023ch6 section 6.5: distribution and selling costs 0.02-0.2 COM, average 0.11 COM (COM there includes the general expenses, i.e. the total product cost)"
+  },
+  "rnd_frac_tpc": {
+   "v": 0.05,
+   "unit": "frac of cash manufacturing cost (key name kept from v0.6)",
+   "year": 2023,
+   "src": "LT2023ch6 section 6.5: research and development 0.05 COM"
+  },
+  "startup_frac_fci": {
+   "v": 0.09,
+   "unit": "frac of FCI (one-off)",
+   "year": null,
+   "src": "FLAGGED: '~8-10% of FCI' (Peters, as stated in the task brief) not verified against the book. Sinnott2005 printed p.244 lists start-up under working capital without a percentage. Reported only; not in NPV or LCOx."
+  },
+  "o2_price_usd_per_t": {
+   "v": 0.0,
+   "unit": "USD/t O2",
+   "year": null,
+   "src": "FLAGGED: no sourced O2 price for Oman/GCC. Value 0, so the O2 by-product credit is zero even when switched on (config economics.o2_credit)."
+  }
+ },
+ "taxes": {
+  "vat_rate": {
+   "v": 0.05,
+   "unit": "frac of the taxable value",
+   "year": 2026,
+   "src": "PwC2026OmanOther: 'The standard rate of VAT in Oman is 5%', in force since 16 April 2021; exports of goods and services outside Oman are zero-rated (0%); input tax is recoverable for zero-rated supplies but 'the input tax in relation to exempt supplies cannot be recovered'."
+  },
+  "customs_duty_rate": {
+   "v": 0.05,
+   "unit": "frac of CIF value",
+   "year": 2026,
+   "src": "PwC2026OmanOther: 'Standard rate of customs duty is 5%' of the CIF value of imports from outside the GCC (last reviewed 07 Jul 2026). Exemptions (applied per site in locations.json): SEZ / free zones - goods imported into the zones are not subject to customs duties (KPMG on RD 38/2025); Madayn estates - production inputs exempt (OPAZ Madayn page); licensed industrial establishments - machinery and equipment exempt (ROP Customs, customs exemptions page, accessed 2026-12-06)."
+  },
+  "loss_cf_years": {
+   "v": 5,
+   "unit": "yr",
+   "year": 2026,
+   "src": "PwC2026OmanDed: 'Carryforward of losses is limited to five years' (indefinitely for losses made in a mandatory tax-exempt period); 'Carryback of losses is not allowed.' Used only when loss carry-forward is switched on."
+  }
+ },
+ "factored": {
+  "capex_mult": {
+   "v": 1.0,
+   "unit": "x the CAPEX basis",
+   "year": null,
+   "src": "design choice: 1 = the factored-product CAPEX basis exactly as entered (six-tenths scaling or typed FCI); move it to test the estimate class (Towler2021 printed p.242: study estimates +/-30%)."
+  },
+  "maintenance_frac": {
+   "v": 0.075,
+   "unit": "frac of FCI per yr",
+   "year": 2005,
+   "src": "Sinnott2005 Table 6.6, printed p.267: '5. Maintenance - 5-10 per cent of fixed capital'; mid-point used. Applies to factored products only (the Power-to-X engine keeps its own sourced O&M per block)."
+  },
+  "feed_price_mult": {
+   "v": 1.0,
+   "unit": "x every raw-material and utility price",
+   "year": null,
+   "src": "design choice: 1 = the prices as entered (or the site tariff). Moves every raw-material and utility price together, for scenarios, the tornado and the assistant's 'what if the gas price doubles'."
+  }
+ },
+ "tax_method": {
+  "id": "chpe5412_ch6_v09",
+  "status": "final",
+  "banner": "Tax method: CHPE5412 ch.6 (Qyyum, after Peters et al.) - tax = t x (R - COM - d), cash flow = net profit + depreciation (slides 2 and 53); duties are part of the purchased-equipment cost (slide 14). Oman rates and zone incentives: PwC Worldwide Tax Summaries (last reviewed 07 Jul 2026), OPAZ, KPMG on RD 38/2025; see the location panel for each value's source.",
+  "_README": "How taxes enter the break-even (finance.py full basis). Swap this block when the CHPE5412 slides give the course method; the rates themselves are parameters (finance.tax_rate, taxes.*).",
+  "cit": "Corporate income tax = finance.tax_rate (15%, PwC2026Oman) x max(0, revenue - cash cost - depreciation) (CHPE5412ch6 slide 2: Tax = GP x t with GP = R - COM - d; slide 53: NP = GPD(1 - TR), CF = NP + D). Loss carry-forward 5 years (PwC2026OmanDed), no carry-back. Income-tax holiday by zone / estate (locations.json): CIT = 0 in the first H operation years; a loss made inside the holiday is not carried forward. This is CONSERVATIVE and stricter than PwC2026OmanDed, which lets losses of a mandatory tax-exempt period be carried forward indefinitely (whether a zone holiday counts as such was not confirmed).",
+  "output_vat": "Pass-through: collected from domestic buyers and paid to the Tax Authority, so it is not a cost and does not move the break-even. Shown as price excl. / incl. VAT. Export sales are zero-rated (0%).",
+  "input_vat": "Recoverable by default (taxable and zero-rated supplies, PwC2026OmanOther). When switched to non-recoverable, VAT at taxes.vat_rate is added to the FCI (+ duty + site infrastructure) and to the purchased running costs, which raises the break-even - except inside a VAT Special Zone (Duqm SEZ, Sohar FZ, Salalah FZ, Al Mazunah FZ: supplies to, from and within may be zero-rated, OPAZ 2021), where nothing is left unrecovered.",
+  "customs_duty": "taxes.customs_duty_rate (5% of CIF, PwC2026OmanOther) x the delivered-equipment cost (Peters Table 6-9 share of FCI), capitalised and depreciated with the FCI (CHPE5412ch6 slide 14: 'Taxes, insurance, duties' are part of the purchased-equipment cost). Exempt (0) in SEZs / free zones (RD 38/2025, KPMG 2025), in Madayn estates for production inputs (OPAZ) and for licensed industrial establishments (ROP Customs exemptions); the location regime decides - the duty is counted once, charged or exempt, never both.",
+  "local_taxes": "Local (property) taxes stay inside the total product cost (economics.local_tax_frac_fci, Sinnott2005).",
+  "vatable_tpc_items": [
+   "operating_supplies",
+   "lab_charges",
+   "royalties",
+   "distribution_selling",
+   "rnd"
+  ],
+  "non_vatable_tpc_items": [
+   "operating_labour",
+   "supervision",
+   "plant_overhead",
+   "administration",
+   "local_taxes",
+   "insurance"
+  ],
+  "classification_src": "FLAGGED: judgement. Engine running costs (raw materials, utilities, maintenance, replacements) and purchased services are treated as VAT-able purchases; wages, overheads, local taxes and insurance as not VAT-able. Not checked against the Oman VAT law or the course slides.",
+  "defaults": {
+   "loss_carry_forward": true,
+   "input_vat_recoverable": true,
+   "customs_duty": false,
+   "sales": "export"
+  },
+  "defaults_src": "Loss carry-forward ON: Oman allows 5 years (PwC2026OmanDed). Input VAT recoverable: exports are zero-rated and input tax on zero-rated supplies is recoverable (PwC2026OmanOther). Customs duty: assessed at 5% in the app, then exempted by the site's regime (the bare engine API keeps it off unless asked)."
+ },
+ "market": {
+  "_README": "Market reference prices per product (read-only in the UI since v0.8: the selling price is derived from the break-even plus a margin, so these are only used for the 'break-even vs market' verdict). null default = no sourced price.",
+  "green_ammonia": {
+   "default": "h2global_net",
+   "prices": {
+    "h2global_net": {
+     "v": 884.6,
+     "unit": "USD/t NH3",
+     "year": 2024,
+     "label": "Renewable NH3 - H2Global pilot auction, net of transport",
+     "src": "PoR2024H2Global: 'net price of EUR 811 per ton for renewable ammonia' (delivered EUR 1,000/t) x ECB2024fx 1.0907 USD/EUR = 884.6 USD/t. A contracted green premium price for Egypt-to-Rotterdam supply, not a spot market."
+    },
+    "grey_usgs_2024": {
+     "v": 485.0,
+     "unit": "USD/t NH3",
+     "year": 2024,
+     "label": "Conventional (grey) NH3 - US Gulf Coast 2024 average",
+     "src": "USGS2025N printed p.128: 'The average ammonia price for 2024 was estimated to be $440 per short ton' (f.o.b. Gulf Coast) / 0.90718 t per short ton = 485.0 USD/t"
+    }
+   }
+  },
+  "green_hydrogen": {
+   "default": null,
+   "prices": {}
+  },
+  "methanol": {
+   "default": "methanex_appc_nov2026",
+   "prices": {
+    "methanex_appc_nov2026": {
+     "v": 700.0,
+     "unit": "USD/t MeOH",
+     "year": 2026,
+     "label": "Methanol - Methanex Asian Posted Contract Price, Nov 2026",
+     "src": "Methanex2026Px: Asia Pacific 'USD 700/MT', valid 1-30 Nov 2026, posted 29 Oct 2026 (Asian Posted Contract Price). A list price before customer discounts, so it reads high against realised prices."
+    }
+   }
+  },
+  "urea": {
+   "default": "wb_urea_2024",
+   "prices": {
+    "wb_urea_2024": {
+     "v": 338.3,
+     "unit": "USD/t urea",
+     "year": 2024,
+     "label": "Urea - World Bank 2024 average, prill spot f.o.b. Middle East",
+     "src": "WB2025Pink, monthly prices table, row 'Urea, E. Europe' $/mt, annual averages 2022 700.0, 2023 358.0, 2024 338.3; footnote: 'Urea, (E. Europe), prill spot f.o.b. Middle East'."
+    }
+   }
+  }
+ },
+ "estimate_class": {
+  "class": 5,
+  "label": "AACE Class 5 - order of magnitude / screening",
+  "methodology": "capacity-factored / parametric (installed cost per kW or per t/yr of capacity; no equipment list)",
+  "definition_pct": "essentially no design information (Towler) - costs of similar plants scaled by capacity",
+  "low_pct": [
+   -30,
+   -50
+  ],
+  "high_pct": [
+   30,
+   50
+  ],
+  "src": "Towler2021 section 7.3.1, printed p.242 (pdf p.244): 'Order of magnitude estimates (... Class 5 estimate), accuracy typically 30% to 50%, usually based on the costs of similar processes ... used in initial feasibility studies and for screening purposes.' Class 4 ('study', 'feasibility'): 'accuracy typically 30%'. Peters2003 ch.6 printed pp.235-236: order-of-magnitude > +/-30%, study up to +/-30%. (AACE RP 18R-97 itself states an asymmetric band, about -20..-50% / +30..+100% for Class 5 - not checked against the RP text, so not used.)",
+  "next_class": {
+   "class": 4,
+   "low_pct": [
+    -30,
+    -30
+   ],
+   "high_pct": [
+    30,
+    30
+   ]
+  }
+ },
+ "uncertainty": {
+  "_README": "Ranges for the Monte Carlo (triangular: low, mode = current input value, high). Cost/finance inputs only - the hourly dispatch is held at the base design. src starting with FLAGGED = no sourced range.",
+  "electrolyser.capex_usd_per_kw": {
+   "low": 1400,
+   "high": 2600,
+   "src": "IEA2025GHRannex p.6: alkaline 2000-2600 USD/kW (2024), 1400-1820 (2030)"
+  },
+  "synthesis.capex_usd_per_tpa": {
+   "low": 560,
+   "high": 980,
+   "src": "IEA2025GHRannex p.7: Haber-Bosch incl. ASU 560-980 USD per t/yr"
+  },
+  "plant.wacc": {
+   "low": 0.035,
+   "high": 0.09,
+   "src": "IEA2023Oman Fig 2.5 notes: 3.5-5% (2030); IEA2024GHR pdf p.84: up to 9%"
+  },
+  "battery.capex_usd_per_kwh": {
+   "low": 273,
+   "high": 482,
+   "src": "IRENA2024RPGC p.14: 273 USD/kWh (2023); Cole2023 printed p.4: 482 USD/kWh (2022, 4-h)"
+  },
+  "pv.capex_usd_per_kw": {
+   "low_frac": 0.8,
+   "high_frac": 1.2,
+   "src": "FLAGGED: no sourced range; +/-20% (the tornado swing) around the IRENA2024RPGC value"
+  },
+  "wind.capex_usd_per_kw": {
+   "low_frac": 0.8,
+   "high_frac": 1.2,
+   "src": "FLAGGED: no sourced range; +/-20% (the tornado swing) around the IRENA2024RPGC value"
+  },
+  "storage.h2_buffer_usd_per_kg": {
+   "low": 350,
+   "high": 700,
+   "src": "Elberry2021 p.8: above-ground steel vessels '350 $/kg-H2' at 160 bar (low); p.9: ORNL steel-concrete composite vessel 'cost below $700/kg-H2' (high); Papadias2021 Table 5: pipe storage 516-602 USD/kg inside the range"
+  }
+ },
+ "scenarios": {
+  "_README": "Named scenarios = overrides + price option. Design is held at the base case's sizing so only the named inputs move. v0.9: every row is priced at the SAME selling price (the realistic case's break-even + margin), so NPV and IRR rank the scenarios; 'case' marks the optimistic / realistic / pessimistic set.",
+  "outlook_2030": {
+   "label": "Optimistic: WACC 5%, cheaper electrolysers (2030)",
+   "overrides": {
+    "plant.wacc": 0.05,
+    "electrolyser.capex_usd_per_kw": 1400,
+    "synthesis.capex_usd_per_tpa": 560
+   },
+   "price": null,
+   "src": "IEA2023Oman Fig 2.5 notes (WACC 3.5-5% in 2030, upper end used); IEA2025GHRannex p.6 (electrolyser 1400, 2030 low), p.7 (synthesis 560)",
+   "case": "optimistic"
+  },
+  "base": {
+   "label": "Realistic (base case)",
+   "overrides": {},
+   "price": null,
+   "src": "all inputs at their assumptions.json values",
+   "case": "realistic"
+  },
+  "pessimistic": {
+   "label": "Pessimistic: WACC 9%, 2024 high capex",
+   "overrides": {
+    "plant.wacc": 0.09,
+    "electrolyser.capex_usd_per_kw": 2600,
+    "battery.capex_usd_per_kwh": 482,
+    "synthesis.capex_usd_per_tpa": 980
+   },
+   "price": null,
+   "src": "IEA2024GHR p.84 (WACC 9%); IEA2025GHRannex p.6-7 (electrolyser 2600, synthesis 980); Cole2023 p.4 (battery 482)",
+   "case": "pessimistic"
+  },
+  "grey_price": {
+   "label": "Sold at the grey-ammonia price",
+   "overrides": {},
+   "price": "grey_usgs_2024",
+   "process": "green_ammonia",
+   "src": "price = USGS2025N 2024 Gulf Coast average (no green premium)"
+  }
+ },
+ "hse": {
+  "nh3": {
+   "idlh_ppm": 300,
+   "osha_pel_ppm": 50,
+   "niosh_rel_ppm": 25,
+   "lel_pct": 15,
+   "uel_pct": 28,
+   "src": "NIOSHnh3: IDLH 300 ppm; OSHA PEL TWA 50 ppm; NIOSH REL TWA 25 ppm (ST 35); LEL 15%, UEL 28%"
+  },
+  "seveso_t": {
+   "H2": [
+    5,
+    50
+   ],
+   "NH3": [
+    50,
+    200
+   ],
+   "src": "Seveso2012 Annex I Part 2: hydrogen 5 t (lower tier) / 50 t (upper tier); anhydrous ammonia 50 t / 200 t"
+  },
+  "grey_nh3_tco2_per_t": {
+   "v": 2.4,
+   "src": "IEA2021NH3: ammonia production 'at around 2.4 t CO2 per tonne' (global average direct emissions)"
+  }
+ },
+ "design_checks": {
+  "_README": "Plant-design project checks (v0.4, aligned to the G10 FYP case study and the CHPE5412 decks). Not engine parameters: they feed design_checks.py only. null = no sourced value on file; the user types one.",
+  "capex_scaling": {
+   "reference": {
+    "label": "NEOM Green Hydrogen Company (Saudi Arabia): integrated 4 GW solar + wind, electrolysis, ammonia conversion",
+    "cost_usd": 8400000000.0,
+    "capacity": 600,
+    "capacity_unit": "t H2/day (nameplate)",
+    "cost_year": 2023,
+    "src": "NGHC2023: 'total investment value of USD 8.4 billion' and 'up to 600 tonnes per day of carbon-free hydrogen'. A total investment value (project cost incl. owner's and financing costs), not an EPC price, so it may read high against a bottom-up installed cost. Same plant boundary as this tool: renewables + electrolysis + ammonia synthesis."
+   },
+   "exponent": {
+    "v": 0.65,
+    "unit": "-",
+    "src": "G10FYP2025 eq. (6.1): x = 0.65 for large-scale chemical plants (citing Boilley et al. 2025). Course range: CHPE5412ch6 slide 28 (six-tenths rule, 0.3 < n < 1.2, capacity ratio < 10, same materials and T/P range) and slide 45 (Cn = C fe R^x, fe = cost-index ratio, Peters Table 6-11)."
+   },
+   "exponent_bounds": {
+    "v": [
+     0.3,
+     1.2
+    ],
+    "src": "CHPE5412ch6 slide 28: '0.3 < n < 1.2'"
+   },
+   "max_capacity_ratio": {
+    "v": 10,
+    "src": "CHPE5412ch6 slide 28: 'capacity ratio is < 10'"
+   },
+   "cepci_reference": {
+    "v": null,
+    "src": "Left blank on purpose: the NEOM reference cost (2023) and the engine inputs (mostly 2023 USD) share one cost year, so fe = 1. Published annual CEPCI (CE2024cepci, verified): 2019 = 607.5, 2020 = 596.2, 2021 = 708.8, 2022 = 816.0, 2023 = 797.9; the 2024 annual average is paywalled. Type two of these (reference year, target year) to escalate. CHPE5412ch6 slides 24-26, Peters Table 6-2."
+   },
+   "cepci_target": {
+    "v": null,
+    "src": "see cepci_reference"
+   },
+   "cepci_annual": {
+    "v": {
+     "2016": 541.7,
+     "2017": 567.5,
+     "2018": 603.1,
+     "2019": 607.5,
+     "2020": 596.2,
+     "2021": 708.8,
+     "2022": 816.0,
+     "2023": 797.9
+    },
+    "unit": "CEPCI (1957-59 = 100)",
+    "src": "CE2024cepci: Chemical Engineering, Sept 2024, Economic Indicators p.45, 'Annual Index' list (verified on the free PDF). 2024 annual average: paywalled, not on file."
+   },
+   "fixed_opex_frac": {
+    "v": 0.03,
+    "unit": "frac of CAPEX per yr",
+    "src": "IEA2025GHRannex p.6 (electrolysis OPEX 3.0%) and IEA2023Oman Fig 2.7 notes (Haber-Bosch 'annual OPEX 3% of CAPEX'). G10FYP2025 used 3.8% for e-SAF (Boilley et al. 2025). Applied here to the whole capacity-factored CAPEX, renewables included (PV O&M is ~1.2%, wind ~2.8% of capex in this file), so it is a round all-in figure: ask whether a Peters-style breakdown is wanted."
+   }
+  },
+  "capacity_basis": {
+   "nameplate_tpd": {
+    "v": 600,
+    "unit": "t NH3/day",
+    "src": "FYPcap2026 section 3: 'Recommended capacity: 600 t/d of green ammonia'"
+   },
+   "load_factor": {
+    "v": 0.8,
+    "unit": "-",
+    "src": "FYPcap2026 section 3 and FYP Table 2.3 (load factor 0.80). For comparison CHPE5412ch6 slide 51: 'Allow for down time (10% - 20%) (operating time ~ 300 - 330 days/yr)' = 0.82-0.90."
+   },
+   "references": [
+    {
+     "label": "ACME Duqm phase 1 (under construction)",
+     "t_yr": 100000,
+     "src": "FYPcap2026 [N1], [N2]: 100,000 t NH3/yr, 160 MW electrolysers, commissioning by Q4 2026"
+    },
+    {
+     "label": "ACME Duqm phase 2 / phase 3 (each, planned)",
+     "t_yr": 400000,
+     "src": "FYPcap2026 [N3]: 400 kt NH3/yr each, COD 2030 and 2033"
+    },
+    {
+     "label": "NEOM, Saudi Arabia (cost reference plant)",
+     "t_yr": null,
+     "h2_tpd": 600,
+     "src": "NGHC2023: up to 600 t H2/day (NH3 equivalent derived by the tool from the stoichiometric 0.1776 t H2/t NH3)"
+    }
+   ]
+  },
+  "thermo": {
+   "dhf_nh3_kj_per_mol": {
+    "v": -45.94,
+    "unit": "kJ/mol",
+    "src": "NISTnh3: standard enthalpy of formation of gaseous NH3 = -45.94 kJ/mol (heat released by N2 + 3 H2 -> 2 NH3 per mol NH3 at 298 K)"
+   },
+   "h2_lhv_kwh_per_kg": {
+    "v": 33.33,
+    "unit": "kWh/kg",
+    "src": "IEA2025GHRannex p.6: system efficiency 63% (LHV) <-> 52.9 kWh/kg, i.e. LHV 33.33 kWh/kg (the basis of electrolyser.kwh_per_kg_h2)"
+   },
+   "molar_mass_g_per_mol": {
+    "v": {
+     "H2": 2.016,
+     "N2": 28.014,
+     "NH3": 17.031,
+     "H2O": 18.015,
+     "O2": 31.998
+    },
+    "src": "IUPAC standard atomic weights (H 1.008, N 14.007, O 15.999); NH3 and H2 match synthesis.h2_t_per_t_nh3"
+   }
+  },
+  "constraints": [
+   {
+    "type": "internal",
+    "constraint": "Choice of process (alkaline electrolysis + Haber-Bosch)",
+    "tool": "Fixed in processes.py; route selection itself is a report item (FYP Ch.3 trade-off matrix)",
+    "status": "report only"
+   },
+   {
+    "type": "internal",
+    "constraint": "Process conditions: electrolyser and synthesis-loop turndown",
+    "tool": "Modelled: electrolyser min load and loop min load in the hourly dispatch",
+    "status": "modelled",
+    "keys": [
+     "electrolyser.min_load_frac",
+     "synthesis.min_load_frac"
+    ]
+   },
+   {
+    "type": "internal",
+    "constraint": "Feed purity (H2 and N2 for the HB catalyst) and the ASU",
+    "tool": "Inside the IEA synthesis capex and 0.6 MWh/t; no stream compositions",
+    "status": "report only"
+   },
+   {
+    "type": "internal",
+    "constraint": "Materials of construction (H2 embrittlement, NH3 stress-corrosion cracking, coastal Duqm)",
+    "tool": "Not modelled",
+    "status": "report only"
+   },
+   {
+    "type": "internal",
+    "constraint": "Equipment size limits (commercial electrolyser modules)",
+    "tool": "Electrolyser MW from the engine; module count is a report item (FYP: 20 MW modules)",
+    "status": "partial"
+   },
+   {
+    "type": "internal",
+    "constraint": "Economic: CAPEX, OPEX, price, NPV/IRR",
+    "tool": "Modelled: bottom-up engine + capacity-factor cross-check, DCF",
+    "status": "modelled"
+   },
+   {
+    "type": "internal",
+    "constraint": "Time available for the design (alternatives that can be studied)",
+    "tool": "Not modelled",
+    "status": "report only"
+   },
+   {
+    "type": "external",
+    "constraint": "Renewable electricity availability and variability",
+    "tool": "Modelled: NASA POWER hourly (8760 h), GWA-scaled wind, night power by battery or grid",
+    "status": "modelled"
+   },
+   {
+    "type": "external",
+    "constraint": "Water availability (desalination at Duqm)",
+    "tool": "Modelled: water use and desalination cost; brine and intake not modelled",
+    "status": "partial",
+    "keys": [
+     "water.l_per_kg_h2",
+     "water.usd_per_m3"
+    ]
+   },
+   {
+    "type": "external",
+    "constraint": "Land area, access to utilities, port",
+    "tool": "Not modelled (no sourced MW/km2; port not costed)",
+    "status": "report only"
+   },
+   {
+    "type": "external",
+    "constraint": "Safety regulations and major-hazard thresholds",
+    "tool": "Screened: Seveso III tiers for H2 buffer and NH3 storage, NIOSH limits",
+    "status": "screened"
+   },
+   {
+    "type": "external",
+    "constraint": "Environmental standards (emissions, CO2)",
+    "tool": "Screened: CO2 avoided vs grey NH3, grid CO2",
+    "status": "screened"
+   },
+   {
+    "type": "external",
+    "constraint": "Market and price (offtake, green premium)",
+    "tool": "Modelled: sourced price options (H2Global, USGS grey)",
+    "status": "modelled"
+   },
+   {
+    "type": "external",
+    "constraint": "Codes and standards",
+    "tool": "Not modelled (CHPE5412 codes-and-standards assignment)",
+    "status": "report only"
+   },
+   {
+    "type": "external",
+    "constraint": "Tax and government policy",
+    "tool": "Modelled: 15% Oman corporate tax (PwC)",
+    "status": "modelled",
+    "keys": [
+     "finance.tax_rate"
+    ]
+   },
+   {
+    "type": "external",
+    "constraint": "Climate at site (heat, humidity, dust, Khareef)",
+    "tool": "Partial: hourly temperature and irradiance; dust only inside PV losses",
+    "status": "partial"
+   }
+  ],
+  "constraints_src": "CHPE5412wk34 slide 2 (internal vs external constraints); G10FYP2025 section 3.4.2 (worked list for a PtX plant)"
+ },
+ "site_factors": {
+  "_README": "Qualitative site-factor matrix (location justification, G10 FYP 4.4 style) for the four sites in sites.json. Not engine parameters: they feed site_matrix.py only. Scores are 1-5 (5 = most favourable) and are JUDGEMENTS made from the cited facts, not published numbers; weights are judgements too. Both are editable in the app. A fact with verified=false was seen only in a search snippet (or a non-authoritative page) and is flagged. The 'lcoa' factor is not scored here: it is computed from the tool's own site comparison.",
+  "researched": "2026-11-11",
+  "scale": {
+   "min": 1,
+   "max": 5
+  },
+  "lcoa_scoring": "score = 5 - 4 x (LCOA - cheapest) / (dearest - cheapest): cheapest site 5, dearest 1, linear in between (equal LCOA -> all 5)",
+  "weights_src": "FLAGGED (judgement): equal weights, no published weighting for Oman PtX siting on file. Edit them to match the report's argument.",
+  "factors": [
+   {
+    "id": "lcoa",
+    "label": "Levelised cost (tool's LCOA, plant re-optimised per site)",
+    "weight": 1,
+    "computed": true
+   },
+   {
+    "id": "land",
+    "label": "Land and Hydrom green-hydrogen blocks",
+    "weight": 1
+   },
+   {
+    "id": "port",
+    "label": "Port and export access",
+    "weight": 1
+   },
+   {
+    "id": "water",
+    "label": "Water and desalination",
+    "weight": 1
+   },
+   {
+    "id": "grid",
+    "label": "Grid and infrastructure",
+    "weight": 1
+   },
+   {
+    "id": "industry",
+    "label": "Industrial zone and existing green-H2 projects",
+    "weight": 1
+   },
+   {
+    "id": "climate",
+    "label": "Climate hazards for operation (Khareef, dust, storms)",
+    "weight": 1
+   },
+   {
+    "id": "community",
+    "label": "Community and environment",
+    "weight": 1
+   }
+  ],
+  "facts": [
+   {
+    "id": "all-land-1",
+    "site": "all",
+    "factor": "land",
+    "fact": "Royal Decree 10/2023 allocated about 50,000 km2 in Al Wusta and Dhofar to Hydrom; more than 2,300 km2 awarded by April 2024.",
+    "src": "Saudi Gulf Projects, 'Oman awards $11bn two new green hydrogen projects in Dhofar'",
+    "url": "https://www.saudigulfprojects.com/2024/04/oman-awards-11-billion-two-new-green-hydrogen-projects-in-dhofar/",
+    "year": 2024,
+    "verified": true
+   },
+   {
+    "id": "all-land-2",
+    "site": "all",
+    "factor": "land",
+    "fact": "IEA: 1,500 km2 set aside for development by 2030; target at least 1 Mt/yr renewable H2 by 2030, exported first as ammonia, desalinated seawater as feed.",
+    "src": "IEA news release on 'Renewable Hydrogen from Oman' (2023)",
+    "url": "https://www.iea.org/news/oman-s-huge-renewable-hydrogen-potential-can-bring-multiple-benefits-in-its-journey-to-net-zero-emissions",
+    "year": 2023,
+    "verified": true
+   },
+   {
+    "id": "duqm-land-1",
+    "site": "Duqm (Al Wusta)",
+    "factor": "land",
+    "fact": "Hydrom round 1 (signed June 2023): Z1-01 Amnah 200 kt/yr, Z1-03 bp 150 kt/yr, Z1-04 GEO 150 kt/yr H2; 960 km2 in total.",
+    "src": "TaiyangNews, 'Oman Awards Green Hydrogen Projects'",
+    "url": "https://taiyangnews.info/markets/oman-awards-green-hydrogen-projects",
+    "year": 2023,
+    "verified": true
+   },
+   {
+    "id": "duqm-land-2",
+    "site": "Duqm (Al Wusta)",
+    "factor": "land",
+    "fact": "Round 1 Duqm blocks are about 320 km2 each, in Al Wusta Governorate.",
+    "src": "Oman Observer, 'Award imminent for Oman's first green hydrogen block'",
+    "url": "https://www.omanobserver.om/ampArticle/1137021",
+    "year": 2023,
+    "verified": true
+   },
+   {
+    "id": "duqm-land-3",
+    "site": "Duqm (Al Wusta)",
+    "factor": "land",
+    "fact": "Round 3 (launched 30 Apr 2025): one block of up to 300 km2 near Duqm.",
+    "src": "Muscat Daily, 'Oman launches 3rd auction round for green hydrogen projects in Duqm area' (page returned 403; snippet only)",
+    "url": "https://www.muscatdaily.com/2025/04/30/oman-launches-3rd-auction-round-for-green-hydrogen-projects-in-duqm-area/",
+    "year": 2025,
+    "verified": false
+   },
+   {
+    "id": "duqm-port-1",
+    "site": "Duqm (Al Wusta)",
+    "factor": "port",
+    "fact": "Port of Duqm basin dredged to 18 m, entrance channel 19 m; liquid/bulk berth with a 1 km quay wall.",
+    "src": "Oman Observer, 'Port of Duqm: a strategic multi-purpose trading hub'",
+    "url": "https://www.omanobserver.om/ampArticle/1149127",
+    "year": 2023,
+    "verified": true
+   },
+   {
+    "id": "duqm-ind-1",
+    "site": "Duqm (Al Wusta)",
+    "factor": "industry",
+    "fact": "ACME phase 1, 100 kt/yr green ammonia in SEZAD with full offtake to Yara; project cargo arriving June 2025.",
+    "src": "Oman Observer, 'Oman's first green ammonia project begins receiving key cargo'",
+    "url": "https://www.omanobserver.om/ampArticle/1172598",
+    "year": 2025,
+    "verified": true
+   },
+   {
+    "id": "duqm-water-1",
+    "site": "Duqm (Al Wusta)",
+    "factor": "water",
+    "fact": "Marafiq doubled the SEZAD desalination plant to 9,000 m3/day of potable water.",
+    "src": "Oman Observer, 'Marafiq doubles water production capacity in Duqm'",
+    "url": "https://www.omanobserver.om/ampArticle/1128315",
+    "year": 2022,
+    "verified": true
+   },
+   {
+    "id": "duqm-water-2",
+    "site": "Duqm (Al Wusta)",
+    "factor": "water",
+    "fact": "The 60,000 m3/day Duqm IWP was put on hold (2017); a 45,000 m3/day RO plant was later tendered.",
+    "src": "MEED / Oman Observer search snippets",
+    "url": "https://www.omanobserver.om/ampArticle/1162789",
+    "year": 2024,
+    "verified": false
+   },
+   {
+    "id": "duqm-grid-1",
+    "site": "Duqm (Al Wusta)",
+    "factor": "grid",
+    "fact": "Duqm is tied into the 400 kV national grid through the Duqm (400/132/33 kV) and Mahout (400/33 kV) stations.",
+    "src": "Oman Observer, '400 kV national grid to enhance Duqm SEZ's appeal'",
+    "url": "https://www.omanobserver.om/ampArticle/1136413",
+    "year": 2023,
+    "verified": true
+   },
+   {
+    "id": "duqm-comm-1",
+    "site": "Duqm (Al Wusta)",
+    "factor": "community",
+    "fact": "The Arabian Oryx Sanctuary (Al Wusta Wildlife Reserve), nearest town Duqm, was the first site removed from the UNESCO list (2007) after Oman cut it by 90%.",
+    "src": "Wikipedia, 'Al Wusta Wildlife Reserve' (secondary source)",
+    "url": "https://en.wikipedia.org/wiki/Al_Wusta_Wildlife_Reserve",
+    "year": 2007,
+    "verified": true
+   },
+   {
+    "id": "thum-land-1",
+    "site": "Thumrait (Dhofar, inland)",
+    "factor": "land",
+    "fact": "Hydrom round 2: up to three Dhofar blocks of 340-400 km2 each, in the Thumrait area.",
+    "src": "Oman Observer, 'Hydrom calls global firms for Round 2' and 'Oman to shortly launch second bid round'",
+    "url": "https://www.omanobserver.om/ampArticle/1142225",
+    "year": 2023,
+    "verified": true
+   },
+   {
+    "id": "thum-land-2",
+    "site": "Thumrait (Dhofar, inland)",
+    "factor": "land",
+    "fact": "Round 2 awards (Apr 2024): EDF/J-Power/Yamna (about 178 kt/yr H2) and Actis/Fortescue (up to 200 kt/yr); 682 km2 combined.",
+    "src": "Saudi Gulf Projects (as above)",
+    "url": "https://www.saudigulfprojects.com/2024/04/oman-awards-11-billion-two-new-green-hydrogen-projects-in-dhofar/",
+    "year": 2024,
+    "verified": true
+   },
+   {
+    "id": "thum-port-1",
+    "site": "Thumrait (Dhofar, inland)",
+    "factor": "port",
+    "fact": "No port; about 80 km by road to Salalah, so exports would go through the Port of Salalah.",
+    "src": "commercial transfer website (distance only, not an authoritative source)",
+    "url": "https://www.transfeero.com/en/salalah-airport-transfers-sll/transfer-from-salalah-airport-to-thumrait/",
+    "year": null,
+    "verified": false
+   },
+   {
+    "id": "thum-water-1",
+    "site": "Thumrait (Dhofar, inland)",
+    "factor": "water",
+    "fact": "Najd groundwater abstraction exceeds recharge (some water older than 60,000 years); abstraction limits proposed.",
+    "src": "Oman Observer, 'Water limits proposed for Najd farm expansion'",
+    "url": "https://www.omanobserver.om/ampArticle/1195379",
+    "year": 2025,
+    "verified": true
+   },
+   {
+    "id": "thum-grid-1",
+    "site": "Thumrait (Dhofar, inland)",
+    "factor": "grid",
+    "fact": "Rabt phase 2: about 502 km of 400 kV line from Duqm south to the Dhofar system (planned).",
+    "src": "Oman Observer, 'Oman set to launch Phase 2 of power interconnector'",
+    "url": "https://www.omanobserver.om/ampArticle/1135107",
+    "year": 2023,
+    "verified": true
+   },
+   {
+    "id": "thum-grid-2",
+    "site": "Thumrait (Dhofar, inland)",
+    "factor": "grid",
+    "fact": "Dhofar 50 MW wind farm (13 x 3.8 MW) at Harweel on the Thumrait plateau, in operation since Nov 2019.",
+    "src": "GEM wiki / Masdar search snippets",
+    "url": "https://www.gem.wiki/Dhofar_wind_farm",
+    "year": 2019,
+    "verified": false
+   },
+   {
+    "id": "thum-clim-1",
+    "site": "Thumrait (Dhofar, inland)",
+    "factor": "climate",
+    "fact": "Thumrait has winds above 6 m/s 41.7% of the time, the highest of the stations studied (Masirah 37.8%).",
+    "src": "Marzouk (2025), arXiv 2512.23715",
+    "url": "https://arxiv.org/abs/2512.23715v1",
+    "year": 2025,
+    "verified": true
+   },
+   {
+    "id": "mas-land-1",
+    "site": "Masirah Island",
+    "factor": "land",
+    "fact": "No Hydrom block on Masirah Island in rounds 1-3 (none found).",
+    "src": "absence in the Hydrom round announcements above",
+    "url": "",
+    "year": 2025,
+    "verified": false
+   },
+   {
+    "id": "mas-port-1",
+    "site": "Masirah Island",
+    "factor": "port",
+    "fact": "Linked to the mainland by the Shannah ferry only (crossings over 1 h, cancellations); a multipurpose port is only proposed.",
+    "src": "Oman Observer, 'Call for sea bridge as Shannah, Masirah see traffic surge'",
+    "url": "https://www.omanobserver.om/ampArticle/1168569",
+    "year": 2025,
+    "verified": true
+   },
+   {
+    "id": "mas-water-1",
+    "site": "Masirah Island",
+    "factor": "water",
+    "fact": "First independent water project planned at 10,000 m3/day, replacing small RO plants and wells.",
+    "src": "Oman Observer, 'Nod for Masirah Island's first IWP'",
+    "url": "https://www.omanobserver.om/ampArticle/53036",
+    "year": 2018,
+    "verified": true
+   },
+   {
+    "id": "mas-grid-1",
+    "site": "Masirah Island",
+    "factor": "grid",
+    "fact": "The island runs on diesel plants; a 33 km subsea cable and 60 km 132 kV line from Mahout are planned for about late 2026.",
+    "src": "Oman Observer, 'Subsea power cable to link Masirah with national grid'",
+    "url": "https://www.omanobserver.om/ampArticle/1139955",
+    "year": 2023,
+    "verified": true
+   },
+   {
+    "id": "mas-comm-1",
+    "site": "Masirah Island",
+    "factor": "community",
+    "fact": "About 30,000 loggerhead turtles nest each year, one of the largest aggregations in the world; season May-Sep.",
+    "src": "Oman Observer, 'Masirah Island's critical role in sea turtle conservation'",
+    "url": "https://www.omanobserver.om/ampArticle/1158965",
+    "year": 2024,
+    "verified": true
+   },
+   {
+    "id": "mas-comm-2",
+    "site": "Masirah Island",
+    "factor": "community",
+    "fact": "Al Wusta Wetlands Reserve (Barr Al Hikman, facing Masirah) gained Ramsar status in July 2025.",
+    "src": "Oman Observer, 'Oman gains Ramsar accreditation for Al Wusta Wetlands Reserve'",
+    "url": "https://www.omanobserver.om/ampArticle/1174144",
+    "year": 2025,
+    "verified": true
+   },
+   {
+    "id": "sal-ind-1",
+    "site": "Salalah (Dhofar)",
+    "factor": "industry",
+    "fact": "SalalaH2 (Marubeni, OQ AE, Samsung C&T, Dutco): 1 Mt/yr ammonia in Salalah Free Zone, 2 GW electrolysis, FID targeted 2026.",
+    "src": "Ammonia Energy Association, 'SalalaH2 ... targets FID in 2026'",
+    "url": "https://ammoniaenergy.org/articles/salalah2-export-focused-renewable-mega-project-targets-fid-in-2026",
+    "year": 2025,
+    "verified": true
+   },
+   {
+    "id": "sal-ind-2",
+    "site": "Salalah (Dhofar)",
+    "factor": "industry",
+    "fact": "The existing OQ Salalah (grey) ammonia plant makes 1,000 t/day, next to the methanol and LPG cluster.",
+    "src": "Oman Observer, '$1bn project to create green ammonia export hub in Salalah'",
+    "url": "https://www.omanobserver.om/ampArticle/1111039",
+    "year": 2021,
+    "verified": true
+   },
+   {
+    "id": "sal-port-1",
+    "site": "Salalah (Dhofar)",
+    "factor": "port",
+    "fact": "Port of Salalah liquid terminal: 2 berths, 18 m draft, 6 Mt/yr, 120 kt tank farm, 4.5 km pipe corridor to the Free Zone; existing ammonia storage and loading arms.",
+    "src": "Salalah Port, 'Liquid Infrastructure'; Ammonia Energy Association (as above)",
+    "url": "https://salalahport.com.om/liquid-infrastructure",
+    "year": 2025,
+    "verified": true
+   },
+   {
+    "id": "sal-water-1",
+    "site": "Salalah (Dhofar)",
+    "factor": "water",
+    "fact": "Salalah IWP (ACWA Power): 113,650 m3/day reverse osmosis under a 20-year contract with OPWP.",
+    "src": "ACWA Power / Oman Observer search snippets (ACWA page 404)",
+    "url": "https://acwapower.com/en/projects/salalah-iwp/",
+    "year": 2021,
+    "verified": false
+   },
+   {
+    "id": "sal-clim-1",
+    "site": "Salalah (Dhofar)",
+    "factor": "climate",
+    "fact": "'Salalah is cloud covered from June to August. The incident solar radiation is thus low' (Khareef).",
+    "src": "MIT Eltahir group, Dhofar climate statistics",
+    "url": "https://web.mit.edu/eltahir/www2/dhofar/content/temp_stat.htm",
+    "year": null,
+    "verified": true
+   },
+   {
+    "id": "sal-comm-1",
+    "site": "Salalah (Dhofar)",
+    "factor": "community",
+    "fact": "Khareef 2025 brought 1,027,255 visitors to Dhofar (21 Jun-31 Aug).",
+    "src": "Times of Oman, 'Over 1 million visitors to Dhofar during Khareef 2025'",
+    "url": "https://timesofoman.com/article/162636-over-1-million-visitors-to-dhofar-during-khareef-season-by-end-of-august-2025",
+    "year": 2025,
+    "verified": true
+   }
+  ],
+  "scores": {
+   "Duqm (Al Wusta)": {
+    "land": {
+     "v": 5,
+     "why": "three Hydrom rounds of blocks around Duqm",
+     "facts": [
+      "duqm-land-1",
+      "duqm-land-2",
+      "duqm-land-3"
+     ]
+    },
+    "port": {
+     "v": 5,
+     "why": "18-19 m deep-water port with liquid berths",
+     "facts": [
+      "duqm-port-1"
+     ]
+    },
+    "water": {
+     "v": 3,
+     "why": "small desalination today (9,000 m3/d); a large IWP stalled, so the plant needs its own desalination",
+     "facts": [
+      "duqm-water-1",
+      "duqm-water-2"
+     ]
+    },
+    "grid": {
+     "v": 5,
+     "why": "on the 400 kV national grid",
+     "facts": [
+      "duqm-grid-1"
+     ]
+    },
+    "industry": {
+     "v": 5,
+     "why": "SEZAD special economic zone; ACME green ammonia under construction",
+     "facts": [
+      "duqm-ind-1"
+     ]
+    },
+    "climate": {
+     "v": 4,
+     "why": "coastal, no monsoon cloud; dust and storm frequency not found",
+     "facts": []
+    },
+    "community": {
+     "v": 3,
+     "why": "sparse population; former oryx sanctuary in the region",
+     "facts": [
+      "duqm-comm-1"
+     ]
+    }
+   },
+   "Thumrait (Dhofar, inland)": {
+    "land": {
+     "v": 4,
+     "why": "Hydrom round 2 Dhofar blocks in the Thumrait area, awarded 2024",
+     "facts": [
+      "thum-land-1",
+      "thum-land-2"
+     ]
+    },
+    "port": {
+     "v": 2,
+     "why": "no port; ~80 km to Salalah (pipeline or line needed)",
+     "facts": [
+      "thum-port-1"
+     ]
+    },
+    "water": {
+     "v": 1,
+     "why": "inland; the Najd aquifer is over-abstracted, so water must be piped from the coast",
+     "facts": [
+      "thum-water-1"
+     ]
+    },
+    "grid": {
+     "v": 3,
+     "why": "Dhofar system; 400 kV link from Duqm planned; existing wind farm nearby",
+     "facts": [
+      "thum-grid-1",
+      "thum-grid-2"
+     ]
+    },
+    "industry": {
+     "v": 2,
+     "why": "generation site only, no industrial zone",
+     "facts": []
+    },
+    "climate": {
+     "v": 4,
+     "why": "inland plateau above the Khareef cloud; dust and heat not quantified",
+     "facts": [
+      "thum-clim-1"
+     ]
+    },
+    "community": {
+     "v": 4,
+     "why": "sparse desert; groundwater sensitivity",
+     "facts": [
+      "thum-water-1"
+     ]
+    }
+   },
+   "Masirah Island": {
+    "land": {
+     "v": 1,
+     "why": "no Hydrom block; island land",
+     "facts": [
+      "mas-land-1"
+     ]
+    },
+    "port": {
+     "v": 1,
+     "why": "ferry link only",
+     "facts": [
+      "mas-port-1"
+     ]
+    },
+    "water": {
+     "v": 2,
+     "why": "small planned IWP (10,000 m3/d)",
+     "facts": [
+      "mas-water-1"
+     ]
+    },
+    "grid": {
+     "v": 1,
+     "why": "isolated diesel grid until the subsea cable",
+     "facts": [
+      "mas-grid-1"
+     ]
+    },
+    "industry": {
+     "v": 1,
+     "why": "no industrial zone or H2 project found",
+     "facts": []
+    },
+    "climate": {
+     "v": 3,
+     "why": "exposed island, strong monsoon wind; storm exposure not quantified",
+     "facts": []
+    },
+    "community": {
+     "v": 1,
+     "why": "globally important turtle nesting; Ramsar wetland opposite",
+     "facts": [
+      "mas-comm-1",
+      "mas-comm-2"
+     ]
+    }
+   },
+   "Salalah (Dhofar)": {
+    "land": {
+     "v": 3,
+     "why": "Free Zone plots for the process plant; the renewable land blocks are inland",
+     "facts": [
+      "sal-ind-1"
+     ]
+    },
+    "port": {
+     "v": 5,
+     "why": "18 m liquid berths, existing ammonia terminal, pipe corridor to the Free Zone",
+     "facts": [
+      "sal-port-1"
+     ]
+    },
+    "water": {
+     "v": 4,
+     "why": "large IWP on the coast; seawater access",
+     "facts": [
+      "sal-water-1"
+     ]
+    },
+    "grid": {
+     "v": 4,
+     "why": "load centre of the Dhofar system",
+     "facts": []
+    },
+    "industry": {
+     "v": 5,
+     "why": "Free Zone with an operating ammonia plant and SalalaH2 planned",
+     "facts": [
+      "sal-ind-1",
+      "sal-ind-2"
+     ]
+    },
+    "climate": {
+     "v": 2,
+     "why": "Khareef cloud June-August cuts solar output; humid, salty air",
+     "facts": [
+      "sal-clim-1"
+     ]
+    },
+    "community": {
+     "v": 2,
+     "why": "city and over one million Khareef visitors",
+     "facts": [
+      "sal-comm-1"
+     ]
+    }
+   }
+  }
+ },
+ "econ_tables": {
+  "_README": "Reference tables for the v0.6 economics block (not engine parameters).",
+  "fci_split_fluid": {
+   "src": "CHPE5412ch6s41 = Peters2003 Table 6-9, fluid processing plant column (percent of delivered-equipment cost). The task brief named Table 6-3; Table 6-9 is the one on file and verified, so it is used.",
+   "direct": {
+    "Purchased equipment (delivered)": 100,
+    "Purchased-equipment installation": 47,
+    "Instrumentation and controls (installed)": 36,
+    "Piping (installed)": 68,
+    "Electrical systems (installed)": 11,
+    "Buildings (including services)": 18,
+    "Yard improvements": 10,
+    "Service facilities (installed)": 70
+   },
+   "indirect": {
+    "Engineering and supervision": 33,
+    "Construction expenses": 41,
+    "Legal expenses": 4,
+    "Contractor's fee": 22,
+    "Contingency": 44
+   },
+   "isbl": [
+    "Purchased equipment (delivered)",
+    "Purchased-equipment installation",
+    "Instrumentation and controls (installed)",
+    "Piping (installed)",
+    "Electrical systems (installed)"
+   ],
+   "osbl": [
+    "Buildings (including services)",
+    "Yard improvements",
+    "Service facilities (installed)"
+   ],
+   "isbl_osbl_src": "Mapping of Table 6-9 direct items to ISBL (process units) and OSBL (buildings, yard, service facilities / offsites) is a judgement, not printed in the table.",
+   "total_direct": 360,
+   "total_indirect": 144,
+   "fci": 504
+  },
+  "contingency_min_frac_of_direct": {
+   "v": 0.1,
+   "src": "Sinnott2005 Table 6.1, printed p.252: 'f12 Contingency 0.10' x physical plant cost (direct cost); text printed p.252: 'Contingency allowance ... Typically 5 per cent to 10 per cent of the direct costs'. Towler2021 printed p.241, as quoted in FEASIBILITY-CHECKLIST.md (v0.3 reading): 'A minimum contingency charge of 10% of ISBL plus OSBL cost should be used on all projects' (not re-opened on 2026-11-16)."
+  },
+  "macrs_7yr": {
+   "v": [
+    0.1429,
+    0.2449,
+    0.1749,
+    0.1249,
+    0.0893,
+    0.0892,
+    0.0893,
+    0.0446
+   ],
+   "src": "IRS946 Table A-1, 7-year property, half-year convention (8 tax years, sums to 1.0000)"
+  },
+  "o2_kg_per_kg_h2": {
+   "v": 7.936,
+   "src": "Stoichiometry H2O -> H2 + 1/2 O2: 0.5 x 31.998 / 2.016 = 7.936 kg O2 per kg H2 (molar masses O2 31.998, H2 2.016 g/mol, as used elsewhere in the engine)"
+  }
+ },
+ "mech_design": {
+  "_README": "v0.7 mechanical design of the main pressure equipment (mech_design.py, result['mech_design']). NOT engine parameters: they change no LCOx unless config mech_design.use_for_capex = true. Override with config mech_design.overrides {key: value}. Scope: ASME BPVC Section VIII Div. 1 (vessels), Section II-D (allowable stress), B31.3 (piping) govern MECHANICAL design only; the cost method is Towler/Peters/Hand factorial, not ASME. No ASME code text or II-D table is reproduced: the equations used are the ones taught in every vessel-design text, quoted with their clause number. src starting with FLAGGED = not verified on the page this session; they are listed in result['mech_design']['flagged_inputs'].",
+  "design_p_frac": {
+   "v": 0.1,
+   "unit": "frac above max operating P",
+   "year": 2005,
+   "src": "Sinnott2005 section 13.4.1, printed p.810: design pressure 'normally taken as the pressure at which the relief device is set. This will normally be 5 to 10 per cent above the normal working pressure' - upper end used"
+  },
+  "design_p_min_mpa": {
+   "v": 0.1,
+   "unit": "MPa (minimum margin over operating)",
+   "year": null,
+   "src": "FLAGGED: design rule from the task brief (operating + 10% or + 0.1 MPa, whichever is larger); the 0.1 MPa floor is common preliminary-design practice for low-pressure vessels, not checked against a page"
+  },
+  "design_t_margin_c": {
+   "v": 25,
+   "unit": "degC above max operating T",
+   "year": null,
+   "src": "FLAGGED: judgement. Sinnott2005 printed p.810 only says 'maximum working temperature of the material, with due allowance for any uncertainty'"
+  },
+  "joint_eff": {
+   "v": 1.0,
+   "unit": "-",
+   "year": 2005,
+   "src": "Sinnott2005 Table 13.3, printed p.813: double-welded butt joint, 100 per cent radiography = 1.0 (spot 0.85, none 0.7); the same categories as ASME VIII-1 UW-12 (Type 1 joint, full RT). Sinnott p.813: 'The highest category will invariably be specified for process-plant pressure vessels'"
+  },
+  "ca_mm": {
+   "v": 2.0,
+   "unit": "mm",
+   "year": 2005,
+   "src": "Sinnott2005 section 13.4.6, printed p.813: 'For carbon and low-alloy steels, where severe corrosion is not expected, a minimum allowance of 2.0 mm should be used'"
+  },
+  "ug16_min_mm": {
+   "v": 1.6,
+   "unit": "mm (excl. corrosion allowance)",
+   "year": null,
+   "src": "FLAGGED: ASME VIII-1 UG-16(b) minimum shell/head thickness 1/16 in (1.6 mm) excluding corrosion allowance, as commonly quoted; code clause not read this session. The tool also applies the Sinnott2005 p.814 practical minimum by diameter (5-12 mm incl. 2 mm CA), which governs"
+  },
+  "s_sa516_70_mpa": {
+   "v": 137.9,
+   "unit": "MPa",
+   "year": null,
+   "src": "FLAGGED: SA-516 Gr 70 maximum allowable stress 20.0 ksi (137.9 MPa) up to about 343 degC, as quoted in vessel-design texts from ASME II-D Table 1A; equals the VIII-1 design margin min(UTS/3.5, 2/3 Sy) = min(70/3.5, 2 x 38/3) ksi. NOT read from II-D or Towler2021 Table 14.2 this session (book not on file). Cross-check, verified: Sinnott2005 Table 13.2 printed p.812 (BS PD 5500 basis, not ASME), carbon-manganese steel 135-180 N/mm2 at 0-300 degC"
+  },
+  "s_sa387_22_2_mpa": {
+   "v": 147.6,
+   "unit": "MPa",
+   "year": null,
+   "src": "FLAGGED: SA-387 Gr 22 Cl 2 (2.25Cr-1Mo) room-temperature allowable from the VIII-1 margin UTS/3.5 = 75/3.5 = 21.4 ksi (147.6 MPa); II-D values fall slowly with temperature (derating to the design temperature NOT applied). Not read from II-D or Towler Table 14.2. Cross-check, verified: Sinnott2005 Table 13.2 p.812, low alloy steel (Ni, Cr, Mo, V) 240 N/mm2 to 250 degC (BS basis)"
+  },
+  "s_a106b_mpa": {
+   "v": 137.9,
+   "unit": "MPa",
+   "year": null,
+   "src": "FLAGGED: ASME B31.3 Table A-1 basic allowable stress for A106 Gr B seamless pipe, 20.0 ksi up to about 300 degC, as commonly quoted; not read this session"
+  },
+  "b313_y": {
+   "v": 0.4,
+   "unit": "-",
+   "year": null,
+   "src": "FLAGGED: ASME B31.3 Table 304.1.1 coefficient Y = 0.4 for ferritic steels below 482 degC (valid while t < D/6), as commonly quoted; not read this session"
+  },
+  "b313_w": {
+   "v": 1.0,
+   "unit": "-",
+   "year": null,
+   "src": "FLAGGED: ASME B31.3 302.3.5(e) weld strength reduction factor W = 1.0 below the creep range (seamless pipe has no longitudinal weld); not read this session"
+  },
+  "pipe_e": {
+   "v": 1.0,
+   "unit": "-",
+   "year": null,
+   "src": "FLAGGED: ASME B31.3 Table A-1B quality factor E = 1.0 for seamless pipe, as commonly quoted"
+  },
+  "pipe_mill_tol": {
+   "v": 0.125,
+   "unit": "frac of nominal wall",
+   "year": null,
+   "src": "FLAGGED: 12.5% under-tolerance on nominal wall for seamless pipe (ASTM A106 / A530), as commonly quoted; nominal >= (t + c)/(1 - 0.125)"
+  },
+  "gas_velocity_ms": {
+   "v": 20.0,
+   "unit": "m/s",
+   "year": 2005,
+   "src": "Sinnott2005 section 5.6, printed p.218: typical pipe velocities, 'Gases and vapours 15-30 m/s' - 20 used"
+  },
+  "liquid_velocity_ms": {
+   "v": 2.0,
+   "unit": "m/s",
+   "year": 2005,
+   "src": "Sinnott2005 section 5.6, printed p.218: 'Liquids, pumped (not viscous) 1-3 m/s' - 2 used"
+  },
+  "steel_density_kg_m3": {
+   "v": 7850,
+   "unit": "kg/m3",
+   "year": null,
+   "src": "FLAGGED: handbook density of carbon / low-alloy steel, not checked on a page this session"
+  },
+  "h2_p_max_mpa": {
+   "v": 10.0,
+   "unit": "MPa",
+   "year": 2021,
+   "src": "Papadias2021 Table 5 (as quoted under storage.h2_buffer_usd_per_kg): the costed buffer works between 8 and 100 bar - same envelope as the engine's buffer cost"
+  },
+  "h2_p_min_mpa": {
+   "v": 0.8,
+   "unit": "MPa",
+   "year": 2021,
+   "src": "Papadias2021 Table 5: minimum working pressure 8 bar (cushion gas)"
+  },
+  "h2_t_op_c": {
+   "v": 40,
+   "unit": "degC",
+   "year": null,
+   "src": "FLAGGED: judgement - Oman summer ambient plus compressor after-cooler approach"
+  },
+  "h2_z_slope_per_mpa": {
+   "v": 0.00581,
+   "unit": "1/MPa (Z = 1 + k P at 40 degC)",
+   "year": 2026,
+   "src": "Fitted to NIST Chemistry WebBook fluid data (SRD 69), hydrogen isotherm 40 degC, read 2026-11-16: 0.8 MPa -> 0.61658 kg/m3 (Z = 1.0046), 10.8 MPa -> 7.8677 kg/m3 (Z = 1.0628). Valid near 40 degC, 0.8-11 MPa"
+  },
+  "h2_vessel_id_m": {
+   "v": 3.0,
+   "unit": "m",
+   "year": null,
+   "src": "FLAGGED: judgement - shop-fabricated, road-transportable vessel"
+  },
+  "max_tt_length_m": {
+   "v": 40.0,
+   "unit": "m tangent-to-tangent",
+   "year": null,
+   "src": "FLAGGED: judgement - practical shop-fabrication / transport length; a longer requirement is split into more vessels"
+  },
+  "loop_p_mpa": {
+   "v": 20.0,
+   "unit": "MPa",
+   "year": null,
+   "src": "FLAGGED: judgement - Haber-Bosch loops run at roughly 100-300 bar; 200 bar used. Replace with your HYSYS loop pressure"
+  },
+  "conv_shell_t_op_c": {
+   "v": 250,
+   "unit": "degC",
+   "year": null,
+   "src": "FLAGGED: judgement - cold-wall converter: the pressure shell is swept by cool inlet gas in the annulus, the catalyst beds (~400-500 degC) sit in an internal basket. A hot-wall design needs a much higher design temperature"
+  },
+  "conv_max_tpd": {
+   "v": 3000,
+   "unit": "t NH3/d per converter",
+   "year": null,
+   "src": "FLAGGED: judgement - largest single-train converters are of the order of 3,000 t/d"
+  },
+  "conv_sty_tpd_per_m3": {
+   "v": 20.0,
+   "unit": "t NH3/d per m3 catalyst",
+   "year": null,
+   "src": "FLAGGED: judgement - catalyst productivity of a modern multi-bed converter (order of magnitude). Replace with your reactor design (FYP Ch.3)"
+  },
+  "conv_cat_frac": {
+   "v": 0.5,
+   "unit": "catalyst volume / shell internal volume",
+   "year": null,
+   "src": "FLAGGED: judgement - the rest is internal exchanger, annulus and plenum"
+  },
+  "conv_id_m": {
+   "v": 3.2,
+   "unit": "m",
+   "year": null,
+   "src": "FLAGGED: judgement - typical large converter shell ID"
+  },
+  "y_nh3_conv_out": {
+   "v": 0.18,
+   "unit": "mol frac",
+   "year": null,
+   "src": "FLAGGED: judgement - converter outlet NH3 at ~200 bar (15-20% typical)"
+  },
+  "y_nh3_sep_vap": {
+   "v": 0.03,
+   "unit": "mol frac",
+   "year": null,
+   "src": "FLAGGED: judgement - NH3 left in the separator vapour at -10 degC, 200 bar (VLE not computed)"
+  },
+  "sep_t_op_c": {
+   "v": -10.0,
+   "unit": "degC",
+   "year": null,
+   "src": "FLAGGED: judgement - refrigerated loop separator temperature"
+  },
+  "loop_gas_z": {
+   "v": 1.1,
+   "unit": "-",
+   "year": null,
+   "src": "FLAGGED: judgement - compressibility of 3:1 H2/N2 at 200 bar, -10 degC (not computed with an EOS)"
+  },
+  "rho_nh3_liq_sep_kg_m3": {
+   "v": 652.09,
+   "unit": "kg/m3",
+   "year": 2026,
+   "src": "NIST Chemistry WebBook fluid data (SRD 69), ammonia saturated liquid at -10.055 degC: 652.09 kg/m3 (read 2026-11-16); dissolved H2/N2 and pressure ignored"
+  },
+  "sep_holdup_min": {
+   "v": 10,
+   "unit": "min",
+   "year": 2005,
+   "src": "Sinnott2005 section 10.9.2, printed p.462: liquid hold-up 'typically 10 minutes would be allowed'"
+  },
+  "sep_demister": {
+   "v": 1,
+   "unit": "1 = demister pad, 0 = none",
+   "year": 2005,
+   "src": "Sinnott2005 eqs 10.10-10.11, printed pp.461-462: u_t = 0.07 [(rho_L - rho_v)/rho_v]^0.5; u_s = u_t with a demister pad, 0.15 u_t without; vessel proportions Figure 10.51a"
+  },
+  "nh3_tank_t_c": {
+   "v": -33.4,
+   "unit": "degC",
+   "year": 2026,
+   "src": "NIST Chemistry WebBook fluid data (SRD 69), ammonia saturation: -33.439 degC at 0.10070 MPa (read 2026-11-16) - fully refrigerated atmospheric storage"
+  },
+  "rho_nh3_liq_tank_kg_m3": {
+   "v": 681.79,
+   "unit": "kg/m3",
+   "year": 2026,
+   "src": "NIST Chemistry WebBook (SRD 69), ammonia saturated liquid at -33.439 degC: 681.79 kg/m3 (read 2026-11-16)"
+  },
+  "nh3_storage_days": {
+   "v": 14,
+   "unit": "days of average production",
+   "year": null,
+   "src": "FLAGGED: judgement - export parcel plus shipping-delay buffer; set from your logistics (FYP Ch.4)"
+  },
+  "nh3_tank_fill": {
+   "v": 0.9,
+   "unit": "max working fill fraction",
+   "year": null,
+   "src": "FLAGGED: judgement"
+  },
+  "nh3_tank_max_t": {
+   "v": 50000,
+   "unit": "t NH3 per tank",
+   "year": null,
+   "src": "FLAGGED: judgement - large refrigerated NH3 tanks are of the order of 30,000-50,000 t"
+  },
+  "nh3_tank_height_m": {
+   "v": 30.0,
+   "unit": "m liquid height",
+   "year": null,
+   "src": "FLAGGED: judgement"
+  },
+  "ce_a_usd": {
+   "v": 11600,
+   "unit": "USD (basis year)",
+   "year": 2010,
+   "src": "FLAGGED: Towler purchased-cost correlation Ce = a + b S^n, 'pressure vessel, vertical, carbon steel', S = shell mass kg (range 160-250,000): a = 11,600, b = 34, n = 0.85, US Gulf Coast basis January 2010 (2nd ed. Table 6.6; Table 7.2 in the edition named in the brief). Values from memory of the table - the book is NOT on file; verify before citing"
+  },
+  "ce_b_usd": {
+   "v": 34,
+   "unit": "USD per kg^n",
+   "year": 2010,
+   "src": "FLAGGED: see ce_a_usd"
+  },
+  "ce_n": {
+   "v": 0.85,
+   "unit": "-",
+   "year": 2010,
+   "src": "FLAGGED: see ce_a_usd"
+  },
+  "ce_s_min_kg": {
+   "v": 160,
+   "unit": "kg shell mass",
+   "year": 2010,
+   "src": "FLAGGED: see ce_a_usd (lower validity limit)"
+  },
+  "ce_s_max_kg": {
+   "v": 250000,
+   "unit": "kg shell mass",
+   "year": 2010,
+   "src": "FLAGGED: see ce_a_usd (upper validity limit; heavier shells are extrapolated and flagged in the result)"
+  },
+  "cepci_basis": {
+   "v": 532.9,
+   "unit": "CEPCI",
+   "year": 2010,
+   "src": "FLAGGED: CEPCI of the correlation basis (January 2010 = 532.9) as remembered from Towler; not on file (the annual table on file starts 2016)"
+  },
+  "cost_year": {
+   "v": 2023,
+   "unit": "year",
+   "year": 2024,
+   "src": "Engine cost year (inputs mostly 2023 USD); CEPCI 2023 = 797.9 from design_checks.capex_scaling.cepci_annual (CE2024cepci)"
+  },
+  "mat_factor_crmo": {
+   "v": 1.3,
+   "unit": "x carbon-steel cost",
+   "year": null,
+   "src": "FLAGGED: judgement - 2.25Cr-1Mo vessel cost relative to carbon steel (no Cr-Mo factor on file)"
+  },
+  "hand_factor_vessel": {
+   "v": 4.0,
+   "unit": "installed / purchased",
+   "year": null,
+   "src": "FLAGGED: Hand (1958) installation factor for pressure vessels = 4, as quoted in Towler and Peters; not checked on a page this session"
+  },
+  "pipe_dims": {
+   "v": {
+    "2": [
+     60.3,
+     3.91,
+     5.54,
+     8.74
+    ],
+    "3": [
+     88.9,
+     5.49,
+     7.62,
+     11.13
+    ],
+    "4": [
+     114.3,
+     6.02,
+     8.56,
+     13.49
+    ],
+    "6": [
+     168.3,
+     7.11,
+     10.97,
+     18.26
+    ],
+    "8": [
+     219.1,
+     8.18,
+     12.7,
+     23.01
+    ],
+    "10": [
+     273.1,
+     9.27,
+     15.09,
+     28.58
+    ],
+    "12": [
+     323.9,
+     10.31,
+     17.48,
+     33.32
+    ],
+    "14": [
+     355.6,
+     11.13,
+     19.05,
+     35.71
+    ],
+    "16": [
+     406.4,
+     12.7,
+     21.44,
+     40.49
+    ],
+    "18": [
+     457.0,
+     14.27,
+     23.83,
+     45.24
+    ],
+    "20": [
+     508.0,
+     15.09,
+     26.19,
+     50.01
+    ],
+    "24": [
+     610.0,
+     17.48,
+     30.96,
+     59.54
+    ]
+   },
+   "unit": "NPS: [OD mm, Sch 40, Sch 80, Sch 160 wall mm]",
+   "year": null,
+   "src": "FLAGGED: ASME B36.10M outside diameters and Sch 40/80/160 walls, from memory of the published dimension tables; check against B36.10M or a pipe catalogue before quoting"
+  }
+ },
+ "benchmarks": {
+  "green_ammonia": {
+   "low": 720,
+   "high": 1400,
+   "unit": "USD/t NH3",
+   "year": 2020,
+   "src": "IRENA2022NH3 Annex H Table 14, p.143: renewable ammonia production cost 2020, low end 720, high end 1400 USD/t (new plants). Forward reference: IEA2023Oman printed p.26 - Oman 2030 LCOA USD 400/t (440-520 delivered)."
+  },
+  "green_hydrogen": {
+   "low": 3000,
+   "high": 8000,
+   "unit": "USD/t H2",
+   "year": null,
+   "src": "FLAGGED: indicative renewable LCOH band, not verified"
+  },
+  "methanol": {
+   "low": 100,
+   "high": 250,
+   "unit": "USD/t MeOH",
+   "year": 2021,
+   "src": "IRENA2021MeOH p.22: 'Production costs are about USD 100 to USD 250/t depending on the feedstock (natural gas or coal) and the price of that feedstock.' (fossil methanol)"
+  }
+ },
+ "financing": {
+  "debt_frac": {
+   "v": 0.55,
+   "unit": "frac of total capital (FCI + WC)",
+   "year": 2018,
+   "src": "FLAGGED: ambiguous source. Oman Observer (5 Dec 2018) on the Duqm Refinery financial close (USD 4.6 bn debt): 'achieving a Debt to Equity ratio of 55 per cent' - read here as debt = 55% of capital (it could also mean 55:45). https://www.omanobserver.om/ampArticle/42207 (accessed 2026-12-06). Test 0-80%."
+  },
+  "kd_nominal": {
+   "v": 0.05331,
+   "unit": "-/yr (nominal)",
+   "year": 2026,
+   "src": "Central Bank of Oman weighted average lending rate, June 2026 = 5.331% (down from 5.487% in June 2025), as reported by Zawya ('Bank lending in Oman jumps 12.3%...'), https://www.zawya.com/en/economy/banking-and-insurance/bank-lending-in-oman-jumps-12.3-as-deposits-climb-13-471822 (accessed and re-read 2026-12-06: 'The weighted average lending rate also fell, from 5.487% to 5.331% over the same period.'). An all-loans average, not a project-finance quote (which adds a project-specific spread)."
+  },
+  "inflation": {
+   "v": 0.01,
+   "unit": "-/yr",
+   "year": 2025,
+   "src": "NCSI Oman CPI, average inflation January-December 2025 = 1.0%, as reported by Arab News (26 Jan 2026), https://www.arabnews.pk/node/2630649 (accessed 2026-12-06). Used only to turn the nominal lending rate into the real rate of the model: kd_real = (1 + kd_nominal) / (1 + inflation) - 1."
+  },
+  "tenor_yr": {
+   "v": 12,
+   "unit": "yr of repayment",
+   "year": 2017,
+   "src": "Zawya (29 Aug 2017): Salalah Methanol Company 'a 12-year $728 million project finance facility' (12 banks), https://www.zawya.com/en/business/omans-salalah-methanol-secures-728mln-project-finance-from-12-banks-j8g7htf5 (accessed and re-read 2026-12-06). Repayment counted from the end of the grace period."
+  },
+  "grace_yr": {
+   "v": 0,
+   "unit": "yr after start-up (interest only)",
+   "year": null,
+   "src": "design choice: repayment starts in the first operating year; during construction the interest is capitalised into the loan (no cash interest before start-up). Raise it to test a longer grace period."
+  }
+ },
+ "scenario_sets": {
+  "_README": "v0.9 optimistic / realistic / pessimistic sets for factored products (Power-to-X uses 'scenarios').",
+  "factored": [
+   {
+    "id": "optimistic",
+    "case": "optimistic",
+    "label": "Optimistic: CAPEX -30%, WACC 5%, feed and utility prices -20%",
+    "overrides": {
+     "factored.capex_mult": 0.7,
+     "plant.wacc": 0.05,
+     "factored.feed_price_mult": 0.8
+    },
+    "src": "CAPEX: Towler2021 printed p.242, study estimates accurate to about +/-30%. WACC: IEA2023Oman Fig 2.5 notes, 3.5-5% in 2030 (upper end). Prices -20%: design choice (the tornado swing), not a forecast."
+   },
+   {
+    "id": "realistic",
+    "case": "realistic",
+    "label": "Realistic (base case)",
+    "overrides": {},
+    "src": "all inputs as entered"
+   },
+   {
+    "id": "pessimistic",
+    "case": "pessimistic",
+    "label": "Pessimistic: CAPEX +30%, WACC 9%, feed and utility prices +20%",
+    "overrides": {
+     "factored.capex_mult": 1.3,
+     "plant.wacc": 0.09,
+     "factored.feed_price_mult": 1.2
+    },
+    "src": "CAPEX: Towler2021 printed p.242 (+/-30%). WACC: IEA2024GHR pdf p.84, up to 9%. Prices +20%: design choice (the tornado swing), not a forecast."
+   }
+  ]
+ }
+}
