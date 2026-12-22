@@ -1,0 +1,12 @@
+# One-click hosting on Render (free instance): Dashboard > New > Blueprint > pick this repository.
+services:
+  - type: web
+    name: feasibility-desk-oman
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: ANSUH_LLM
+        value: "off"
+      - key: HOST
+        value: 0.0.0.0
